@@ -129,6 +129,56 @@
       "youtubeHandle": null,
       "youtubeChannelId": null,
       "tiktok": null
+    },
+    {
+      "name": "Mood for Food",
+      "blurb": "Gabriel reviews Singapore hawker and roast-meat finds on Instagram.",
+      "instagram": "moodforfoodsg",
+      "tiktok": null,
+      "url": "https://www.instagram.com/moodforfoodsg/",
+      "youtube": null,
+      "youtubeChannelId": null,
+      "youtubeHandle": null
+    },
+    {
+      "name": "LivingSingapore",
+      "blurb": "Justin Yi writes about Singapore heritage food and hawker culture.",
+      "instagram": null,
+      "tiktok": null,
+      "url": "https://livingsingapore.com/",
+      "youtube": null,
+      "youtubeChannelId": null,
+      "youtubeHandle": null
+    },
+    {
+      "name": "theRantingPanda",
+      "blurb": "Singapore food reviews on Instagram, from prata to hawker gems.",
+      "instagram": "therantingpanda",
+      "tiktok": null,
+      "url": "https://www.instagram.com/therantingpanda/",
+      "youtube": null,
+      "youtubeChannelId": null,
+      "youtubeHandle": null
+    },
+    {
+      "name": "The Halal Food Finder",
+      "blurb": "Guides and reviews of halal food in Singapore.",
+      "instagram": null,
+      "tiktok": null,
+      "url": "https://www.thehalalfoodfinder.com/",
+      "youtube": null,
+      "youtubeChannelId": null,
+      "youtubeHandle": null
+    },
+    {
+      "name": "Farhah",
+      "blurb": "Singapore halal and Muslim-owned food finds on Instagram.",
+      "instagram": "farhahryha",
+      "tiktok": null,
+      "url": "https://www.instagram.com/farhahryha/",
+      "youtube": null,
+      "youtubeChannelId": null,
+      "youtubeHandle": null
     }
   ]
 }

@@ -28,6 +28,45 @@
         "hokkien-fried-prawn-mee"
       ],
       "reason": "partial name match — confirm before merging"
+    },
+    {
+      "item": {
+        "creator": "ieatishootipost",
+        "platform": "article",
+        "title": "Hokkien Fried Prawn Mee: Hidden Gem in Punggol!",
+        "url": "https://ieatishootipost.sg/hokkien-fried-prawn-mee-hidden-gem-in-punggol/",
+        "date": "2026-12-16"
+      },
+      "candidatePlaceIds": [
+        "hokkien-fried-prawn-mee"
+      ],
+      "reason": "Punggol stall by Mark Lim; stall name and address not in extracted article text — confirm name/address before adding as its own place (distinct from Toa Payoh entry)"
+    },
+    {
+      "item": {
+        "creator": "Ladyironchef",
+        "platform": "article",
+        "title": "11 Yishun Food Places Including Laksa, Chicken Rice, Nasi Lemak & Har Cheong Gai",
+        "url": "https://www.ladyironchef.com/2019/09/yishun-best-food-places/",
+        "date": null
+      },
+      "candidatePlaceIds": [
+        "fat-papas"
+      ],
+      "reason": "Mentions Fat Papa's Yishun/Northpoint outlet — existing place is Bali Lane outlet; confirm whether to aggregate branches or add separate place"
+    },
+    {
+      "item": {
+        "creator": "SethLui.com",
+        "platform": "article",
+        "title": "12 best stalls in Bukit Batok West Hawker Centre for F&B options besides Le Quest",
+        "url": "https://sethlui.com/bukit-batok-west-hawker-centre-food-guide-singapore/",
+        "date": "2025-04-19"
+      },
+      "candidatePlaceIds": [
+        "munchi-pancakes-yishun"
+      ],
+      "reason": "Munchi Pancakes Bukit Batok West outlet — existing place is Yishun Park outlet; confirm branch aggregation policy"
     }
   ]
 }

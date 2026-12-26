@@ -84,6 +84,13 @@
           "title": "We Found QUALITY MEATS At a Hawker Centre?! | Get Fed Ep 141",
           "url": "https://www.youtube.com/watch?v=ECJTgfCALMY",
           "date": null
+        },
+        {
+          "creator": "Get Fed",
+          "platform": "instagram",
+          "title": "Restaurant-quality Chicken Roulade at a COFFEESHOP?!",
+          "url": "https://www.instagram.com/reel/DhU8EoUBmKK/",
+          "date": "2026-12-24"
         }
       ],
       "matchKey": "swag sizzle|cantonment tanjong pagar"
@@ -113,6 +120,13 @@
           "title": "Finding SG's BEST Meals UNDER $3?!! | Get Fed Ep 140",
           "url": "https://www.youtube.com/watch?v=9vie50Wpe0M",
           "date": null
+        },
+        {
+          "creator": "Get Fed",
+          "platform": "instagram",
+          "title": "Three meals, $3 and below, ZERO compromise",
+          "url": "https://www.instagram.com/p/DhAVs6TGLg5/",
+          "date": "2026-12-16"
         }
       ],
       "matchKey": "feng ji kway chap|mountbatten jalan batu"
@@ -179,6 +193,13 @@
           "title": "Finding SG's BEST Meals UNDER $3?!! | Get Fed Ep 140",
           "url": "https://www.youtube.com/watch?v=9vie50Wpe0M",
           "date": null
+        },
+        {
+          "creator": "Miss Tam Chiak",
+          "platform": "article",
+          "title": "10 Places in Singapore That Serve Superb Fried Chicken",
+          "url": "https://www.misstamchiak.com/best-fried-chicken-singapore/",
+          "date": "2018-06-03"
         }
       ],
       "matchKey": "goldhill family restaurant|hougang"
@@ -747,6 +768,13 @@
           "title": "10 Best Singapore Street Food That Are Worth Travelling For",
           "url": "https://www.misstamchiak.com/best-singapore-street-food/",
           "date": "2017-04-27"
+        },
+        {
+          "creator": "theRantingPanda",
+          "platform": "instagram",
+          "title": "Is this the best prata in Singapore?",
+          "url": "https://www.instagram.com/reel/DWaaEs_kRMI/",
+          "date": "2026-03-28"
         }
       ],
       "matchKey": "mr and mrs mohgan s super crispy roti prata|joo chiat"
@@ -775,6 +803,13 @@
           "title": "10 Best Singapore Street Food That Are Worth Travelling For",
           "url": "https://www.misstamchiak.com/best-singapore-street-food/",
           "date": "2017-04-27"
+        },
+        {
+          "creator": "LivingSingapore",
+          "platform": "article",
+          "title": "Sungei Road Laksa: The Last Charcoal Laksa, Two Questions Only",
+          "url": "https://livingsingapore.com/sungei-road-laksa/",
+          "date": null
         }
       ],
       "matchKey": "sungei road laksa|jalan berseh"
@@ -793,7 +828,7 @@
         "satay",
         "street food"
       ],
-      "halal": "unknown",
+      "halal": "yes",
       "dateAdded": "2026-12-26",
       "coordAccuracy": "approximate",
       "mentions": [
@@ -803,6 +838,13 @@
           "title": "10 Best Singapore Street Food That Are Worth Travelling For",
           "url": "https://www.misstamchiak.com/best-singapore-street-food/",
           "date": "2017-04-27"
+        },
+        {
+          "creator": "SethLui.com",
+          "platform": "article",
+          "title": "8 Best Satays In Singapore That Will Satayisfy Your Skewered Meat Obsessions",
+          "url": "https://sethlui.com/best-satay-singapore/",
+          "date": "2016-07-05"
         }
       ],
       "matchKey": "haron satay|east coast lagoon"
@@ -837,6 +879,13 @@
           "platform": "article",
           "title": "Xiao Di Fried Prawn Noodles - The Best \"Hokkien Mee\" In Singapore",
           "url": "https://www.ladyironchef.com/2019/12/xiao-di-fried-prawn-noodles/",
+          "date": null
+        },
+        {
+          "creator": "Eatbook",
+          "platform": "article",
+          "title": "11 Best Hokkien Mee In Singapore Ranked",
+          "url": "https://eatbook.sg/best-hokkien-mee-singapore/",
           "date": null
         }
       ],
@@ -873,6 +922,20 @@
           "title": "925 Yishun Hainanese Chicken Rice Review: Popular Stall Since 1990",
           "url": "https://eatbook.sg/925-yishun-hainanese-chicken-rice/amp/",
           "date": "2026-03-10"
+        },
+        {
+          "creator": "HungryGoWhere",
+          "platform": "article",
+          "title": "8 hawker and coffee-shop stalls to visit in Yishun",
+          "url": "https://hungrygowhere.com/what-to-eat/hawker-coffee-shop-stalls-yishun/",
+          "date": "2023-04-18"
+        },
+        {
+          "creator": "Ladyironchef",
+          "platform": "article",
+          "title": "11 Yishun Food Places Including Laksa, Chicken Rice, Nasi Lemak & Har Cheong Gai",
+          "url": "https://www.ladyironchef.com/2019/09/yishun-best-food-places/",
+          "date": null
         }
       ],
       "matchKey": "yishun 925 chicken rice|yishun"
@@ -908,6 +971,13 @@
           "title": "Try These Before They're GONE Forever! | Get Fed Ep 124",
           "url": "https://www.youtube.com/watch?v=L0GXSAHFFN8",
           "date": null
+        },
+        {
+          "creator": "Eatbook",
+          "platform": "article",
+          "title": "Balestier Road Hoover Rojak Review: Michelin-Approved Rojak In Whampoa With Over 60 Years Of History",
+          "url": "https://eatbook.sg/balestier-road-hoover-rojak/",
+          "date": "2022-09-07"
         }
       ],
       "matchKey": "hoover rojak|whampoa"
@@ -984,6 +1054,13 @@
           "title": "MICHELIN Guide Singapore Bib Gourmand 2026 – 10 NEW Names Including King Of Laksa",
           "url": "https://danielfooddiary.com/2026/07/28/bibgourmand2026/",
           "date": "2026-07-28"
+        },
+        {
+          "creator": "SethLui.com",
+          "platform": "article",
+          "title": "King of Laksa: Soulful & healthy bowls of laksa made by former wellness coaches",
+          "url": "https://sethlui.com/king-of-laksa-singapore/",
+          "date": "2026-09-20"
         }
       ],
       "dateAdded": "2026-12-26",
@@ -1020,6 +1097,13 @@
           "title": "10 best Halal-certified hawker stalls in Singapore that are worth the queue",
           "url": "https://sethlui.com/best-halal-certified-hawker-stalls-guide-singapore/",
           "date": "2026-12-22"
+        },
+        {
+          "creator": "SethLui.com",
+          "platform": "article",
+          "title": "Munchi Pancakes: Loaded min jiang kueh + pillowy pancakes with 11 fillings like Belgian chocolate & Thai milk tea",
+          "url": "https://sethlui.com/munchi-pancakes-singapore/",
+          "date": null
         }
       ],
       "dateAdded": "2026-12-26",
@@ -1047,6 +1131,13 @@
           "platform": "youtube",
           "title": "Is This Really Singapore’s Best Wanton Mee? | Eatbook Food Guide",
           "url": "https://www.youtube.com/watch?v=q7aAmQfEOqw",
+          "date": null
+        },
+        {
+          "creator": "SethLui.com",
+          "platform": "article",
+          "title": "Laifaba: Amazing melt-in-your-mouth bu jian tian wanton mee hidden in industrial estate",
+          "url": "https://sethlui.com/laifabar-singapore/",
           "date": null
         }
       ],
@@ -1217,6 +1308,13 @@
           "title": "BEST halal Seafood in the WEST?! | Get Fed Ep 111",
           "url": "https://www.youtube.com/watch?v=8IH0oA-ITxk",
           "date": null
+        },
+        {
+          "creator": "Get Fed",
+          "platform": "instagram",
+          "title": "Found this gem on Grab 5-Star Eats and we totally get the hype",
+          "url": "https://www.instagram.com/reel/DWQ1fPyzXI0/",
+          "date": "2026-03-24"
         }
       ],
       "dateAdded": "2026-12-26",
@@ -1301,6 +1399,13 @@
           "title": "Is THIS the BEST Crispy Prata in SINGAPORE?!! | Get Fed Ep 65",
           "url": "https://www.youtube.com/watch?v=g7eVCJ52zrA",
           "date": null
+        },
+        {
+          "creator": "Get Fed",
+          "platform": "instagram",
+          "title": "There’s always an ongoing debate for doughy or crispy prata!",
+          "url": "https://www.instagram.com/reel/DFO_78oyUyf/",
+          "date": "2025-01-25"
         }
       ],
       "dateAdded": "2026-12-26",
@@ -1443,6 +1548,13 @@
           "title": "Singapore's Top Ten Hawker Dishes",
           "url": "https://ieatishootipost.sg/singapores-top-ten-most-popular-hawker-dishes-and-where-to-eat-them/",
           "date": null
+        },
+        {
+          "creator": "Miss Tam Chiak",
+          "platform": "article",
+          "title": "Brace Yourself for Maxwell Food Centre's 14 Finest Hawker Stalls!",
+          "url": "https://www.misstamchiak.com/maxwell-food-centre/",
+          "date": null
         }
       ],
       "dateAdded": "2026-12-26",
@@ -1527,6 +1639,13 @@
           "platform": "youtube",
           "title": "Trying out nostalgic food back in the 1960s?! | Get Fed Ep 105",
           "url": "https://www.youtube.com/watch?v=mOhQ9nQGUIk",
+          "date": null
+        },
+        {
+          "creator": "Eatbook",
+          "platform": "article",
+          "title": "11 Best Hokkien Mee In Singapore Ranked",
+          "url": "https://eatbook.sg/best-hokkien-mee-singapore/",
           "date": null
         }
       ],
@@ -1697,6 +1816,13 @@
           "title": "Eatbook 100: Contemporary Hawkers",
           "url": "https://eatbook.sg/eatbook-100/contemporary-hawkers/",
           "date": null
+        },
+        {
+          "creator": "Eatbook",
+          "platform": "article",
+          "title": "Da Dong Prawn Noodles Review—Does The Famous Prawn Mee Hold Up Today?",
+          "url": "https://topinasia.com/da-dong-prawn-noodles-review-does-the-famous-prawn-mee-hold-up-today/",
+          "date": "2026-05-28"
         }
       ],
       "dateAdded": "2026-12-26",
@@ -1812,6 +1938,13 @@
           "title": "10 Best Late-Night Supper Spots In The East",
           "url": "https://eatbook.sg/supper-food-east-singapore/",
           "date": null
+        },
+        {
+          "creator": "The Halal Food Finder",
+          "platform": "article",
+          "title": "Where the Rice Is Fragrant and the Kitchen Never Sleeps",
+          "url": "https://www.thehalalfoodfinder.com/blog/saffrons-restaurant-review-tampines",
+          "date": null
         }
       ],
       "dateAdded": "2026-12-26",
@@ -1840,6 +1973,13 @@
           "title": "Tenderbest Makcik Tuckshop Opens In Punggol Park",
           "url": "https://eatbook.sg/tenderbest-makcik-tuckshop-punggol-park/",
           "date": "2024-02-19"
+        },
+        {
+          "creator": "DanielFoodDiary",
+          "platform": "article",
+          "title": "Tenderbest Makcik Tuckshop At Punggol Park – With Scenic Views, Tom Yum Chicken Nasi Lemak, And Kamala Prata",
+          "url": "https://danielfooddiary.com/2024/04/24/tenderbest/",
+          "date": "2024-04-24"
         }
       ],
       "dateAdded": "2026-12-26",
@@ -2209,11 +2349,1510 @@
           "title": "8 hawker and coffee-shop stalls to visit in Yishun",
           "url": "https://hungrygowhere.com/what-to-eat/hawker-coffee-shop-stalls-yishun/",
           "date": "2023-04-18"
+        },
+        {
+          "creator": "Ladyironchef",
+          "platform": "article",
+          "title": "11 Yishun Food Places Including Laksa, Chicken Rice, Nasi Lemak & Har Cheong Gai",
+          "url": "https://www.ladyironchef.com/2019/09/yishun-best-food-places/",
+          "date": null
         }
       ],
       "dateAdded": "2026-12-26",
       "coordAccuracy": "approximate",
       "matchKey": "928 yishun laksa|yishun"
+    },
+    {
+      "id": "ding-xiang-charcoal-roasted",
+      "name": "Ding Xiang Charcoal Roasted",
+      "dish": "Charcoal glass char siu, sio bak and roast duck",
+      "area": "Toa Payoh",
+      "region": "Central",
+      "address": "183 Toa Payoh Central, Singapore 310183",
+      "lat": 1.333,
+      "lng": 103.85,
+      "priceBand": "$",
+      "tags": [
+        "hawker",
+        "char siu",
+        "roast meats"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "ieatishootipost",
+          "platform": "article",
+          "title": "Ding Xiang Charcoal Roasted: Malaysian Charcoal Char Siu Worth Every Calorie",
+          "url": "https://ieatishootipost.sg/ding-xiang-charcoal-roasted-malaysian-charcoal-char-siu-worth-every-calorie/",
+          "date": "2026-12-23"
+        },
+        {
+          "creator": "ieatishootipost",
+          "platform": "instagram",
+          "title": "My makan kakis told me about this underrated char siu in Toa Payoh.",
+          "url": "https://www.instagram.com/reel/DhR4uyfBBVk/",
+          "date": "2026-12-22"
+        },
+        {
+          "creator": "Mood for Food",
+          "platform": "instagram",
+          "title": "FOUND THE MOST UNDERRATED ROAST MEAT STALL IN TOA PAYOH?!",
+          "url": "https://www.instagram.com/reel/DdbkxAFz_zs/",
+          "date": "2026-09-18"
+        }
+      ],
+      "matchKey": "ding xiang charcoal roasted|toa payoh"
+    },
+    {
+      "id": "618-sim-carrot-cake",
+      "name": "618 Sim Carrot Cake",
+      "dish": "Fried carrot cake",
+      "area": "Yishun",
+      "region": "North",
+      "address": "618 Yishun Ring Rd, Singapore 760618",
+      "lat": 1.414,
+      "lng": 103.837,
+      "priceBand": "$",
+      "tags": [
+        "hawker",
+        "carrot cake"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Is There Good Food at YISHUN?! | Get Fed Ep 84",
+          "url": "https://www.youtube.com/watch?v=iC3--rOBQ_w",
+          "date": null
+        },
+        {
+          "creator": "Eatbook",
+          "platform": "article",
+          "title": "This 20-Year-Old Carrot Cake Stall In Yishun Draws Hour-Long Queues",
+          "url": "https://eatbook.sg/618-sim-carrot-cake/",
+          "date": "2026-12-24"
+        }
+      ],
+      "matchKey": "618 sim carrot cake|yishun"
+    },
+    {
+      "id": "huat-kee-kway-chap",
+      "name": "Huat Kee Kway Chap",
+      "dish": "Kway chap",
+      "area": "Yishun",
+      "region": "North",
+      "address": "Block 123 Yishun Street 11, Singapore 760123",
+      "lat": 1.429,
+      "lng": 103.833,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "kway chap"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Is There Good Food at YISHUN?! | Get Fed Ep 84",
+          "url": "https://www.youtube.com/watch?v=iC3--rOBQ_w",
+          "date": null
+        }
+      ],
+      "matchKey": "huat kee kway chap|yishun"
+    },
+    {
+      "id": "505-sembawang-bak-chor-mee",
+      "name": "505 Sembawang Bakchormee",
+      "dish": "Bak chor mee and laksa chee cheong fun",
+      "area": "Yishun",
+      "region": "North",
+      "address": "Blk 233 Yishun Street 21, #01-464, Singapore 760233",
+      "lat": 1.429,
+      "lng": 103.837,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "bak chor mee",
+        "24 hours"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Is There Good Food at YISHUN?! | Get Fed Ep 84",
+          "url": "https://www.youtube.com/watch?v=iC3--rOBQ_w",
+          "date": null
+        }
+      ],
+      "matchKey": "505 sembawang bakchormee|yishun"
+    },
+    {
+      "id": "chong-ling-chinese-mixed-rice",
+      "name": "Chong Ling Chinese Mixed Rice",
+      "dish": "Cai png / mixed rice",
+      "area": "Woodlands",
+      "region": "North",
+      "address": "548 Woodlands Drive 44, #02-34, Singapore 730548",
+      "lat": 1.429,
+      "lng": 103.786,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "cai png"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Trying LukeyChan's Woodlands Hawker Fav!! | Get Fed Ep 71",
+          "url": "https://www.youtube.com/watch?v=cmXcu0XOVpE",
+          "date": null
+        }
+      ],
+      "matchKey": "chong ling chinese mixed rice|woodlands"
+    },
+    {
+      "id": "xin-fu-ji-local-delights",
+      "name": "Xin Fu Ji Local Delights",
+      "dish": "Hokkien mee",
+      "area": "Woodlands",
+      "region": "North",
+      "address": "888 Woodlands Drive 50, #01-755 888 Plaza, Singapore 730888",
+      "lat": 1.437,
+      "lng": 103.799,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "hokkien mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Trying LukeyChan's Woodlands Hawker Fav!! | Get Fed Ep 71",
+          "url": "https://www.youtube.com/watch?v=cmXcu0XOVpE",
+          "date": null
+        }
+      ],
+      "matchKey": "xin fu ji local delights|woodlands"
+    },
+    {
+      "id": "ns-goreng-power",
+      "name": "N.S Goreng Power",
+      "dish": "Nasi sambal goreng",
+      "area": "Woodlands",
+      "region": "North",
+      "address": "883 Woodlands Street 82, #01-22 Woodlands North Plaza, Singapore 730883",
+      "lat": 1.446,
+      "lng": 103.796,
+      "priceBand": "unknown",
+      "tags": [
+        "malay food",
+        "nasi sambal goreng",
+        "late night"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "SethLui.com",
+          "platform": "youtube",
+          "title": "Late Night Malay Food Hidden in a Market: N.S Goreng Power - Food Stories",
+          "url": "https://www.youtube.com/watch?v=ZrGXyIU7wXs",
+          "date": null
+        }
+      ],
+      "matchKey": "n s goreng power|woodlands"
+    },
+    {
+      "id": "lu-jia-fish-soup",
+      "name": "Lu Jia Fish Soup",
+      "dish": "Fish soup",
+      "area": "Yishun",
+      "region": "North",
+      "address": "1 Yishun Street 23, Soon Hong Eating House, Singapore 768441",
+      "lat": 1.441,
+      "lng": 103.844,
+      "priceBand": "unknown",
+      "tags": [
+        "fish soup"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "SethLui.com",
+          "platform": "youtube",
+          "title": "ULTIMATE fish soup showdown! | Food Finders Singapore S7E8",
+          "url": "https://www.youtube.com/watch?v=ovpwek27tEw",
+          "date": null
+        }
+      ],
+      "matchKey": "lu jia fish soup|yishun"
+    },
+    {
+      "id": "nguan-express-88",
+      "name": "Nguan Express 88",
+      "dish": "Chicken rice",
+      "area": "Ang Mo Kio",
+      "region": "North-East",
+      "address": "704 Ang Mo Kio Ave 8, #01-2545, Singapore 560704",
+      "lat": 1.369,
+      "lng": 103.849,
+      "priceBand": "$",
+      "tags": [
+        "hawker",
+        "chicken rice",
+        "budget"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "$1.90 Hawker vs $25 Gourmet Chicken Rice!! | Get Fed Specials Ep 2",
+          "url": "https://www.youtube.com/watch?v=V6qw-iFTBSI",
+          "date": null
+        }
+      ],
+      "matchKey": "nguan express 88|ang mo kio"
+    },
+    {
+      "id": "yunos-n-family",
+      "name": "Yunos N Family",
+      "dish": "Mee rebus",
+      "area": "Ang Mo Kio",
+      "region": "North-East",
+      "address": "724 Ang Mo Kio Ave 6, #01-01, Singapore 560724",
+      "lat": 1.372,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "mee rebus",
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Nigel WON our hearts with the BEST Claypot Rice | Get Fed Ep 103",
+          "url": "https://www.youtube.com/watch?v=SdXJXe6PdXg",
+          "date": null
+        }
+      ],
+      "matchKey": "yunos n family|ang mo kio"
+    },
+    {
+      "id": "chops-and-sear",
+      "name": "Chops & Sear",
+      "dish": "Western chops",
+      "area": "Ang Mo Kio",
+      "region": "North-East",
+      "address": "Blk 529 Ang Mo Kio Ave 10, #01-2337 De Tian Coffeeshop, Singapore 560529",
+      "lat": 1.368,
+      "lng": 103.856,
+      "priceBand": "$",
+      "tags": [
+        "western",
+        "budget",
+        "coffeeshop"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "3 Food Recommendations UNDER $10?! | Get Fed Ep 128",
+          "url": "https://www.youtube.com/watch?v=f06h8CbCwPQ",
+          "date": null
+        }
+      ],
+      "matchKey": "chops sear|ang mo kio"
+    },
+    {
+      "id": "tian-wai-tian-fish-head-steamboat",
+      "name": "Tian Wai Tian Fish Head Steamboat",
+      "dish": "Fish head steamboat",
+      "area": "Hougang / Kovan",
+      "region": "North-East",
+      "address": "203 Hougang St 21, #01-89, Singapore 530203",
+      "lat": 1.361,
+      "lng": 103.886,
+      "priceBand": "unknown",
+      "tags": [
+        "fish head steamboat",
+        "zi char"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Trying Yiting’s Kovan Food Recommendations!! | Get Fed Ep 83",
+          "url": "https://www.youtube.com/watch?v=8y9ccTeBkq4",
+          "date": null
+        }
+      ],
+      "matchKey": "tian wai tian fish head steamboat|hougang kovan"
+    },
+    {
+      "id": "sin-chie-toke-huan-curry-rice",
+      "name": "Sin Chie Toke Huan Hainanese Curry Rice",
+      "dish": "Hainanese curry rice",
+      "area": "Kovan",
+      "region": "North-East",
+      "address": "1018 Upper Serangoon Rd, Singapore 534756",
+      "lat": 1.362,
+      "lng": 103.887,
+      "priceBand": "unknown",
+      "tags": [
+        "curry rice",
+        "hainanese"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Trying Yiting’s Kovan Food Recommendations!! | Get Fed Ep 83",
+          "url": "https://www.youtube.com/watch?v=8y9ccTeBkq4",
+          "date": null
+        }
+      ],
+      "matchKey": "sin chie toke huan hainanese curry rice|kovan"
+    },
+    {
+      "id": "huang-hong-ji-porridge",
+      "name": "Huang Hong Ji Porridge",
+      "dish": "Porridge",
+      "area": "Punggol",
+      "region": "North-East",
+      "address": "Blk 269A Punggol Field, #01-197, Singapore 822269",
+      "lat": 1.402,
+      "lng": 103.904,
+      "priceBand": "unknown",
+      "tags": [
+        "porridge"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Hidden Malaysian Zichar Gem in PUNGGOL!! | Get Fed Ep 96",
+          "url": "https://www.youtube.com/watch?v=f9RxEwRFXjU",
+          "date": null
+        }
+      ],
+      "matchKey": "huang hong ji porridge|punggol"
+    },
+    {
+      "id": "leong-ji-kitchen",
+      "name": "Leong Ji Kitchen",
+      "dish": "Malaysian zi char and rojak",
+      "area": "Punggol",
+      "region": "North-East",
+      "address": "Blk 658 Punggol E, #01-10, Singapore 820658",
+      "lat": 1.398,
+      "lng": 103.913,
+      "priceBand": "unknown",
+      "tags": [
+        "zi char",
+        "malaysian",
+        "rojak"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Hidden Malaysian Zichar Gem in PUNGGOL!! | Get Fed Ep 96",
+          "url": "https://www.youtube.com/watch?v=f9RxEwRFXjU",
+          "date": null
+        }
+      ],
+      "matchKey": "leong ji kitchen|punggol"
+    },
+    {
+      "id": "the-coco-rice",
+      "name": "The CoCo Rice",
+      "dish": "Coconut rice",
+      "area": "Punggol",
+      "region": "North-East",
+      "address": "1 Punggol Dr, #02-06, Singapore 828629",
+      "lat": 1.405,
+      "lng": 103.902,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "coconut rice"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "SethLui.com",
+          "platform": "youtube",
+          "title": "A Childhood Dream and A Taste of Home: The CoCo Rice",
+          "url": "https://www.youtube.com/watch?v=g0riNf_FhJ8",
+          "date": null
+        }
+      ],
+      "matchKey": "the coco rice|punggol"
+    },
+    {
+      "id": "blue-star-fried-hokkien-mee",
+      "name": "Blue Star Fried Hokkien Mee",
+      "dish": "Fried Hokkien prawn mee",
+      "area": "Hougang",
+      "region": "North-East",
+      "address": "105 Hougang Ave 1, #02-26, Singapore 530105",
+      "lat": 1.357,
+      "lng": 103.889,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "hokkien mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Eatbook",
+          "platform": "youtube",
+          "title": "Can We Find The Best Hokkien Mee In Singapore? | Eatbook Food Guide",
+          "url": "https://www.youtube.com/watch?v=yUOCRYO8bOE",
+          "date": null
+        }
+      ],
+      "matchKey": "blue star fried hokkien mee|hougang"
+    },
+    {
+      "id": "creme-by-lele-bakery",
+      "name": "Creme by Lele Bakery",
+      "dish": "Desserts and cakes",
+      "area": "Hougang",
+      "region": "North-East",
+      "address": "124 Hougang Ave 1, #01-1444, Singapore 530124",
+      "lat": 1.359,
+      "lng": 103.887,
+      "priceBand": "unknown",
+      "tags": [
+        "dessert",
+        "bakery",
+        "late night"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Cherylene and Ryan’s MOST GATEKEPT Dessert Spot! | Get Fed Ep 35",
+          "url": "https://www.youtube.com/watch?v=X8tYEE7oWdw",
+          "date": null
+        }
+      ],
+      "matchKey": "creme by lele bakery|hougang"
+    },
+    {
+      "id": "amk-abalone-minced-meat-noodles",
+      "name": "AMK Hainanese Abalone Minced Meat Noodles",
+      "dish": "Abalone minced meat noodles",
+      "area": "Upper Serangoon",
+      "region": "North-East",
+      "address": "969 Upper Serangoon Rd, Singapore 534723",
+      "lat": 1.364,
+      "lng": 103.881,
+      "priceBand": "unknown",
+      "tags": [
+        "bak chor mee",
+        "24 hours"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Eatbook",
+          "platform": "youtube",
+          "title": "We Tried Japanese-Style BAK CHOR MEE At Clementi! | Neighbourhood Gems",
+          "url": "https://www.youtube.com/watch?v=UK7myKp1n2Q",
+          "date": null
+        }
+      ],
+      "matchKey": "amk hainanese abalone minced meat noodles|upper serangoon"
+    },
+    {
+      "id": "yaowarat-thai-kway-chap",
+      "name": "Yaowarat Thai Kway Chap",
+      "dish": "Thai kway chap",
+      "area": "Upper Serangoon / Kovan",
+      "region": "North-East",
+      "address": "945 Upper Serangoon Rd, Singapore 534711",
+      "lat": 1.363,
+      "lng": 103.879,
+      "priceBand": "unknown",
+      "tags": [
+        "thai",
+        "kway chap",
+        "supper"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Eatbook",
+          "platform": "youtube",
+          "title": "Best Places to Eat After Midnight In Singapore: Ultimate 24-hour Food Supper Guide!",
+          "url": "https://www.youtube.com/watch?v=6T4ndV2iMm0",
+          "date": null
+        }
+      ],
+      "matchKey": "yaowarat thai kway chap|upper serangoon kovan"
+    },
+    {
+      "id": "mr-meepok",
+      "name": "Mr Meepok",
+      "dish": "Japanese-style bak chor mee",
+      "area": "Clementi",
+      "region": "West",
+      "address": "727 Clementi West Street 2, #01-294, Singapore 120727",
+      "lat": 1.305,
+      "lng": 103.761,
+      "priceBand": "unknown",
+      "tags": [
+        "bak chor mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Eatbook",
+          "platform": "youtube",
+          "title": "We Tried Japanese-Style BAK CHOR MEE At Clementi! | Neighbourhood Gems",
+          "url": "https://www.youtube.com/watch?v=UK7myKp1n2Q",
+          "date": null
+        }
+      ],
+      "matchKey": "mr meepok|clementi"
+    },
+    {
+      "id": "habib-family-restaurant-bukit-batok",
+      "name": "Habib Family Restaurant",
+      "dish": "Halal bak kut teh",
+      "area": "Bukit Batok",
+      "region": "West",
+      "address": "374 Bukit Batok Street 31, Singapore 650374",
+      "lat": 1.355,
+      "lng": 103.749,
+      "priceBand": "unknown",
+      "tags": [
+        "bak kut teh",
+        "halal"
+      ],
+      "halal": "yes",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Eatbook",
+          "platform": "youtube",
+          "title": "We Tried HALAL BAK KUT TEH In Singapore? | Neighbourhood Gems",
+          "url": "https://www.youtube.com/watch?v=gmKl-LQRONg",
+          "date": null
+        }
+      ],
+      "matchKey": "habib family restaurant|bukit batok"
+    },
+    {
+      "id": "kam-par-claypot",
+      "name": "Kam Par Claypot Bak Kut Teh & Claypot Chicken Rice",
+      "dish": "Claypot bak kut teh and claypot chicken rice",
+      "area": "Teck Whye",
+      "region": "West",
+      "address": "143 Teck Whye Ln, #01-243, Singapore 680143",
+      "lat": 1.386,
+      "lng": 103.746,
+      "priceBand": "unknown",
+      "tags": [
+        "bak kut teh",
+        "claypot"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Eatbook",
+          "platform": "youtube",
+          "title": "We Tried HALAL BAK KUT TEH In Singapore? | Neighbourhood Gems",
+          "url": "https://www.youtube.com/watch?v=gmKl-LQRONg",
+          "date": null
+        }
+      ],
+      "matchKey": "kam par claypot bak kut teh claypot chicken rice|teck whye"
+    },
+    {
+      "id": "joo-siah-bak-kut-teh",
+      "name": "Joo Siah Bak Kut Teh",
+      "dish": "Bak kut teh",
+      "area": "Jurong East",
+      "region": "West",
+      "address": "349 Jurong East Avenue 1, #01-1215, Singapore 600349",
+      "lat": 1.345,
+      "lng": 103.734,
+      "priceBand": "unknown",
+      "tags": [
+        "bak kut teh"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "SethLui.com",
+          "platform": "youtube",
+          "title": "A Generational Broth of Bliss: Joo Siah Bak Kut Teh",
+          "url": "https://www.youtube.com/watch?v=CHX4GllJRzY",
+          "date": null
+        }
+      ],
+      "matchKey": "joo siah bak kut teh|jurong east"
+    },
+    {
+      "id": "the-signature-patisserie",
+      "name": "The Signature Patisserie",
+      "dish": "Pastries and cakes",
+      "area": "Beauty World",
+      "region": "West",
+      "address": "21 Lor Kilat, #01-01, Singapore 598123",
+      "lat": 1.341,
+      "lng": 103.776,
+      "priceBand": "unknown",
+      "tags": [
+        "patisserie",
+        "bakery"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "SethLui.com",
+          "platform": "youtube",
+          "title": "A Family's Commitment: The Signature Patisserie",
+          "url": "https://www.youtube.com/watch?v=XL9EhCB0Dkk",
+          "date": null
+        }
+      ],
+      "matchKey": "the signature patisserie|beauty world"
+    },
+    {
+      "id": "nyonya-pok-pok-kay",
+      "name": "Nyonya Pok Pok Kay",
+      "dish": "Nyonya chicken",
+      "area": "Pasir Ris",
+      "region": "East",
+      "address": "110 Pasir Ris Central, #02-23 Hawker Centre, Singapore 519641",
+      "lat": 1.373,
+      "lng": 103.949,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "nyonya",
+        "chicken"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Chicken Dish that brought us BACK TO OUR CHILDHOOD?!! | Get Fed Ep 72",
+          "url": "https://www.youtube.com/watch?v=kUpdJDXGGYQ",
+          "date": null
+        }
+      ],
+      "matchKey": "nyonya pok pok kay|pasir ris"
+    },
+    {
+      "id": "luli-roasts",
+      "name": "Luli Roasts",
+      "dish": "Pour-over coffee and deli",
+      "area": "Toa Payoh",
+      "region": "Central",
+      "address": "Block 127 Lor 1 Toa Payoh, #01-68, Singapore 310127",
+      "lat": 1.339,
+      "lng": 103.844,
+      "priceBand": "$",
+      "tags": [
+        "coffee",
+        "roastery",
+        "wet market"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Miss Tam Chiak",
+          "platform": "instagram",
+          "title": "Lily runs @luliroasts, a small-batch roastery and deli tucked inside a Toa Payoh wet market",
+          "url": "https://www.instagram.com/reel/DhUlQJzJ2Hn/",
+          "date": "2026-12-23"
+        }
+      ],
+      "matchKey": "luli roasts|toa payoh"
+    },
+    {
+      "id": "ohdang",
+      "name": "Ohdang",
+      "dish": "Hokkien mee and local favourites",
+      "area": "Marsiling / Woodlands",
+      "region": "North",
+      "address": "10 Marsiling Industrial Estate Road 1, Singapore",
+      "lat": 1.443,
+      "lng": 103.774,
+      "priceBand": "$",
+      "tags": [
+        "hokkien mee",
+        "muslim-owned"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Farhah",
+          "platform": "instagram",
+          "title": "A Hokkien Mee spot in Woodlands serving local favourites with a halal twist.",
+          "url": "https://www.instagram.com/reel/Dgn8r-6TPKV/",
+          "date": "2026-12-06"
+        }
+      ],
+      "matchKey": "ohdang|marsiling woodlands"
+    },
+    {
+      "id": "curry-kong",
+      "name": "Curry Kong",
+      "dish": "Curry chicken bowl with rice",
+      "area": "Changi Business Park",
+      "region": "East",
+      "address": "1 Changi Business Park Crescent, Plaza 8, #01-07, Singapore 486025",
+      "lat": 1.334,
+      "lng": 103.963,
+      "priceBand": "$",
+      "tags": [
+        "curry rice",
+        "cai png"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Eatbook",
+          "platform": "article",
+          "title": "This Sibling-Run Eatery In Changi Has $1.90 Bee Hoon, Meatball Curry Rice And More",
+          "url": "https://eatbook.sg/curry-kong/",
+          "date": "2026-12-25"
+        }
+      ],
+      "matchKey": "curry kong|changi business park"
+    },
+    {
+      "id": "hao-qing-xiang",
+      "name": "Hao Qing Xiang",
+      "dish": "Tapioca kueh, yam cake and chee cheong fun",
+      "area": "Ang Mo Kio",
+      "region": "North-East",
+      "address": "628 Ang Mo Kio Avenue 4, #01-74, Singapore 560628",
+      "lat": 1.372,
+      "lng": 103.837,
+      "priceBand": "$",
+      "tags": [
+        "kueh",
+        "hawker",
+        "old-school"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Eatbook",
+          "platform": "article",
+          "title": "This 66-Year-Old Hawker Starts Work At 4AM To Make Tapioca Kueh, Yam Cake And More",
+          "url": "https://eatbook.sg/hao-qing-xiang/",
+          "date": "2026-12-24"
+        }
+      ],
+      "matchKey": "hao qing xiang|ang mo kio"
+    },
+    {
+      "id": "super-penyet",
+      "name": "Super Penyet",
+      "dish": "Nasi ayam penyet",
+      "area": "Chong Pang / Yishun",
+      "region": "North",
+      "address": "105 Yishun Ring Road, #01-170 Chong Pang Food Centre, Singapore 760105",
+      "lat": 1.43,
+      "lng": 103.829,
+      "priceBand": "$",
+      "tags": [
+        "ayam penyet",
+        "halal",
+        "hawker"
+      ],
+      "halal": "yes",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Miss Tam Chiak",
+          "platform": "article",
+          "title": "7 Sedap Halal Food To Try in Yishun And Woodlands",
+          "url": "https://www.misstamchiak.com/halal-food-yishun-woodlands/",
+          "date": "2016-09-26"
+        }
+      ],
+      "matchKey": "super penyet|chong pang yishun"
+    },
+    {
+      "id": "selera-menanti",
+      "name": "Selera Menanti Traditional Malay Cuisine",
+      "dish": "Nasi rawan and soto ayam",
+      "area": "Marsiling",
+      "region": "North",
+      "address": "Blk 21 Marsiling Lane, #01-120, Singapore 730021",
+      "lat": 1.432,
+      "lng": 103.774,
+      "priceBand": "$",
+      "tags": [
+        "malay",
+        "nasi rawan",
+        "halal",
+        "hawker"
+      ],
+      "halal": "yes",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Miss Tam Chiak",
+          "platform": "article",
+          "title": "7 Sedap Halal Food To Try in Yishun And Woodlands",
+          "url": "https://www.misstamchiak.com/halal-food-yishun-woodlands/",
+          "date": "2016-09-26"
+        }
+      ],
+      "matchKey": "selera menanti traditional malay cuisine|marsiling"
+    },
+    {
+      "id": "yan-ji-seafood-soup",
+      "name": "Yan Ji Seafood Soup",
+      "dish": "Seafood soup with crayfish",
+      "area": "Marsiling / Woodlands",
+      "region": "North",
+      "address": "4 Woodlands Street 12, #01-26 Marsiling Mall, Singapore 738623",
+      "lat": 1.433,
+      "lng": 103.78,
+      "priceBand": "unknown",
+      "tags": [
+        "seafood soup",
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Miss Tam Chiak",
+          "platform": "article",
+          "title": "The New Marsiling Mall has 70 Food Stalls - Here are Some Recommended Ones",
+          "url": "https://www.misstamchiak.com/marsiling-mall/",
+          "date": "2018-01-03"
+        }
+      ],
+      "matchKey": "yan ji seafood soup|marsiling woodlands"
+    },
+    {
+      "id": "ah-tan-wings",
+      "name": "Ah Tan Wings",
+      "dish": "Har cheong gai",
+      "area": "Yishun",
+      "region": "North",
+      "address": "51 Yishun Avenue 11, #01-40 Yishun Park Hawker Centre, Singapore 768867",
+      "lat": 1.431,
+      "lng": 103.841,
+      "priceBand": "$",
+      "tags": [
+        "har cheong gai",
+        "fried chicken",
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Miss Tam Chiak",
+          "platform": "article",
+          "title": "10 Places in Singapore That Serve Superb Fried Chicken",
+          "url": "https://www.misstamchiak.com/best-fried-chicken-singapore/",
+          "date": "2018-06-03"
+        }
+      ],
+      "matchKey": "ah tan wings|yishun"
+    },
+    {
+      "id": "yong-kee-claypot-bak-kut-teh",
+      "name": "Yong Kee Claypot Bak Kut Teh",
+      "dish": "Herbal and pepper claypot bak kut teh",
+      "area": "Taman Jurong",
+      "region": "West",
+      "address": "3 Yung Sheng Road, #02-78 Taman Jurong Market & Food Centre, Singapore 618499",
+      "lat": 1.338,
+      "lng": 103.721,
+      "priceBand": "$",
+      "tags": [
+        "bak kut teh",
+        "michelin guide",
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "SethLui.com",
+          "platform": "article",
+          "title": "Yong Kee Claypot Bak Kut Teh: Secret Michelin Guide hawker serves herbal & pepper pork bone soup",
+          "url": "https://sethlui.com/yong-kee-claypot-bak-kut-teh-singapore/",
+          "date": "2025-12-29"
+        }
+      ],
+      "matchKey": "yong kee claypot bak kut teh|taman jurong"
+    },
+    {
+      "id": "the-neighbourwok",
+      "name": "The Neighbourwok",
+      "dish": "Fried Hokkien prawn mee",
+      "area": "Bukit Batok",
+      "region": "West",
+      "address": "177 Bukit Batok West Ave 8, Get Together Coffeeshop, Singapore 650177",
+      "lat": 1.361,
+      "lng": 103.74,
+      "priceBand": "$",
+      "tags": [
+        "hokkien mee",
+        "coffeeshop"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "SethLui.com",
+          "platform": "article",
+          "title": "Hokkien mee showdown: The Neighbourwok vs 777 Fried Hokkien Prawn Mee vs Yong Heng Fried Squid Prawn Mee",
+          "url": "https://sethlui.com/the-neighbourwok-777-yong-heng-fried-squid-prawn-mee/",
+          "date": "2024-06-08"
+        }
+      ],
+      "matchKey": "the neighbourwok|bukit batok"
+    },
+    {
+      "id": "777-fried-hokkien-prawn-mee",
+      "name": "777 Fried Hokkien Prawn Mee",
+      "dish": "Fried Hokkien prawn mee with roasted pork",
+      "area": "Bukit Batok",
+      "region": "West",
+      "address": "155 Bukit Batok St 11, Singapore 650155",
+      "lat": 1.348,
+      "lng": 103.749,
+      "priceBand": "$",
+      "tags": [
+        "hokkien mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "SethLui.com",
+          "platform": "article",
+          "title": "Hokkien mee showdown: The Neighbourwok vs 777 Fried Hokkien Prawn Mee vs Yong Heng Fried Squid Prawn Mee",
+          "url": "https://sethlui.com/the-neighbourwok-777-yong-heng-fried-squid-prawn-mee/",
+          "date": "2024-06-08"
+        }
+      ],
+      "matchKey": "777 fried hokkien prawn mee|bukit batok"
+    },
+    {
+      "id": "yong-heng-fried-squid-prawn-mee",
+      "name": "Yong Heng Fried Squid Prawn Mee",
+      "dish": "Fried baby squid prawn mee",
+      "area": "Bukit Batok",
+      "region": "West",
+      "address": "155 Bukit Batok St 11, Singapore 650155",
+      "lat": 1.348,
+      "lng": 103.749,
+      "priceBand": "$",
+      "tags": [
+        "hokkien mee",
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "SethLui.com",
+          "platform": "article",
+          "title": "Hokkien mee showdown: The Neighbourwok vs 777 Fried Hokkien Prawn Mee vs Yong Heng Fried Squid Prawn Mee",
+          "url": "https://sethlui.com/the-neighbourwok-777-yong-heng-fried-squid-prawn-mee/",
+          "date": "2024-06-08"
+        }
+      ],
+      "matchKey": "yong heng fried squid prawn mee|bukit batok"
+    },
+    {
+      "id": "jue-yan-lor-mee",
+      "name": "Jue Yan Lor Mee",
+      "dish": "Signature lor mee",
+      "area": "Bukit Batok West",
+      "region": "West",
+      "address": "Bukit Batok West Hawker Centre #01-03, Singapore",
+      "lat": 1.356,
+      "lng": 103.733,
+      "priceBand": "$",
+      "tags": [
+        "lor mee",
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "SethLui.com",
+          "platform": "article",
+          "title": "12 best stalls in Bukit Batok West Hawker Centre for F&B options besides Le Quest",
+          "url": "https://sethlui.com/bukit-batok-west-hawker-centre-food-guide-singapore/",
+          "date": "2025-04-19"
+        }
+      ],
+      "matchKey": "jue yan lor mee|bukit batok west"
+    },
+    {
+      "id": "uncle-penyet",
+      "name": "Uncle Penyet",
+      "dish": "Ayam penyet",
+      "area": "Punggol",
+      "region": "North-East",
+      "address": "One Punggol Hawker Centre #02-01, Punggol, Singapore",
+      "lat": 1.405,
+      "lng": 103.902,
+      "priceBand": "$",
+      "tags": [
+        "ayam penyet",
+        "halal",
+        "hawker"
+      ],
+      "halal": "yes",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "DanielFoodDiary",
+          "platform": "article",
+          "title": "One Punggol Hawker Centre Opens With 34 Stalls And 700 Seats – Eng Kee Chicken Wings, Uncle Penyet, No. 25 Minced Meat Noodle",
+          "url": "https://danielfooddiary.com/2022/10/31/onepunggolhawkercentre/",
+          "date": "2022-10-31"
+        }
+      ],
+      "matchKey": "uncle penyet|punggol"
+    },
+    {
+      "id": "no-25-minced-meat-noodle",
+      "name": "No. 25 Minced Meat Noodle",
+      "dish": "Signature minced meat noodles",
+      "area": "Punggol",
+      "region": "North-East",
+      "address": "One Punggol Hawker Centre #02-28, Punggol, Singapore",
+      "lat": 1.405,
+      "lng": 103.902,
+      "priceBand": "$",
+      "tags": [
+        "bak chor mee",
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "DanielFoodDiary",
+          "platform": "article",
+          "title": "One Punggol Hawker Centre Opens With 34 Stalls And 700 Seats – Eng Kee Chicken Wings, Uncle Penyet, No. 25 Minced Meat Noodle",
+          "url": "https://danielfooddiary.com/2022/10/31/onepunggolhawkercentre/",
+          "date": "2022-10-31"
+        }
+      ],
+      "matchKey": "no 25 minced meat noodle|punggol"
+    },
+    {
+      "id": "maruhachi-donburi-curry",
+      "name": "Maruhachi Donburi & Curry",
+      "dish": "Tonkatsu donburi and curry rice",
+      "area": "Punggol",
+      "region": "North-East",
+      "address": "671 Edgefield Plains, Singapore 821673",
+      "lat": 1.399,
+      "lng": 103.912,
+      "priceBand": "$$",
+      "tags": [
+        "tonkatsu",
+        "japanese",
+        "kopitiam"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "DanielFoodDiary",
+          "platform": "article",
+          "title": "Maruhachi Donburi & Curry – Restaurant Quality Tonkatsu In A Kopitam, At Havelock Road And Punggol",
+          "url": "https://danielfooddiary.com/2021/10/04/maruhachi/",
+          "date": "2021-10-04"
+        }
+      ],
+      "matchKey": "maruhachi donburi curry|punggol"
+    },
+    {
+      "id": "ah-lock-hakka-tofu-bowl",
+      "name": "Ah Lock Hakka Tofu Bowl",
+      "dish": "Hakka tofu bowl",
+      "area": "Yishun",
+      "region": "North",
+      "address": "51 Yishun Avenue 11, #01-08 Yishun Park Hawker Centre, Singapore 768867",
+      "lat": 1.431,
+      "lng": 103.841,
+      "priceBand": "$",
+      "tags": [
+        "hakka",
+        "tofu",
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Ladyironchef",
+          "platform": "article",
+          "title": "11 Yishun Food Places Including Laksa, Chicken Rice, Nasi Lemak & Har Cheong Gai",
+          "url": "https://www.ladyironchef.com/2019/09/yishun-best-food-places/",
+          "date": null
+        }
+      ],
+      "matchKey": "ah lock hakka tofu bowl|yishun"
+    },
+    {
+      "id": "chong-pang-nasi-lemak",
+      "name": "Chong Pang Nasi Lemak",
+      "dish": "Nasi lemak",
+      "area": "Sembawang",
+      "region": "North",
+      "address": "447 Sembawang Road, Singapore 758404",
+      "lat": 1.442,
+      "lng": 103.825,
+      "priceBand": "unknown",
+      "tags": [
+        "nasi lemak",
+        "supper"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Ladyironchef",
+          "platform": "article",
+          "title": "11 Yishun Food Places Including Laksa, Chicken Rice, Nasi Lemak & Har Cheong Gai",
+          "url": "https://www.ladyironchef.com/2019/09/yishun-best-food-places/",
+          "date": null
+        }
+      ],
+      "matchKey": "chong pang nasi lemak|sembawang"
+    },
+    {
+      "id": "feng-zhen-lor-mee",
+      "name": "Feng Zhen Lor Mee",
+      "dish": "Traditional lor mee",
+      "area": "Taman Jurong",
+      "region": "West",
+      "address": "3 Yung Sheng Road, #03-146 Taman Jurong Food Centre, Singapore 618499",
+      "lat": 1.338,
+      "lng": 103.721,
+      "priceBand": "$",
+      "tags": [
+        "lor mee",
+        "michelin plate",
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "HungryGoWhere",
+          "platform": "article",
+          "title": "11 Jurong West food gems to try in 2023",
+          "url": "https://hungrygowhere.com/what-to-eat/jurong-west-best-food/",
+          "date": null
+        }
+      ],
+      "matchKey": "feng zhen lor mee|taman jurong"
+    },
+    {
+      "id": "boon-lay-power-nasi-lemak",
+      "name": "Boon Lay Power Nasi Lemak",
+      "dish": "Nasi lemak chicken set",
+      "area": "Boon Lay",
+      "region": "West",
+      "address": "221B Boon Lay Place, #01-06 Boon Lay Place Market and Food Village, Singapore",
+      "lat": 1.345,
+      "lng": 103.712,
+      "priceBand": "$",
+      "tags": [
+        "nasi lemak",
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "HungryGoWhere",
+          "platform": "article",
+          "title": "11 Jurong West food gems to try in 2023",
+          "url": "https://hungrygowhere.com/what-to-eat/jurong-west-best-food/",
+          "date": null
+        }
+      ],
+      "matchKey": "boon lay power nasi lemak|boon lay"
+    },
+    {
+      "id": "traditional-hakka-lui-cha-boon-lay",
+      "name": "Traditional Hakka Lui Cha",
+      "dish": "Hakka thunder tea rice",
+      "area": "Boon Lay",
+      "region": "West",
+      "address": "221B Boon Lay Place, #01-96 Boon Lay Place Market and Food Village, Singapore",
+      "lat": 1.345,
+      "lng": 103.712,
+      "priceBand": "$",
+      "tags": [
+        "hakka",
+        "thunder tea rice",
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "HungryGoWhere",
+          "platform": "article",
+          "title": "11 Jurong West food gems to try in 2023",
+          "url": "https://hungrygowhere.com/what-to-eat/jurong-west-best-food/",
+          "date": null
+        }
+      ],
+      "matchKey": "traditional hakka lui cha|boon lay"
+    },
+    {
+      "id": "pin-wei-chee-cheong-fun",
+      "name": "Pin Wei Hong Kong Style Chee Cheong Fun",
+      "dish": "Chee cheong fun",
+      "area": "Sengkang / Anchorvale",
+      "region": "North-East",
+      "address": "Anchorvale Village Hawker Centre #02-04, Sengkang, Singapore",
+      "lat": 1.392,
+      "lng": 103.885,
+      "priceBand": "unknown",
+      "tags": [
+        "chee cheong fun",
+        "dim sum"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "The Smart Local",
+          "platform": "article",
+          "title": "Anchorvale Village Sengkang Guide - Mall In The North-East",
+          "url": "https://thesmartlocal.com/read/anchorvale-village-sengkang/",
+          "date": "2024-05-20"
+        }
+      ],
+      "matchKey": "pin wei hong kong style chee cheong fun|sengkang anchorvale"
+    },
+    {
+      "id": "original-simon-road-hokkien-mee",
+      "name": "Original Simon Road Hokkien Mee",
+      "dish": "Hokkien mee",
+      "area": "Sengkang / Anchorvale",
+      "region": "North-East",
+      "address": "Anchorvale Village Hawker Centre #02-06, Sengkang, Singapore",
+      "lat": 1.392,
+      "lng": 103.885,
+      "priceBand": "unknown",
+      "tags": [
+        "hokkien mee",
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "The Smart Local",
+          "platform": "article",
+          "title": "Anchorvale Village Sengkang Guide - Mall In The North-East",
+          "url": "https://thesmartlocal.com/read/anchorvale-village-sengkang/",
+          "date": "2024-05-20"
+        }
+      ],
+      "matchKey": "original simon road hokkien mee|sengkang anchorvale"
+    },
+    {
+      "id": "tomyum-mama",
+      "name": "TOMYUM MAMA",
+      "dish": "Tom yum mama noodles",
+      "area": "Upper Thomson",
+      "region": "Central",
+      "address": "244P Upper Thomson Rd, Singapore 574369",
+      "lat": 1.355,
+      "lng": 103.83,
+      "priceBand": "unknown",
+      "tags": [
+        "thai",
+        "tomyum",
+        "noodles"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Is THIS the BEST Crispy Prata in SINGAPORE?!! | Get Fed Ep 65",
+          "url": "https://www.youtube.com/watch?v=g7eVCJ52zrA",
+          "date": null
+        }
+      ],
+      "matchKey": "tomyum mama|upper thomson"
+    },
+    {
+      "id": "leong-hua-wan-ton-noodles",
+      "name": "Leong Hua Wan Ton Noodles",
+      "dish": "Wanton noodles",
+      "area": "Geylang",
+      "region": "Central",
+      "address": "783 Geylang Rd, Singapore 389672",
+      "lat": 1.317,
+      "lng": 103.885,
+      "priceBand": "unknown",
+      "tags": [
+        "wanton mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Trying out nostalgic food back in the 1960s?! | Get Fed Ep 105",
+          "url": "https://www.youtube.com/watch?v=mOhQ9nQGUIk",
+          "date": null
+        }
+      ],
+      "matchKey": "leong hua wan ton noodles|geylang"
+    },
+    {
+      "id": "nan-xiang-chicken-rice",
+      "name": "Nan Xiang Chicken Rice",
+      "dish": "Chicken rice",
+      "area": "Tanjong Katong",
+      "region": "East",
+      "address": "271 Tanjong Katong Rd, Singapore 437054",
+      "lat": 1.308,
+      "lng": 103.897,
+      "priceBand": "unknown",
+      "tags": [
+        "chicken rice"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Trying out nostalgic food back in the 1960s?! | Get Fed Ep 105",
+          "url": "https://www.youtube.com/watch?v=mOhQ9nQGUIk",
+          "date": null
+        }
+      ],
+      "matchKey": "nan xiang chicken rice|tanjong katong"
     }
   ]
 }

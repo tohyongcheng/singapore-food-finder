@@ -40,16 +40,20 @@ function creatorNames(p) { return [...new Set((p.mentions || []).map((m) => m.cr
 function mentionVerb(m) {
   return m.platform === 'youtube' ? 'watch' : m.platform === 'instagram' || m.platform === 'tiktok' ? 'view post' : 'read';
 }
-function mentionsHtml(p) {
+function mentionsHtml(p, limit = Infinity) {
   const names = creatorNames(p);
   const head = names.length > 1
     ? `Featured by <strong>${names.length} creators</strong> (${esc(names.join(', '))}):`
     : `Featured by <strong>${esc(names[0] || '')}</strong>:`;
-  const items = (p.mentions || []).map((m) => `<li>
+  const all = p.mentions || [];
+  const items = all.slice(0, limit).map((m) => `<li>
       <span class="platform-tag platform-${esc(m.platform)}">${esc(PLATFORM_LABEL[m.platform] || m.platform)}</span>
       <strong>${esc(m.creator)}</strong> — <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${mentionVerb(m)}: “${esc(m.title)}”</a>${m.date ? ` <span class="meta">(${esc(m.date)})</span>` : ''}
     </li>`).join('');
-  return `${head}<ul class="mentions">${items}</ul>`;
+  const more = all.length > limit
+    ? `<p class="more-mentions">+ ${all.length - limit} more creator ${all.length - limit === 1 ? 'mention' : 'mentions'} in details</p>`
+    : '';
+  return `${head}<ul class="mentions">${items}</ul>${more}`;
 }
 
 /* ---------- auth UI ---------- */
@@ -149,6 +153,7 @@ function visiblePlaces() {
     if (f.price && p.priceBand !== f.price) return false;
     if (f.halal && p.halal !== 'yes') return false;
     if (f.favs && !state.favourites.has(p.id)) return false;
+    if (window.SFFEaten && !window.SFFEaten.matches(p.id)) return false; /* SFF-EATEN hook: All/Eaten/Not-yet filter (public/eaten.js) */
     if (f.radius && (p.distanceKm == null || p.distanceKm > f.radius)) return false;
     if (f.q) {
       const hay = `${p.name} ${p.dish} ${p.area} ${p.address} ${creatorNames(p).join(' ')} ${(p.mentions || []).map((m) => m.title).join(' ')} ${(p.tags || []).join(' ')}`.toLowerCase();
@@ -182,7 +187,7 @@ function badges(p) {
 }
 function cardHtml(p) {
   const fav = state.favourites.has(p.id);
-  return `<article class="card${p.id === state.selectedId ? ' selected' : ''}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="Details for ${esc(p.name)}">
+  return `<article class="card${p.id === state.selectedId ? ' selected' : ''}" data-id="${esc(p.id)}">
     <div class="card-top">
       <h3>${esc(p.name)}</h3>
       <button class="fav-btn" type="button" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Remove' : 'Save'} ${esc(p.name)} ${fav ? 'from' : 'to'} favourites">${HEART}</button>
@@ -190,22 +195,46 @@ function cardHtml(p) {
     <p class="dish">${esc(p.dish)}</p>
     <p class="meta">${esc(p.area)} · ${esc(p.address)}</p>
     <div class="badges">${badges(p)}</div>
-    <div class="credit">${mentionsHtml(p)}</div>
+    <div class="credit">${mentionsHtml(p, 3)}</div>
     <div class="card-actions">
-      <a class="btn btn-ghost" href="${esc(mapsDirectionsUrl(p))}" target="_blank" rel="noopener noreferrer">Directions</a>
-      <a class="btn btn-ghost" href="${esc(mapsSearchUrl(p))}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
-      <button class="btn btn-ghost" type="button" data-share="${esc(p.id)}">Copy link</button>
+      <a class="btn btn-primary" href="${esc(mapsDirectionsUrl(p))}" target="_blank" rel="noopener noreferrer" aria-label="Directions to ${esc(p.name)}">Directions</a>
+      <button class="btn btn-ghost" type="button" data-detail="${esc(p.id)}">Details</button>
+      <button class="btn btn-ghost" type="button" data-share="${esc(p.id)}" aria-label="Share ${esc(p.name)}">Share</button>
     </div>
   </article>`;
 }
+function activeFilterCount() {
+  const f = currentFilters();
+  return [f.region, f.creator, f.platform, f.tag, f.price, f.radius, f.halal, f.favs]
+    .filter(Boolean).length;
+}
 function renderList() {
   const list = visiblePlaces();
-  $('#places').innerHTML = list.map(cardHtml).join('');
+  const placesEl = $('#places');
+  placesEl.innerHTML = list.map(cardHtml).join('');
+  placesEl.setAttribute('aria-busy', 'false');
   $('#places-empty').hidden = list.length > 0;
   $('#result-count').textContent = list.length === 1
     ? '1 shiok spot found'
     : `${list.length} shiok spots found${state.userPos ? ', nearest first' : ''}`;
+  const n = activeFilterCount();
+  const badge = $('#filters-count');
+  badge.hidden = n === 0;
+  badge.textContent = n ? String(n) : '';
   syncMarkers(list);
+}
+/* Mobile: one pane at a time. Desktop shows both regardless of data-view. */
+function switchView(view) {
+  $('#app-grid').dataset.view = view;
+  $('#view-list').setAttribute('aria-pressed', String(view === 'list'));
+  $('#view-map').setAttribute('aria-pressed', String(view === 'map'));
+  if (view === 'map' && state.map) {
+    // Map was display:none; nudge both engines to recompute their size.
+    requestAnimationFrame(() => {
+      if (state.map.kind === 'leaflet') state.map.map.invalidateSize();
+      else if (window.google?.maps) google.maps.event.trigger(state.map.map, 'resize');
+    });
+  }
 }
 function creatorHandleLinks(c) {
   const links = [];
@@ -244,13 +273,15 @@ function openDetail(id) {
       <a class="btn btn-primary" href="${esc(mapsDirectionsUrl(p))}" target="_blank" rel="noopener noreferrer">Get directions</a>
       <a class="btn btn-ghost" href="${esc(mapsSearchUrl(p))}" target="_blank" rel="noopener noreferrer">Google Maps</a>
       <button class="btn btn-ghost" type="button" data-fav="${esc(p.id)}" aria-pressed="${fav}">${fav ? 'Saved to favourites' : 'Save to favourites'}</button>
-      <button class="btn btn-ghost" type="button" data-share="${esc(p.id)}">Copy link</button>
+      <button class="btn btn-ghost" type="button" data-share="${esc(p.id)}">Share</button>
     </div>`;
+  $('#detail-body').dataset.placeId = p.id; /* SFF-EATEN hook: lets public/eaten.js decorate the detail view */
   const dialog = $('#detail');
   if (!dialog.open) dialog.showModal();
   renderList();
   focusMarker(p);
 }
+window.SFFOpenDetail = openDetail; /* SFF-EATEN hook: "surprise me" pick in public/eaten.js */
 
 /* ---------- map ---------- */
 const SG_CENTER = { lat: 1.3521, lng: 103.8198 };
@@ -342,8 +373,13 @@ function locate() {
     return;
   }
   status.textContent = 'Finding you… allow location access when your browser asks.';
+  const btn = $('#locate');
+  btn.disabled = true;
+  btn.setAttribute('aria-busy', 'true');
+  const done = () => { btn.disabled = false; btn.removeAttribute('aria-busy'); };
   navigator.geolocation.getCurrentPosition(
     (pos) => {
+      done();
       state.userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       $('#filter-radius').disabled = false;
       $('#sort').value = 'nearest';
@@ -352,6 +388,7 @@ function locate() {
       renderList();
     },
     (err) => {
+      done();
       status.textContent = err.code === err.PERMISSION_DENIED
         ? 'No worries — location is off, so we’ll show featured spots island-wide. You can enable it anytime with the button above.'
         : 'Couldn’t get your location just now — browsing by area still works great.';
@@ -383,6 +420,13 @@ function bindEvents() {
     document.getElementById(id).addEventListener('change', renderList);
   }
   $('#locate').addEventListener('click', locate);
+  $('#filters-toggle').addEventListener('click', () => {
+    const panel = $('#filters-panel');
+    const open = panel.classList.toggle('open');
+    $('#filters-toggle').setAttribute('aria-expanded', String(open));
+  });
+  $('#view-list').addEventListener('click', () => switchView('list'));
+  $('#view-map').addEventListener('click', () => switchView('map'));
   $('#clear-filters').addEventListener('click', () => {
     $('#search').value = '';
     for (const id of ['filter-region', 'filter-creator', 'filter-platform', 'filter-tag', 'filter-price', 'filter-radius']) document.getElementById(id).value = '';
@@ -395,12 +439,11 @@ function bindEvents() {
     if (favBtn) { e.stopPropagation(); toggleFavourite(favBtn.dataset.fav); return; }
     const shareBtn = e.target.closest('[data-share]');
     if (shareBtn) { e.stopPropagation(); sharePlace(shareBtn.dataset.share, shareBtn); return; }
+    const detailBtn = e.target.closest('[data-detail]');
+    if (detailBtn) { e.stopPropagation(); openDetail(detailBtn.dataset.detail); return; }
     if (e.target.closest('a')) return;
-    const card = e.target.closest('.card');
+    const card = e.target.closest('.card:not(.skeleton)');
     if (card) openDetail(card.dataset.id);
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && e.target.classList?.contains('card')) openDetail(e.target.dataset.id);
   });
   $('#detail-close').addEventListener('click', () => $('#detail').close());
   $('#detail').addEventListener('click', (e) => { if (e.target === $('#detail')) $('#detail').close(); });
@@ -423,6 +466,8 @@ function bindEvents() {
   try {
     await loadData();
   } catch {
+    $('#places').innerHTML = '';
+    $('#places').setAttribute('aria-busy', 'false');
     $('#places-error').hidden = false;
     $('#result-count').textContent = '';
     return;

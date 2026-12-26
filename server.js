@@ -4,7 +4,8 @@
  *
  * - Serves the static frontend from /public
  * - Google (Gmail) OAuth 2.0 authorization-code sign-in, signed httpOnly cookie
- * - JSON APIs: /api/config, /api/me, /api/places, /api/creators, /api/feed
+ * - JSON APIs: /api/config, /api/me, /api/places, /api/creators, /api/feed,
+ *   /api/leaderboard (opt-in public ranking by places eaten; see below)
  * - /api/feed pulls creator RSS feeds live (cached), falling back to
  *   data/latest.json (refreshed daily by GitHub Actions) on any failure.
  *
@@ -18,6 +19,7 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
+const os = require('node:os');
 
 const ROOT = __dirname;
 const PUBLIC_DIR = path.join(ROOT, 'public');
@@ -257,6 +259,198 @@ async function authCallback(req, res, url) {
   }
 }
 
+// ---------- leaderboard ----------
+// Opt-in public ranking: display name + how many places someone has eaten.
+// Privacy: GET responses never contain emails, session data, guest tokens or
+// internal keys — only displayName, guest flag, counts and last-active date.
+// Identity: signed-in users are keyed server-side by a hash of their email;
+// guests by a hash of a random client token (localStorage). Opting out
+// deletes the entry outright.
+//
+// Persistence honesty: entries live in one JSON file. Railway's filesystem
+// is ephemeral, so by default (os.tmpdir) the board resets on redeploy.
+// For durability, attach a Railway volume and set LEADERBOARD_DATA_PATH to
+// a path on it (e.g. /data/leaderboard.json), or swap this storage layer
+// for Postgres — all reads/writes go through leaderboardStore below, so
+// that swap stays contained. No DB is bundled (zero dependencies).
+const LEADERBOARD_DATA_PATH = process.env.LEADERBOARD_DATA_PATH
+  || path.join(os.tmpdir(), 'singapore-food-finder-leaderboard.json');
+const LEADERBOARD_MAX_IDS = 1000;
+const LEADERBOARD_MAX_BODY = 64 * 1024;
+
+const leaderboardStore = (() => {
+  let cache = null; // { version: 1, entries: { [internalKey]: entry } }
+  function load() {
+    if (cache) return cache;
+    try {
+      const parsed = JSON.parse(fs.readFileSync(LEADERBOARD_DATA_PATH, 'utf8'));
+      cache = parsed && parsed.entries && typeof parsed.entries === 'object'
+        ? { version: 1, entries: parsed.entries } : { version: 1, entries: {} };
+    } catch { cache = { version: 1, entries: {} }; }
+    return cache;
+  }
+  function persist() {
+    // Atomic-ish: write a temp file in the same directory, then rename.
+    const dir = path.dirname(LEADERBOARD_DATA_PATH);
+    fs.mkdirSync(dir, { recursive: true });
+    const tmp = path.join(dir, `.leaderboard-${process.pid}-${Date.now()}.tmp`);
+    fs.writeFileSync(tmp, JSON.stringify(cache));
+    fs.renameSync(tmp, LEADERBOARD_DATA_PATH);
+  }
+  return {
+    all: () => Object.values(load().entries),
+    get: (key) => load().entries[key] || null,
+    put: (key, entry) => { load().entries[key] = entry; persist(); },
+    remove: (key) => {
+      if (!load().entries[key]) return false;
+      delete cache.entries[key];
+      persist();
+      return true;
+    },
+  };
+})();
+
+function leaderboardKey(req, body) {
+  const user = readSession(req);
+  if (user && user.email) {
+    return { key: `user:${crypto.createHash('sha256').update(user.email.trim().toLowerCase()).digest('hex')}`, guest: false };
+  }
+  const token = body && typeof body.guestToken === 'string' ? body.guestToken : '';
+  if (/^[A-Za-z0-9_-]{16,128}$/.test(token)) {
+    return { key: `guest:${crypto.createHash('sha256').update(token).digest('hex')}`, guest: true };
+  }
+  return null;
+}
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    let size = 0;
+    req.on('data', (chunk) => {
+      size += chunk.length;
+      if (size > LEADERBOARD_MAX_BODY) { reject(new Error('body_too_large')); req.destroy(); return; }
+      chunks.push(chunk);
+    });
+    req.on('end', () => {
+      try { resolve(chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}); }
+      catch { reject(new Error('invalid_json')); }
+    });
+    req.on('error', reject);
+  });
+}
+
+// Basic per-IP rate limit for leaderboard writes (30/min is plenty for a
+// debounced check-off sync; reads are cheap and unlimited).
+const leaderboardHits = new Map();
+function leaderboardRateLimited(req) {
+  const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').split(',')[0].trim();
+  const now = Date.now();
+  const hits = (leaderboardHits.get(ip) || []).filter((t) => now - t < 60 * 1000);
+  hits.push(now);
+  if (leaderboardHits.size > 5000) leaderboardHits.clear();
+  leaderboardHits.set(ip, hits);
+  return hits.length > 30;
+}
+
+function validPlaceIds() {
+  const data = readJson('places.json', { places: [] });
+  const places = Array.isArray(data.places) ? data.places : [];
+  return { ids: new Set(places.map((p) => p.id)), total: places.length };
+}
+
+function publicLeaderboard() {
+  const { total } = validPlaceIds();
+  const sorted = leaderboardStore.all()
+    .map((e) => ({
+      displayName: e.displayName,
+      guest: Boolean(e.guest),
+      eatenCount: Array.isArray(e.eatenPlaceIds) ? e.eatenPlaceIds.length : 0,
+      totalPlaces: total,
+      pct: total ? Math.round(((Array.isArray(e.eatenPlaceIds) ? e.eatenPlaceIds.length : 0) / total) * 100) : 0,
+      lastActiveAt: e.lastActiveAt || null,
+      updatedAt: e.updatedAt || null,
+    }))
+    // Most eaten first; ties go to whoever reached the count first.
+    .sort((a, b) => b.eatenCount - a.eatenCount
+      || String(a.updatedAt || '').localeCompare(String(b.updatedAt || ''))
+      || a.displayName.localeCompare(b.displayName));
+  let rank = 0;
+  let prevCount = null;
+  const entries = sorted.map((e, i) => {
+    if (e.eatenCount !== prevCount) { rank = i + 1; prevCount = e.eatenCount; } // competition ranking: 1, 2, 2, 4
+    const { updatedAt, ...pub } = e;
+    return { rank, ...pub };
+  });
+  const recent = [...sorted]
+    .filter((e) => e.updatedAt)
+    .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)))
+    .slice(0, 8)
+    .map((e) => ({ displayName: e.displayName, guest: e.guest, eatenCount: e.eatenCount, lastActiveAt: e.lastActiveAt }));
+  return { totalPlaces: total, entries, recent, updatedAt: new Date().toISOString() };
+}
+
+async function leaderboardSync(req, res) {
+  if (leaderboardRateLimited(req)) return sendJson(res, 429, { error: 'rate_limited', message: 'Slow down a bit — try again in a minute.' });
+  let body;
+  try { body = await readJsonBody(req); }
+  catch (err) { return sendJson(res, err.message === 'body_too_large' ? 413 : 400, { error: err.message }); }
+  const identity = leaderboardKey(req, body);
+  if (!identity) return sendJson(res, 401, { error: 'identity_required', message: 'Sign in with Gmail, or send a guest token.' });
+  const displayName = String(body.displayName || '').replace(/[<>\u0000-\u001f\u007f]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+  if (!displayName) return sendJson(res, 400, { error: 'display_name_required', message: 'Pick a display name for the leaderboard.' });
+  if (!Array.isArray(body.eatenPlaceIds)) return sendJson(res, 400, { error: 'eaten_place_ids_required' });
+  if (body.eatenPlaceIds.length > LEADERBOARD_MAX_IDS) return sendJson(res, 400, { error: 'too_many_place_ids', max: LEADERBOARD_MAX_IDS });
+  const { ids, total } = validPlaceIds();
+  const eatenPlaceIds = [...new Set(body.eatenPlaceIds.filter((id) => typeof id === 'string' && ids.has(id)))];
+  const ignored = body.eatenPlaceIds.length - eatenPlaceIds.length;
+  const lastActiveAt = typeof body.lastActiveAt === 'string' && /^\d{4}-\d{2}-\d{2}/.test(body.lastActiveAt)
+    ? body.lastActiveAt.slice(0, 10) : null;
+  const existing = leaderboardStore.get(identity.key);
+  const now = new Date().toISOString();
+  leaderboardStore.put(identity.key, {
+    displayName,
+    guest: identity.guest,
+    eatenPlaceIds,
+    lastActiveAt,
+    // Keep the original join time; updatedAt only moves when the count or
+    // name actually changes, so tie-breaking rewards reaching a count first.
+    joinedAt: existing ? existing.joinedAt : now,
+    updatedAt: existing && existing.displayName === displayName
+      && JSON.stringify(existing.eatenPlaceIds) === JSON.stringify(eatenPlaceIds)
+      ? existing.updatedAt : now,
+  });
+  return sendJson(res, 200, {
+    ok: true,
+    entry: { displayName, guest: identity.guest, eatenCount: eatenPlaceIds.length, totalPlaces: total, ignoredPlaceIds: ignored },
+    leaderboard: publicLeaderboard(),
+  });
+}
+
+async function leaderboardOptOut(req, res) {
+  if (leaderboardRateLimited(req)) return sendJson(res, 429, { error: 'rate_limited' });
+  let body = {};
+  try { body = await readJsonBody(req); } catch { /* empty body is fine for signed-in users */ }
+  const identity = leaderboardKey(req, body);
+  if (!identity) return sendJson(res, 401, { error: 'identity_required' });
+  const removed = leaderboardStore.remove(identity.key);
+  return sendJson(res, 200, { ok: true, removed, leaderboard: publicLeaderboard() });
+}
+
+async function leaderboardMe(req, res) {
+  let body = {};
+  try { body = await readJsonBody(req); } catch { /* see opt-out */ }
+  const identity = leaderboardKey(req, body);
+  if (!identity) return sendJson(res, 200, { optedIn: false });
+  const entry = leaderboardStore.get(identity.key);
+  if (!entry) return sendJson(res, 200, { optedIn: false, guest: identity.guest });
+  return sendJson(res, 200, {
+    optedIn: true,
+    guest: identity.guest,
+    displayName: entry.displayName,
+    eatenCount: Array.isArray(entry.eatenPlaceIds) ? entry.eatenPlaceIds.length : 0,
+  });
+}
+
 // ---------- server ----------
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, APP_URL);
@@ -289,6 +483,13 @@ const server = http.createServer(async (req, res) => {
       const items = await fetchFeed();
       return sendJson(res, 200, { items: items.slice(0, 30), fetchedAt: new Date(feedCache.at || Date.now()).toISOString() });
     }
+    // Leaderboard is public to view (that's the point); writes are opt-in.
+    if (pathname === '/api/leaderboard' && req.method === 'GET') {
+      return sendJson(res, 200, publicLeaderboard());
+    }
+    if (pathname === '/api/leaderboard/sync' && req.method === 'POST') return await leaderboardSync(req, res);
+    if (pathname === '/api/leaderboard/opt-out' && (req.method === 'POST' || req.method === 'DELETE')) return await leaderboardOptOut(req, res);
+    if (pathname === '/api/leaderboard/me' && req.method === 'POST') return await leaderboardMe(req, res);
     if (pathname === '/auth/google') return authStart(req, res);
     if (pathname === '/auth/google/callback') return await authCallback(req, res, url);
     if (pathname === '/auth/logout') {
