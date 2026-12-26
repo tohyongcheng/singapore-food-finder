@@ -1,0 +1,134 @@
+{
+  "creators": [
+    {
+      "blurb": "Overkill Singapore's Get Fed crew hunt down hawker gems and heartland eats across the island, episode by episode.",
+      "instagram": "getfedsg",
+      "name": "Get Fed",
+      "tiktok": "getfedsg",
+      "url": "https://www.youtube.com/@overkillsingapore",
+      "youtube": "https://www.youtube.com/@overkillsingapore",
+      "youtubeChannelId": "UCN4KjsqbovLvPiAnyp64mIQ",
+      "youtubeHandle": "@overkillsingapore"
+    },
+    {
+      "blurb": "Singapore's video-first food team — taste tests, hawker guides and hidden gems, on YouTube, Instagram and eatbook.sg.",
+      "instagram": "eatbooksg",
+      "name": "Eatbook",
+      "tiktok": null,
+      "url": "https://eatbook.sg/",
+      "youtube": "https://www.youtube.com/channel/UC9YZFtyku73zkyXx1a8Ez-g",
+      "youtubeChannelId": "UC9YZFtyku73zkyXx1a8Ez-g",
+      "youtubeHandle": null
+    },
+    {
+      "blurb": "One of Singapore's most-read food publications, covering everything from hawker stalls to halal-certified gems.",
+      "instagram": "sethluicious",
+      "name": "SethLui.com",
+      "tiktok": "sethlui.com",
+      "url": "https://sethlui.com/",
+      "youtube": "https://www.youtube.com/@sethluifoodtravel",
+      "youtubeChannelId": null,
+      "youtubeHandle": "@sethluifoodtravel"
+    },
+    {
+      "blurb": "Daniel Ang's long-running diary of new openings, cafes, hawker stalls and food trends in Singapore.",
+      "instagram": "danielfooddiary",
+      "name": "DanielFoodDiary",
+      "tiktok": null,
+      "url": "https://danielfooddiary.com/",
+      "youtube": null,
+      "youtubeChannelId": null,
+      "youtubeHandle": null
+    },
+    {
+      "blurb": "Maureen Ow's warm, family-friendly guide to hawker food and local eats, from street-food classics to new stalls.",
+      "instagram": "misstamchiak",
+      "name": "Miss Tam Chiak",
+      "tiktok": null,
+      "url": "https://www.misstamchiak.com/",
+      "youtube": null,
+      "youtubeChannelId": null,
+      "youtubeHandle": null
+    },
+    {
+      "blurb": "Dr Leslie Tay's deep dives into hawker heritage and the stories behind Singapore's beloved stalls.",
+      "instagram": "ieatishootipost",
+      "name": "ieatishootipost",
+      "tiktok": "ieatishootipost",
+      "url": "https://ieatishootipost.sg/",
+      "youtube": "https://www.youtube.com/c/ieatishootipost",
+      "youtubeChannelId": null,
+      "youtubeHandle": "@ieatishootipost"
+    },
+    {
+      "blurb": "Lifestyle and food content for Singaporeans, including neighbourhood eats and halal food adventures.",
+      "instagram": "thesmartlocal_food",
+      "name": "The Smart Local",
+      "tiktok": null,
+      "url": "https://thesmartlocal.com/",
+      "youtube": null,
+      "youtubeChannelId": null,
+      "youtubeHandle": null
+    },
+    {
+      "blurb": "City guide picks for eating and drinking in Singapore, from hawker heroes to new restaurants.",
+      "instagram": null,
+      "name": "Time Out Singapore",
+      "tiktok": null,
+      "url": "https://www.timeout.com/singapore",
+      "youtube": null,
+      "youtubeChannelId": null,
+      "youtubeHandle": null
+    },
+    {
+      "name": "Chef Bob",
+      "blurb": "Food and travel creator championing hawker stalls and heartland eats on Instagram.",
+      "url": "https://www.instagram.com/chefbob.sg/",
+      "instagram": "chefbob.sg",
+      "youtube": null,
+      "youtubeHandle": null,
+      "youtubeChannelId": null,
+      "tiktok": null
+    },
+    {
+      "name": "Ladyironchef",
+      "blurb": "Daniel's long-running Singapore food blog — hawker gems, cafes and restaurant openings.",
+      "url": "https://www.ladyironchef.com/",
+      "instagram": "ladyironchef",
+      "youtube": null,
+      "youtubeHandle": null,
+      "youtubeChannelId": null,
+      "tiktok": null
+    },
+    {
+      "name": "SG Food on Foot",
+      "blurb": "Hawker-centre-by-hawker-centre guides to Singapore's neighbourhood eats.",
+      "url": "https://www.sgfoodonfoot.com/",
+      "instagram": null,
+      "youtube": null,
+      "youtubeHandle": null,
+      "youtubeChannelId": null,
+      "tiktok": null
+    },
+    {
+      "name": "Johor Kaki",
+      "blurb": "Tony Boey's heritage-focused hawker trails across Singapore and Johor.",
+      "url": "https://johorkaki.blogspot.com/",
+      "instagram": null,
+      "youtube": null,
+      "youtubeHandle": null,
+      "youtubeChannelId": null,
+      "tiktok": null
+    },
+    {
+      "name": "HungryGoWhere",
+      "blurb": "Singapore dining guide with hawker stall round-ups and neighbourhood food lists.",
+      "url": "https://hungrygowhere.com/",
+      "instagram": null,
+      "youtube": null,
+      "youtubeHandle": null,
+      "youtubeChannelId": null,
+      "tiktok": null
+    }
+  ]
+}

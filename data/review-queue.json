@@ -1,0 +1,33 @@
+{
+  "generatedAt": "2026-12-26T02:51:48.791Z",
+  "candidates": [
+    {
+      "item": {
+        "creator": "Eatbook",
+        "platform": "article",
+        "title": "17 Korean Fried Chicken In Singapore, Including Hawker And Halal Options",
+        "url": "https://eatbook.sg/korean-fried-chicken-singapore/",
+        "date": "2026-12-24T01:00:09.000Z",
+        "summary": "We've shortlisted some of the best Korean fried chicken restaurants and eateries in Singapore, including halal and hawker options. The post 17 Korean Fried Chicken In Singapore, Including Hawker And Halal Options appeare"
+      },
+      "candidatePlaceIds": [
+        "dip-fried-chicken"
+      ],
+      "reason": "partial name match — confirm before merging"
+    },
+    {
+      "item": {
+        "creator": "ieatishootipost",
+        "platform": "article",
+        "title": "Hokkien Fried Prawn Mee: Hidden Gem in Punggol!",
+        "url": "https://ieatishootipost.sg/hokkien-fried-prawn-mee-hidden-gem-in-punggol/",
+        "date": "2026-12-16T04:48:41.000Z",
+        "summary": "My Hokkien mee lookout, the Golden Bear, has spotted yet another excellent Hokkien mee! The Golden Bear eats Hokkien mee almost every week. Besides his usual go to stalls, he keeps his finger on the pulse of new ones. Th"
+      },
+      "candidatePlaceIds": [
+        "hokkien-fried-prawn-mee"
+      ],
+      "reason": "partial name match — confirm before merging"
+    }
+  ]
+}
