@@ -67,6 +67,221 @@
         "munchi-pancakes-yishun"
       ],
       "reason": "Munchi Pancakes Bukit Batok West outlet — existing place is Yishun Park outlet; confirm branch aggregation policy"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "Settling Singapore's BEST HOKKIEN MEE Debate Once and For All?! | Get Fed Ep 139",
+        "url": "https://www.youtube.com/watch?v=faOsoulfPe0",
+        "date": null
+      },
+      "candidatePlaceIds": [
+        "original-simon-road-hokkien-mee"
+      ],
+      "reason": "Get Fed Ep 139/114 feature Original Simon Road Hokkien Mee at 820 Tampines St 81 #01-506; existing place is Anchorvale Village outlet — confirm branch aggregation before merging/adding"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "We Finally Settled Singapore's Biggest Food Debate! | Get Fed Ep 127",
+        "url": "https://www.youtube.com/watch?v=-XbqQ8w-7l0",
+        "date": null
+      },
+      "candidatePlaceIds": [
+        "no-25-minced-meat-noodle"
+      ],
+      "reason": "Get Fed Ep 127 features No. 25 Minced Meat Noodle at 161 Bukit Merah Central; existing place is One Punggol outlet — confirm branch aggregation"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "3 TOP Food Creators Battle Their BEST Food Picks! | Get Fed Ep 125",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Stalls confirmed from description mirror (Tien Lai Rice Stall Taman Jurong, Brothers Ramen Anson Rd, 88 Hong Kong Roast Meat Lavender) but no verbatim YouTube watch URL found — add once URL verified"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "We Found a Nasi Lemak Worth Coming Back For?! | Get Fed Ep 136",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Fullybooked cafe (Potong Pasir) confirmed featured; watch URL and other stalls not found"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "The Hosts Battle Their Recommendations AGAIN?! | Get Fed Ep 135",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Hup Lok (725 Havelock Rd, claypot Alaskan king crab bee hoon) confirmed featured; watch URL and other stalls not found"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "Alderic's Top 3 Recommendations! | Get Fed Ep 104",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Stalls from Get Fed reel: Seng Kee Mushroom Minced Pork Noodle (AMK Ind Park 2), Meng Kee Fried Kway Teow (Havelock Rd), Tuan Yuan Pork Ribs Soup (Kim Tian Rd); watch URL not found"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "YISHUN'S FAMOUS LAKSA is definitely a MUST-TRY!! | Get Fed Ep 101",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [
+        "928-yishun-laksa"
+      ],
+      "reason": "Headline stall 928 Yishun Laksa confirmed; watch URL not found — add Get Fed mention once URL verified"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "This Might Be Singapore's BEST Crab Bee Hoon Soup?! | Get Fed Ep 106",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Chicken Pie Kitchen & Don Signature Crab (39 Tyrwhitt Rd) headline; watch URL/other stalls not found"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "Qiao Er brought us to the BEST Thai Hawker Food Spot?!! | Get Fed Ep 98",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Pots & Prawns Waterloo St (261 vs 216 address conflict); watch URL not verbatim-verified"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "We Found Restaurant-Quality Neapolitan Pizza in a HAWKER!! | Get Fed Special Ep 3",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "168 Neapolitan Style Pizza, Taman Jurong Food Centre; watch URL not found"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "Taxi Driver brought us to the BEST Curry Fish head!! | Get Fed Ep 80",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Wanglee Seafood Restaurant, Toa Payoh; watch URL not found"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "Netflix's Cooking Maniac Dropped his Menu in SG!! | Get Fed Ep 79",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "SEORAE JIB NEX collaboration; watch URL not found"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "We Found the Perfect Nyonya Restaurant for Mother's Day!! | Get Fed Ep 76",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Chilli Padi Nonya Restaurant, Joo Chiat; watch URL not found"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "Mayiduo is BACK with FOOD RECOMMENDATIONS! | Get Fed Ep 49",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Tasty Court, Figaro St; watch URL not found"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "Is this the best BUTTER CHICKEN we ever eaten?! | Get Fed 52",
+        "url": "https://www.youtube.com/watch?v=3ZmYQHr8Txo",
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "The Butter Chicken Place address in description duplicates Str Tao's Ep 53 address (396 E Coast Rd) — verify address before adding"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "We Ate Whatever Ryan Usually Orders at HOME!! | Get Fed Ep 78",
+        "url": "https://www.youtube.com/watch?v=h2ZTVm_HS-M",
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Harvest Salad x Protein Bowl featured but address not shown — verify location before adding"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "Zermatt's Recommendations BLEW OUR MIND!! | Get Fed Ep 107",
+        "url": "https://www.youtube.com/watch?v=ARCWrGlVx8Q",
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Jett BBQ is delivery-only with no physical address — decide whether delivery-only places belong in dataset"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "Get Fed Eps 2-8 (SMU, Food King revisits, NTU, East gems, breakfast, Farrer Park)",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Stalls enumerated from overkill.sg episode pages (ONALU, Park's Kitchen, Hainan Fried Hokkien Mee, Joo Siah, 88 Hong Kong Roast Meat, Dickson Nasi Lemak, SYIP etc.) but no verbatim YouTube watch URLs found — add mentions once URLs verified"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "UNGATEKEEPING Singapore's TOP Japanese Food Restaurants! | Get Fed Ep 34",
+        "url": null,
+        "date": null
+      },
+      "candidatePlaceIds": [],
+      "reason": "Sumo Bar Happy, Gyushi, Standing Sushi Bar confirmed via mirror; only embed URL seen, no verbatim watch URL"
     }
   ]
 }

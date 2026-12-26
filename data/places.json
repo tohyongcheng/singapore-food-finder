@@ -710,6 +710,13 @@
           "title": "10 Hawker Stalls in Singapore Run by Young Hawkers Worth Checking Out",
           "url": "https://danielfooddiary.com/2026/01/02/younghawkerssg/",
           "date": "2026-01-02"
+        },
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Tried the WILDEST Supper Options in Singapore!! | Get Fed Ep 95",
+          "url": "https://www.youtube.com/watch?v=X92c77U_-uM",
+          "date": null
         }
       ],
       "matchKey": "one 85 big prawn mee|bedok north"
@@ -887,6 +894,13 @@
           "title": "11 Best Hokkien Mee In Singapore Ranked",
           "url": "https://eatbook.sg/best-hokkien-mee-singapore/",
           "date": null
+        },
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Settling Singapore's BEST HOKKIEN MEE Debate Once and For All?! | Get Fed Ep 139",
+          "url": "https://www.youtube.com/watch?v=faOsoulfPe0",
+          "date": "2026-11-27"
         }
       ],
       "matchKey": "xiao di fried prawn noodle|serangoon north"
@@ -1061,6 +1075,13 @@
           "title": "King of Laksa: Soulful & healthy bowls of laksa made by former wellness coaches",
           "url": "https://sethlui.com/king-of-laksa-singapore/",
           "date": "2026-09-20"
+        },
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Are These NEW Michelin Awarded Places WORTH THE HYPE?! | Get Fed Ep 131",
+          "url": "https://www.youtube.com/watch?v=yViK9sWvF0o",
+          "date": "2026-09-18"
         }
       ],
       "dateAdded": "2026-12-26",
@@ -1166,6 +1187,13 @@
           "platform": "youtube",
           "title": "Is This Really Singapore’s Best Wanton Mee? | Eatbook Food Guide",
           "url": "https://www.youtube.com/watch?v=q7aAmQfEOqw",
+          "date": null
+        },
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Wanton PACKED with 10 INGREDIENTS?!! | Get Fed Ep 110",
+          "url": "https://www.youtube.com/watch?v=bAgW4OIhPo8",
           "date": null
         }
       ],
@@ -1611,6 +1639,13 @@
           "title": "Ryan Found his NEW FAVOURITE Hokkien Mee!! | Get Fed Ep 88",
           "url": "https://www.youtube.com/watch?v=OSse1S4V_K8",
           "date": null
+        },
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Settling Singapore's BEST HOKKIEN MEE Debate Once and For All?! | Get Fed Ep 139",
+          "url": "https://www.youtube.com/watch?v=faOsoulfPe0",
+          "date": "2026-11-27"
         }
       ],
       "dateAdded": "2026-12-26",
@@ -3853,6 +3888,2645 @@
         }
       ],
       "matchKey": "nan xiang chicken rice|tanjong katong"
+    },
+    {
+      "id": "swee-guan-hokkien-mee",
+      "name": "Swee Guan Hokkien Mee",
+      "dish": "Charcoal fried Hokkien mee",
+      "area": "Geylang",
+      "region": "Central",
+      "address": "5 Lor 29 Geylang, Singapore 388060",
+      "lat": 1.312,
+      "lng": 103.887,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "hokkien mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Settling Singapore's BEST HOKKIEN MEE Debate Once and For All?! | Get Fed Ep 139",
+          "url": "https://www.youtube.com/watch?v=faOsoulfPe0",
+          "date": "2026-11-27"
+        },
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Wanton PACKED with 10 INGREDIENTS?!! | Get Fed Ep 110",
+          "url": "https://www.youtube.com/watch?v=bAgW4OIhPo8",
+          "date": null
+        }
+      ],
+      "matchKey": "swee guan hokkien mee|geylang"
+    },
+    {
+      "id": "hainan-fried-hokkien-prawn-mee",
+      "name": "Hainan Fried Hokkien Prawn Mee",
+      "dish": "Fried Hokkien prawn mee",
+      "area": "Golden Mile / Beach Road",
+      "region": "Central",
+      "address": "505 Beach Rd, #B1-34 Golden Mile Food Centre, Singapore 199583",
+      "lat": 1.302,
+      "lng": 103.864,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "hokkien mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Settling Singapore's BEST HOKKIEN MEE Debate Once and For All?! | Get Fed Ep 139",
+          "url": "https://www.youtube.com/watch?v=faOsoulfPe0",
+          "date": "2026-11-27"
+        }
+      ],
+      "matchKey": "hainan fried hokkien prawn mee|golden mile"
+    },
+    {
+      "id": "fuego-mesa",
+      "name": "Fuego Mesa",
+      "dish": "Mexican food",
+      "area": "Race Course Road / Little India",
+      "region": "Central",
+      "address": "681 Race Course Rd, #01-305, Singapore 210681",
+      "lat": 1.307,
+      "lng": 103.852,
+      "priceBand": "unknown",
+      "tags": [
+        "mexican",
+        "tacos"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Tried AUTHENTIC Mexican Food in Singapore?! | Get Fed Ep 132",
+          "url": "https://www.youtube.com/watch?v=dFymHN4iwPI",
+          "date": null
+        }
+      ],
+      "matchKey": "fuego mesa|race course road"
+    },
+    {
+      "id": "comida-mexicana-singapore",
+      "name": "Comida Mexicana Singapore",
+      "dish": "Mexican food",
+      "area": "East Coast Road",
+      "region": "East",
+      "address": "404 E Coast Rd, Singapore 428998",
+      "lat": 1.345,
+      "lng": 103.93,
+      "priceBand": "unknown",
+      "tags": [
+        "mexican"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Tried AUTHENTIC Mexican Food in Singapore?! | Get Fed Ep 132",
+          "url": "https://www.youtube.com/watch?v=dFymHN4iwPI",
+          "date": null
+        }
+      ],
+      "matchKey": "comida mexicana singapore|east coast road"
+    },
+    {
+      "id": "mami-s-tamales",
+      "name": "Mami's Tamales",
+      "dish": "Tamales and Mexican food",
+      "area": "Keong Saik",
+      "region": "Central",
+      "address": "55 Keong Saik Rd, #01-02, Singapore 089158",
+      "lat": 1.28,
+      "lng": 103.843,
+      "priceBand": "unknown",
+      "tags": [
+        "mexican",
+        "tamales"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Tried AUTHENTIC Mexican Food in Singapore?! | Get Fed Ep 132",
+          "url": "https://www.youtube.com/watch?v=dFymHN4iwPI",
+          "date": null
+        }
+      ],
+      "matchKey": "mamis tamales|keong saik"
+    },
+    {
+      "id": "boon-keng-road-fish-head-bee-hoon",
+      "name": "Boon Keng Road Fish Head Bee Hoon",
+      "dish": "Red grouper fish head bee hoon",
+      "area": "Bedok North",
+      "region": "East",
+      "address": "Blk 416 Bedok North Ave 2, #01-53 Lau Ka Kopitiam, Singapore 460416",
+      "lat": 1.43,
+      "lng": 103.82,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "fish soup",
+        "bee hoon"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Are These NEW Michelin Awarded Places WORTH THE HYPE?! | Get Fed Ep 131",
+          "url": "https://www.youtube.com/watch?v=yViK9sWvF0o",
+          "date": "2026-09-18"
+        }
+      ],
+      "matchKey": "boon keng road fish head bee hoon|bedok north"
+    },
+    {
+      "id": "hup-kee-fried-oyster-omelette",
+      "name": "Hup Kee Fried Oyster Omelette",
+      "dish": "Fried oyster omelette",
+      "area": "Newton",
+      "region": "Central",
+      "address": "500 Clemenceau Ave N, #01-73 Newton Food Centre, Singapore 229495",
+      "lat": 1.312,
+      "lng": 103.838,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "oyster omelette"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Are These NEW Michelin Awarded Places WORTH THE HYPE?! | Get Fed Ep 131",
+          "url": "https://www.youtube.com/watch?v=yViK9sWvF0o",
+          "date": "2026-09-18"
+        }
+      ],
+      "matchKey": "hup kee fried oyster omelette|newton"
+    },
+    {
+      "id": "kain-restaurant-bar",
+      "name": "KAIN Restaurant & Bar",
+      "dish": "Filipino food",
+      "area": "Cuppage / Orchard",
+      "region": "Central",
+      "address": "51 Cuppage Rd, Starhub Centre, Singapore 229469",
+      "lat": 1.304,
+      "lng": 103.832,
+      "priceBand": "unknown",
+      "tags": [
+        "filipino"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Tried AUTHENTIC FILIPINO FOOD?! | Get Fed Ep 130",
+          "url": "https://www.youtube.com/watch?v=d98o6RGPU4M",
+          "date": "2026-09-11"
+        }
+      ],
+      "matchKey": "kain restaurant  and  bar|cuppage"
+    },
+    {
+      "id": "mamita-s-kitchen",
+      "name": "Mamita's Kitchen",
+      "dish": "Filipino food",
+      "area": "Orchard / Lucky Plaza",
+      "region": "Central",
+      "address": "304 Orchard Rd, #02-60 Lucky Plaza, Singapore 238863",
+      "lat": 1.304,
+      "lng": 103.832,
+      "priceBand": "unknown",
+      "tags": [
+        "filipino"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Tried AUTHENTIC FILIPINO FOOD?! | Get Fed Ep 130",
+          "url": "https://www.youtube.com/watch?v=d98o6RGPU4M",
+          "date": "2026-09-11"
+        }
+      ],
+      "matchKey": "mamitas kitchen|orchard"
+    },
+    {
+      "id": "luci-s-kitchen",
+      "name": "Luci's Kitchen",
+      "dish": "Filipino food",
+      "area": "Orchard / Lucky Plaza",
+      "region": "Central",
+      "address": "304 Orchard Rd, #02-58 Lucky Plaza, Singapore 238863",
+      "lat": 1.304,
+      "lng": 103.832,
+      "priceBand": "unknown",
+      "tags": [
+        "filipino"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Tried AUTHENTIC FILIPINO FOOD?! | Get Fed Ep 130",
+          "url": "https://www.youtube.com/watch?v=d98o6RGPU4M",
+          "date": "2026-09-11"
+        }
+      ],
+      "matchKey": "lucis kitchen|orchard"
+    },
+    {
+      "id": "lema-dumpling",
+      "name": "LeMa Dumpling",
+      "dish": "Spicy noodles and pan-fried dumplings",
+      "area": "Jewel Changi Airport",
+      "region": "East",
+      "address": "78 Airport Boulevard, #B2-232 Jewel Changi Airport, Singapore 819666",
+      "lat": 1.36,
+      "lng": 103.989,
+      "priceBand": "unknown",
+      "tags": [
+        "dumplings",
+        "noodles"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Are GEN Z's Food Recommendations ACTUALLY GOOD?! | Get Fed Ep 129",
+          "url": "https://www.youtube.com/watch?v=A5HdMyWmMto",
+          "date": null
+        }
+      ],
+      "matchKey": "lema dumpling|jewel changi airport"
+    },
+    {
+      "id": "umai-artisanal-udon-bar",
+      "name": "Umai Artisanal Udon Bar",
+      "dish": "Miso udon carbonara",
+      "area": "Beach Road / Guoco Midtown",
+      "region": "Central",
+      "address": "128 Beach Rd, #01-05 Guoco Midtown, Singapore 189771",
+      "lat": 1.305,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "udon",
+        "japanese"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Are GEN Z's Food Recommendations ACTUALLY GOOD?! | Get Fed Ep 129",
+          "url": "https://www.youtube.com/watch?v=A5HdMyWmMto",
+          "date": null
+        }
+      ],
+      "matchKey": "umai artisanal udon bar|beach road"
+    },
+    {
+      "id": "la-birria-tacos",
+      "name": "La Birria Tacos",
+      "dish": "Quesabirria tacos",
+      "area": "North Bridge Road / Bugis",
+      "region": "Central",
+      "address": "730 N Bridge Rd, Level 1 Curbside Crafters, Singapore 198698",
+      "lat": 1.43,
+      "lng": 103.82,
+      "priceBand": "unknown",
+      "tags": [
+        "mexican",
+        "tacos"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Are GEN Z's Food Recommendations ACTUALLY GOOD?! | Get Fed Ep 129",
+          "url": "https://www.youtube.com/watch?v=A5HdMyWmMto",
+          "date": null
+        }
+      ],
+      "matchKey": "la birria tacos|north bridge road"
+    },
+    {
+      "id": "ji-zai-ji-hainanese-boneless-chicken-rice",
+      "name": "Ji Zai Ji Hainanese Boneless Chicken Rice",
+      "dish": "Hainanese boneless chicken rice",
+      "area": "Golden Mile / Beach Road",
+      "region": "Central",
+      "address": "505 Beach Rd, #B1-35 Golden Mile Food Centre, Singapore 199583",
+      "lat": 1.302,
+      "lng": 103.864,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "chicken rice"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Finally Settled Singapore's Biggest Food Debate! | Get Fed Ep 127",
+          "url": "https://www.youtube.com/watch?v=-XbqQ8w-7l0",
+          "date": null
+        }
+      ],
+      "matchKey": "ji zai ji hainanese boneless chicken rice|golden mile"
+    },
+    {
+      "id": "yucun-claypot-curry-fish-head",
+      "name": "YuCun Claypot Curry Fish Head",
+      "dish": "Claypot curry fish head",
+      "area": "Sultan Gate / Kampong Glam",
+      "region": "Central",
+      "address": "29/31 Sultan Gate, Singapore 198477",
+      "lat": 1.302,
+      "lng": 103.859,
+      "priceBand": "unknown",
+      "tags": [
+        "curry fish head",
+        "claypot"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Finally Settled Singapore's Biggest Food Debate! | Get Fed Ep 127",
+          "url": "https://www.youtube.com/watch?v=-XbqQ8w-7l0",
+          "date": null
+        }
+      ],
+      "matchKey": "yucun claypot curry fish head|sultan gate"
+    },
+    {
+      "id": "love-lei-food",
+      "name": "Love Lei Food",
+      "dish": "Hakka lei cha bee hoon",
+      "area": "Marina One",
+      "region": "Central",
+      "address": "5 Straits View, #B2-14 The Heart, Marina One, Singapore 018935",
+      "lat": 1.277,
+      "lng": 103.854,
+      "priceBand": "unknown",
+      "tags": [
+        "hakka",
+        "lei cha"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "This Nasi Lemak is BETTER Than Village Park?! | Get Fed Ep 122",
+          "url": "https://www.youtube.com/watch?v=ko--Su7h_II",
+          "date": null
+        }
+      ],
+      "matchKey": "love lei food|marina one"
+    },
+    {
+      "id": "kitchenman-nasi-lemak",
+      "name": "Kitchenman Nasi Lemak",
+      "dish": "Nasi lemak",
+      "area": "Kallang / CT Hub",
+      "region": "Central",
+      "address": "2 Kallang Ave, #01-08/13 CT Hub, Singapore 339407",
+      "lat": 1.31,
+      "lng": 103.865,
+      "priceBand": "unknown",
+      "tags": [
+        "nasi lemak"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "This Nasi Lemak is BETTER Than Village Park?! | Get Fed Ep 122",
+          "url": "https://www.youtube.com/watch?v=ko--Su7h_II",
+          "date": null
+        }
+      ],
+      "matchKey": "kitchenman nasi lemak|kallang"
+    },
+    {
+      "id": "bebek-goreng-pak-ndut",
+      "name": "Bebek Goreng Pak Ndut",
+      "dish": "Crispy duck (bebek goreng)",
+      "area": "Eunos / SingPost Centre",
+      "region": "East",
+      "address": "10 Eunos Rd 8, #B1-130 SingPost Centre, Singapore 408600",
+      "lat": 1.32,
+      "lng": 103.903,
+      "priceBand": "unknown",
+      "tags": [
+        "indonesian",
+        "duck"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "This Nasi Lemak is BETTER Than Village Park?! | Get Fed Ep 122",
+          "url": "https://www.youtube.com/watch?v=ko--Su7h_II",
+          "date": null
+        }
+      ],
+      "matchKey": "bebek goreng pak ndut|eunos"
+    },
+    {
+      "id": "lola-j-kusinang-pinoy-restaurant",
+      "name": "Lola J Kusinang Pinoy Restaurant",
+      "dish": "Filipino food",
+      "area": "East Coast Road / Katong",
+      "region": "East",
+      "address": "50 E Coast Rd, #01-80 Roxy Square 1, Singapore 428769",
+      "lat": 1.345,
+      "lng": 103.93,
+      "priceBand": "unknown",
+      "tags": [
+        "filipino"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "This Roasted Pork BLEW Our Minds?! | Get Fed Ep 121",
+          "url": "https://www.youtube.com/watch?v=ErfQANh0MFc",
+          "date": "2026-06-12"
+        }
+      ],
+      "matchKey": "lola j kusinang pinoy restaurant|east coast road"
+    },
+    {
+      "id": "don-lechon",
+      "name": "Don Lechon",
+      "dish": "Lechon sisig",
+      "area": "Guillemard Road",
+      "region": "Central",
+      "address": "511 Guillemard Rd, #01-52 Grandlink Square, Singapore 399849",
+      "lat": 1.31,
+      "lng": 103.885,
+      "priceBand": "unknown",
+      "tags": [
+        "filipino",
+        "lechon"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "This Roasted Pork BLEW Our Minds?! | Get Fed Ep 121",
+          "url": "https://www.youtube.com/watch?v=ErfQANh0MFc",
+          "date": "2026-06-12"
+        }
+      ],
+      "matchKey": "don lechon|guillemard road"
+    },
+    {
+      "id": "lechon-republic",
+      "name": "Lechon Republic",
+      "dish": "Lechon",
+      "area": "Thomson Road / Novena",
+      "region": "Central",
+      "address": "275 Thomson Rd, #01-09 Novena Regency, Singapore 307645",
+      "lat": 1.32,
+      "lng": 103.844,
+      "priceBand": "unknown",
+      "tags": [
+        "filipino",
+        "lechon"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "This Roasted Pork BLEW Our Minds?! | Get Fed Ep 121",
+          "url": "https://www.youtube.com/watch?v=ErfQANh0MFc",
+          "date": "2026-06-12"
+        }
+      ],
+      "matchKey": "lechon republic|thomson road"
+    },
+    {
+      "id": "daehwa-korean",
+      "name": "Daehwa Korean",
+      "dish": "Soondubu jjigae (Korean tofu stew)",
+      "area": "Fusionopolis / one-north",
+      "region": "West",
+      "address": "1 Fusionopolis Pl, #01-35 Galaxis, Singapore 138522",
+      "lat": 1.43,
+      "lng": 103.82,
+      "priceBand": "unknown",
+      "tags": [
+        "korean"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "This VEGETARIAN LAKSA is INSANELY GOOD?!! | Get Fed Ep 118",
+          "url": "https://www.youtube.com/watch?v=KUwB6_6NbsE",
+          "date": null
+        }
+      ],
+      "matchKey": "daehwa korean|fusionopolis"
+    },
+    {
+      "id": "jin-you-yuan",
+      "name": "Jin You Yuan",
+      "dish": "Vegetarian claypot rice",
+      "area": "Jalan Besar",
+      "region": "Central",
+      "address": "122 Jalan Besar, #02-35, Singapore 208877",
+      "lat": 1.31,
+      "lng": 103.857,
+      "priceBand": "unknown",
+      "tags": [
+        "vegetarian",
+        "claypot rice"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "This VEGETARIAN LAKSA is INSANELY GOOD?!! | Get Fed Ep 118",
+          "url": "https://www.youtube.com/watch?v=KUwB6_6NbsE",
+          "date": null
+        }
+      ],
+      "matchKey": "jin you yuan|jalan besar"
+    },
+    {
+      "id": "yi-xin-vegetarian",
+      "name": "Yi Xin Vegetarian",
+      "dish": "Vegetarian laksa",
+      "area": "Temple Street / Chinatown",
+      "region": "Central",
+      "address": "43 Temple St, Singapore 058584",
+      "lat": 1.283,
+      "lng": 103.844,
+      "priceBand": "unknown",
+      "tags": [
+        "vegetarian",
+        "laksa"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "This VEGETARIAN LAKSA is INSANELY GOOD?!! | Get Fed Ep 118",
+          "url": "https://www.youtube.com/watch?v=KUwB6_6NbsE",
+          "date": null
+        }
+      ],
+      "matchKey": "yi xin vegetarian|temple street"
+    },
+    {
+      "id": "mawar-merah",
+      "name": "Mawar Merah",
+      "dish": "Nasi ayam penyet",
+      "area": "Bukit Merah Central",
+      "region": "Central",
+      "address": "165 Bukit Merah Central, #01-3683, Singapore 150165",
+      "lat": 1.305,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "ayam penyet",
+        "indonesian"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "This Ayam Penyet Blew our Host's Minds! | Get Fed Ep 117",
+          "url": "https://www.youtube.com/watch?v=sBzybOFdCzI",
+          "date": null
+        }
+      ],
+      "matchKey": "mawar merah|bukit merah central"
+    },
+    {
+      "id": "kimchi-mama",
+      "name": "Kimchi Mama",
+      "dish": "Halal Korean fried chicken",
+      "area": "Bugis",
+      "region": "Central",
+      "address": "201 Victoria St, #04-11 Bugis+, Singapore 188067",
+      "lat": 1.299,
+      "lng": 103.856,
+      "priceBand": "unknown",
+      "tags": [
+        "korean",
+        "fried chicken"
+      ],
+      "halal": "yes",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "This Ayam Penyet Blew our Host's Minds! | Get Fed Ep 117",
+          "url": "https://www.youtube.com/watch?v=sBzybOFdCzI",
+          "date": null
+        }
+      ],
+      "matchKey": "kimchi mama|bugis"
+    },
+    {
+      "id": "jtown-cafe",
+      "name": "Jtown Cafe",
+      "dish": "Indonesian bakmie",
+      "area": "Orchard Road",
+      "region": "Central",
+      "address": "220 Orchard Rd, #B1-04/05, Singapore 238852",
+      "lat": 1.304,
+      "lng": 103.832,
+      "priceBand": "unknown",
+      "tags": [
+        "indonesian",
+        "bakmie"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "This Ayam Penyet Blew our Host's Minds! | Get Fed Ep 117",
+          "url": "https://www.youtube.com/watch?v=sBzybOFdCzI",
+          "date": null
+        }
+      ],
+      "matchKey": "jtown cafe|orchard road"
+    },
+    {
+      "id": "loyang-way-big-prawn-noodle",
+      "name": "Loyang Way Big Prawn Noodle",
+      "dish": "XL prawn noodle",
+      "area": "Loyang",
+      "region": "East",
+      "address": "64 Loyang Way, Singapore 508754",
+      "lat": 1.36,
+      "lng": 103.965,
+      "priceBand": "unknown",
+      "tags": [
+        "prawn mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Is Alderic #1 Prawn Noodles WORTH the hype?! | Get Fed Ep 115",
+          "url": "https://www.youtube.com/watch?v=APTT1VoQX78",
+          "date": null
+        }
+      ],
+      "matchKey": "loyang way big prawn noodle|loyang"
+    },
+    {
+      "id": "ivy-s-hainanese-herbal-mutton-soup",
+      "name": "Ivy's Hainanese Herbal Mutton Soup",
+      "dish": "Hainanese herbal mutton soup",
+      "area": "Pasir Panjang",
+      "region": "West",
+      "address": "121 Pasir Panjang Rd, #01-14, Singapore 118543",
+      "lat": 1.277,
+      "lng": 103.79,
+      "priceBand": "unknown",
+      "tags": [
+        "mutton soup"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Is Alderic #1 Prawn Noodles WORTH the hype?! | Get Fed Ep 115",
+          "url": "https://www.youtube.com/watch?v=APTT1VoQX78",
+          "date": null
+        }
+      ],
+      "matchKey": "ivys hainanese herbal mutton soup|pasir panjang"
+    },
+    {
+      "id": "obongzip",
+      "name": "Obongzip",
+      "dish": "Korean food",
+      "area": "Tanjong Pagar",
+      "region": "Central",
+      "address": "77 Tanjong Pagar Rd, Singapore 088498",
+      "lat": 1.276,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "korean"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Is Alderic #1 Prawn Noodles WORTH the hype?! | Get Fed Ep 115",
+          "url": "https://www.youtube.com/watch?v=APTT1VoQX78",
+          "date": null
+        }
+      ],
+      "matchKey": "obongzip|tanjong pagar"
+    },
+    {
+      "id": "bei-ing-wanton-noodles",
+      "name": "Bei-Ing Wanton Noodles",
+      "dish": "Wanton mee",
+      "area": "East Coast Road / Katong",
+      "region": "East",
+      "address": "50 E Coast Rd, Singapore 428769",
+      "lat": 1.345,
+      "lng": 103.93,
+      "priceBand": "unknown",
+      "tags": [
+        "wanton mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Finally Tried Bei-ing Wanton Mee! | Ep 114",
+          "url": "https://www.youtube.com/watch?v=CFBbW_4gFfU",
+          "date": null
+        }
+      ],
+      "matchKey": "beiing wanton noodles|east coast road"
+    },
+    {
+      "id": "xing-long-cooked-food",
+      "name": "Xing Long Cooked Food",
+      "dish": "Economic rice / cooked food",
+      "area": "Marine Parade Central",
+      "region": "East",
+      "address": "84 Marine Parade Central, #01-20, Singapore 440084",
+      "lat": 1.305,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "cai fan"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Finally Tried Bei-ing Wanton Mee! | Ep 114",
+          "url": "https://www.youtube.com/watch?v=CFBbW_4gFfU",
+          "date": null
+        }
+      ],
+      "matchKey": "xing long cooked food|marine parade central"
+    },
+    {
+      "id": "hock-lai-seng",
+      "name": "Hock Lai Seng",
+      "dish": "Wanton mee",
+      "area": "Maxwell / Tanjong Pagar",
+      "region": "Central",
+      "address": "1 Kadayanallur St, #01-26 Maxwell Food Centre, Singapore 069184",
+      "lat": 1.276,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "wanton mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Wanton PACKED with 10 INGREDIENTS?!! | Get Fed Ep 110",
+          "url": "https://www.youtube.com/watch?v=bAgW4OIhPo8",
+          "date": null
+        }
+      ],
+      "matchKey": "hock lai seng|maxwell"
+    },
+    {
+      "id": "hong-hu-express",
+      "name": "Hong Hu Express",
+      "dish": "Hawker-style food",
+      "area": "Orchard / Far East Plaza",
+      "region": "Central",
+      "address": "14 Scotts Rd, #05-97 Far East Plaza, Singapore 228213",
+      "lat": 1.345,
+      "lng": 103.93,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Zermatt's Recommendations BLEW OUR MIND!! | Get Fed Ep 107",
+          "url": "https://www.youtube.com/watch?v=ARCWrGlVx8Q",
+          "date": null
+        }
+      ],
+      "matchKey": "hong hu express|orchard"
+    },
+    {
+      "id": "chef-lup-roasted",
+      "name": "Chef Lup Roasted",
+      "dish": "Roasted meats",
+      "area": "Golden Mile / Beach Road",
+      "region": "Central",
+      "address": "505 Beach Rd, #B1-56 Golden Mile Food Centre, Singapore 199583",
+      "lat": 1.302,
+      "lng": 103.864,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "roast meats"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Zermatt's Recommendations BLEW OUR MIND!! | Get Fed Ep 107",
+          "url": "https://www.youtube.com/watch?v=ARCWrGlVx8Q",
+          "date": null
+        }
+      ],
+      "matchKey": "chef lup roasted|golden mile"
+    },
+    {
+      "id": "meijing-sabah-sandakan-fried-pork-noodle",
+      "name": "Meijing Sabah Sandakan Fried Pork Noodle",
+      "dish": "Sabah Sandakan fried pork noodle",
+      "area": "Chinatown / Hong Lim",
+      "region": "Central",
+      "address": "531A Upper Cross St, #02-33, Singapore 051531",
+      "lat": 1.283,
+      "lng": 103.844,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "noodles"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We are FINALLY Trying YOUR Recommendations!! | Get Fed Ep 102",
+          "url": "https://www.youtube.com/watch?v=OAFB7sKF6VY",
+          "date": null
+        }
+      ],
+      "matchKey": "meijing sabah sandakan fried pork noodle|chinatown"
+    },
+    {
+      "id": "bee-kia-seafood-restaurant",
+      "name": "Bee Kia Seafood Restaurant",
+      "dish": "Beef hor fun and har cheong gai",
+      "area": "Thomson / Balestier",
+      "region": "Central",
+      "address": "1 Thomson Rd, #01-326, Singapore 300001",
+      "lat": 1.323,
+      "lng": 103.85,
+      "priceBand": "unknown",
+      "tags": [
+        "zichar",
+        "seafood"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We are FINALLY Trying YOUR Recommendations!! | Get Fed Ep 102",
+          "url": "https://www.youtube.com/watch?v=OAFB7sKF6VY",
+          "date": null
+        }
+      ],
+      "matchKey": "bee kia seafood restaurant|thomson"
+    },
+    {
+      "id": "ma-cuisinette",
+      "name": "Ma Cuisinette",
+      "dish": "French food",
+      "area": "Seletar",
+      "region": "North-East",
+      "address": "1 Seletar Rd, #01-09/10, Singapore 807011",
+      "lat": 1.404,
+      "lng": 103.873,
+      "priceBand": "unknown",
+      "tags": [
+        "french"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We are FINALLY Trying YOUR Recommendations!! | Get Fed Ep 102",
+          "url": "https://www.youtube.com/watch?v=OAFB7sKF6VY",
+          "date": null
+        }
+      ],
+      "matchKey": "ma cuisinette|seletar"
+    },
+    {
+      "id": "zamas-river-valley",
+      "name": "Zamas River Valley",
+      "dish": "Prata",
+      "area": "River Valley",
+      "region": "Central",
+      "address": "429 River Valley Rd, Singapore 248328",
+      "lat": 1.293,
+      "lng": 103.836,
+      "priceBand": "unknown",
+      "tags": [
+        "prata",
+        "supper"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Tried the WILDEST Supper Options in Singapore!! | Get Fed Ep 95",
+          "url": "https://www.youtube.com/watch?v=X92c77U_-uM",
+          "date": null
+        }
+      ],
+      "matchKey": "zamas river valley|river valley"
+    },
+    {
+      "id": "miss-saigon",
+      "name": "Miss Saigon",
+      "dish": "Banh mi with roasted pork",
+      "area": "Bugis / Middle Road",
+      "region": "Central",
+      "address": "190 Middle Rd, #04-14, Singapore 188979",
+      "lat": 1.299,
+      "lng": 103.856,
+      "priceBand": "unknown",
+      "tags": [
+        "vietnamese",
+        "banh mi"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Tried the WILDEST Supper Options in Singapore!! | Get Fed Ep 95",
+          "url": "https://www.youtube.com/watch?v=X92c77U_-uM",
+          "date": null
+        }
+      ],
+      "matchKey": "miss saigon|bugis"
+    },
+    {
+      "id": "baan-khai-khon",
+      "name": "Baan Khai Khon",
+      "dish": "Southern Thai food",
+      "area": "Tampines North",
+      "region": "East",
+      "address": "633 Tampines North Dr 2, #02-01, Singapore 520633",
+      "lat": 1.43,
+      "lng": 103.82,
+      "priceBand": "unknown",
+      "tags": [
+        "thai"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Does TAMPINES really have the BEST FOOD SPOTS?! | Get Fed Ep 94",
+          "url": "https://www.youtube.com/watch?v=TJPXbGtGJzI",
+          "date": null
+        }
+      ],
+      "matchKey": "baan khai khon|tampines north"
+    },
+    {
+      "id": "ramen-taisho",
+      "name": "Ramen Taisho",
+      "dish": "Ramen",
+      "area": "Tampines",
+      "region": "East",
+      "address": "802 Tampines Ave 4, #01-23, Singapore 520802",
+      "lat": 1.353,
+      "lng": 103.945,
+      "priceBand": "unknown",
+      "tags": [
+        "ramen",
+        "japanese"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Does TAMPINES really have the BEST FOOD SPOTS?! | Get Fed Ep 94",
+          "url": "https://www.youtube.com/watch?v=TJPXbGtGJzI",
+          "date": null
+        }
+      ],
+      "matchKey": "ramen taisho|tampines"
+    },
+    {
+      "id": "flaming-wagyu",
+      "name": "Flaming Wagyu",
+      "dish": "A5 Wagyu yakiniku",
+      "area": "Tampines",
+      "region": "East",
+      "address": "9007 Tampines Street 93, Singapore 528841",
+      "lat": 1.353,
+      "lng": 103.945,
+      "priceBand": "unknown",
+      "tags": [
+        "yakiniku",
+        "wagyu"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Does TAMPINES really have the BEST FOOD SPOTS?! | Get Fed Ep 94",
+          "url": "https://www.youtube.com/watch?v=TJPXbGtGJzI",
+          "date": null
+        }
+      ],
+      "matchKey": "flaming wagyu|tampines"
+    },
+    {
+      "id": "ipoh-zai-hakka-noodle",
+      "name": "Ipoh Zai Hakka Noodle",
+      "dish": "Hakka noodles and yong tau foo",
+      "area": "Bedok North",
+      "region": "East",
+      "address": "216 Bedok North Street 1, #01-45, Singapore 460216",
+      "lat": 1.43,
+      "lng": 103.82,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "hakka"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "MOST LEGIT Hakka Dishes in Singapore!! | Get Fed Ep 93",
+          "url": "https://www.youtube.com/watch?v=rhjiA8AiPT0",
+          "date": null
+        }
+      ],
+      "matchKey": "ipoh zai hakka noodle|bedok north"
+    },
+    {
+      "id": "ipoh-river-fish-tai-pai-tong",
+      "name": "Ipoh River Fish Tai Pai Tong",
+      "dish": "Salt baked chicken",
+      "area": "Pioneer / Jurong",
+      "region": "West",
+      "address": "3 Soon Lee St, #01-08 Pioneer Junction, Singapore 627607",
+      "lat": 1.317,
+      "lng": 103.697,
+      "priceBand": "unknown",
+      "tags": [
+        "hakka",
+        "zichar"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "MOST LEGIT Hakka Dishes in Singapore!! | Get Fed Ep 93",
+          "url": "https://www.youtube.com/watch?v=rhjiA8AiPT0",
+          "date": null
+        }
+      ],
+      "matchKey": "ipoh river fish tai pai tong|pioneer"
+    },
+    {
+      "id": "madam-yam",
+      "name": "Madam Yam",
+      "dish": "Abacus seed (Hakka)",
+      "area": "Jalan Aruan",
+      "region": "Central",
+      "address": "13 Jalan Aruan, Singapore 229122",
+      "lat": 1.305,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "hakka",
+        "home-based"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "MOST LEGIT Hakka Dishes in Singapore!! | Get Fed Ep 93",
+          "url": "https://www.youtube.com/watch?v=rhjiA8AiPT0",
+          "date": null
+        }
+      ],
+      "matchKey": "madam yam|jalan aruan"
+    },
+    {
+      "id": "big-prawn-noodle",
+      "name": "Big Prawn Noodle",
+      "dish": "Prawn noodle",
+      "area": "Compassvale / Sengkang",
+      "region": "North-East",
+      "address": "205D Compassvale Ln, Singapore 544205",
+      "lat": 1.386,
+      "lng": 103.892,
+      "priceBand": "unknown",
+      "tags": [
+        "prawn mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We asked TAXI UNCLES for Food Recommendations Again!! | Get Fed Ep 92",
+          "url": "https://www.youtube.com/watch?v=QbWkNRZ1pOc",
+          "date": null
+        }
+      ],
+      "matchKey": "big prawn noodle|compassvale"
+    },
+    {
+      "id": "wan-li-curry-mixed-veg-rice",
+      "name": "Wan Li Curry Mixed Veg Rice",
+      "dish": "Curry mixed vegetable rice",
+      "area": "Tampines",
+      "region": "East",
+      "address": "477 Tampines Street 43, Singapore 520477",
+      "lat": 1.353,
+      "lng": 103.945,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "cai fan"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We asked TAXI UNCLES for Food Recommendations Again!! | Get Fed Ep 92",
+          "url": "https://www.youtube.com/watch?v=QbWkNRZ1pOc",
+          "date": null
+        }
+      ],
+      "matchKey": "wan li curry mixed veg rice|tampines"
+    },
+    {
+      "id": "fortune-bak-kut-teh",
+      "name": "Fortune Bak Kut Teh",
+      "dish": "Bak kut teh",
+      "area": "Pioneer / Jurong",
+      "region": "West",
+      "address": "3 Soon Lee St, #01-08 Pioneer Junction, Singapore 627607",
+      "lat": 1.317,
+      "lng": 103.697,
+      "priceBand": "unknown",
+      "tags": [
+        "bak kut teh"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We asked TAXI UNCLES for Food Recommendations Again!! | Get Fed Ep 92",
+          "url": "https://www.youtube.com/watch?v=QbWkNRZ1pOc",
+          "date": null
+        }
+      ],
+      "matchKey": "fortune bak kut teh|pioneer"
+    },
+    {
+      "id": "iru-den",
+      "name": "IRU DEN",
+      "dish": "Modern Taiwanese fine dining",
+      "area": "Scotts Road / Orchard",
+      "region": "Central",
+      "address": "27 Scotts Rd, Singapore 228222",
+      "lat": 1.304,
+      "lng": 103.832,
+      "priceBand": "unknown",
+      "tags": [
+        "taiwanese",
+        "fine dining"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Modern Taiwanese Fine Dining in Singapore!! | Get Fed Specials Ep 1",
+          "url": "https://www.youtube.com/watch?v=ZmogqjUrsL0",
+          "date": null
+        }
+      ],
+      "matchKey": "iru den|scotts road"
+    },
+    {
+      "id": "lao-gai-mee",
+      "name": "Lao Gai Mee",
+      "dish": "Noodles",
+      "area": "Beauty World / Upper Bukit Timah",
+      "region": "West",
+      "address": "144 Upper Bukit Timah Rd, #04-41, Singapore 588177",
+      "lat": 1.341,
+      "lng": 103.776,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "noodles"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Is Our NEW TALENT's Recommendations any Good?! | Get Fed Ep 90",
+          "url": "https://www.youtube.com/watch?v=h63EKKmfoOA",
+          "date": null
+        }
+      ],
+      "matchKey": "lao gai mee|beauty world"
+    },
+    {
+      "id": "133-penang-authentic",
+      "name": "133 Penang Authentic",
+      "dish": "Penang food",
+      "area": "Beauty World / Bukit Timah",
+      "region": "West",
+      "address": "2A Jln Seh Chuan, #01-063, Singapore 599213",
+      "lat": 1.341,
+      "lng": 103.776,
+      "priceBand": "unknown",
+      "tags": [
+        "penang"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Is Our NEW TALENT's Recommendations any Good?! | Get Fed Ep 90",
+          "url": "https://www.youtube.com/watch?v=h63EKKmfoOA",
+          "date": null
+        }
+      ],
+      "matchKey": "133 penang authentic|beauty world"
+    },
+    {
+      "id": "warm-up-cafe",
+      "name": "Warm Up Cafe",
+      "dish": "Thai cafe food",
+      "area": "Buona Vista / one-north",
+      "region": "West",
+      "address": "1 Vista Exchange Green, #02-10/11 The Star Vista, Singapore 138617",
+      "lat": 1.43,
+      "lng": 103.82,
+      "priceBand": "unknown",
+      "tags": [
+        "thai",
+        "cafe"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Is Our NEW TALENT's Recommendations any Good?! | Get Fed Ep 90",
+          "url": "https://www.youtube.com/watch?v=h63EKKmfoOA",
+          "date": null
+        }
+      ],
+      "matchKey": "warm up cafe|buona vista"
+    },
+    {
+      "id": "jing-hua-xiao-chi",
+      "name": "Jing Hua Xiao Chi",
+      "dish": "Xiao long bao and pot-stickers",
+      "area": "Neil Road / Tanjong Pagar",
+      "region": "Central",
+      "address": "21 Neil Rd, Singapore 088814",
+      "lat": 1.276,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "chinese",
+        "dumplings"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "AUTHENTIC China Food in Singapore!! | Get Fed Ep 87",
+          "url": "https://www.youtube.com/watch?v=weAtdawQDnA",
+          "date": null
+        }
+      ],
+      "matchKey": "jing hua xiao chi|neil road"
+    },
+    {
+      "id": "zhou-zhen-zhen-vermicelli-noodles",
+      "name": "Zhou Zhen Zhen Vermicelli & Noodles",
+      "dish": "Nan Chang noodles",
+      "area": "Chinatown / Upper Cross Street",
+      "region": "Central",
+      "address": "34 Upper Cross St, Singapore 050034",
+      "lat": 1.283,
+      "lng": 103.844,
+      "priceBand": "unknown",
+      "tags": [
+        "chinese",
+        "noodles"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "AUTHENTIC China Food in Singapore!! | Get Fed Ep 87",
+          "url": "https://www.youtube.com/watch?v=weAtdawQDnA",
+          "date": null
+        }
+      ],
+      "matchKey": "zhou zhen zhen vermicelli  and  noodles|chinatown"
+    },
+    {
+      "id": "da-shao-chong-qing-xiao-mian",
+      "name": "Da Shao Chong Qing Xiao Mian",
+      "dish": "Chong Qing xiao mian",
+      "area": "Upper Boon Keng / Kallang",
+      "region": "Central",
+      "address": "17 Upper Boon Keng Rd, #01-81, Singapore 380017",
+      "lat": 1.31,
+      "lng": 103.865,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "chinese",
+        "noodles"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "AUTHENTIC China Food in Singapore!! | Get Fed Ep 87",
+          "url": "https://www.youtube.com/watch?v=weAtdawQDnA",
+          "date": null
+        }
+      ],
+      "matchKey": "da shao chong qing xiao mian|upper boon keng"
+    },
+    {
+      "id": "ping-xiang-wanton-mee",
+      "name": "Ping Xiang Wanton Mee",
+      "dish": "Wanton mee",
+      "area": "Toa Payoh",
+      "region": "Central",
+      "address": "93 Lor 4 Toa Payoh, #01-46, Singapore 310093",
+      "lat": 1.334,
+      "lng": 103.856,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "wanton mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Trying Sherr's Toa Payoh Food Recommendations!! | Get Fed Ep 85",
+          "url": "https://www.youtube.com/watch?v=sXfYJVBfBbY",
+          "date": null
+        }
+      ],
+      "matchKey": "ping xiang wanton mee|toa payoh"
+    },
+    {
+      "id": "xiang-ji-chicken-rice",
+      "name": "Xiang Ji Chicken Rice",
+      "dish": "Chicken rice",
+      "area": "Toa Payoh",
+      "region": "Central",
+      "address": "73 Lor 4 Toa Payoh, Singapore 310073",
+      "lat": 1.334,
+      "lng": 103.856,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "chicken rice"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Trying Sherr's Toa Payoh Food Recommendations!! | Get Fed Ep 85",
+          "url": "https://www.youtube.com/watch?v=sXfYJVBfBbY",
+          "date": null
+        }
+      ],
+      "matchKey": "xiang ji chicken rice|toa payoh"
+    },
+    {
+      "id": "hock-kee-lor-8-bak-kut-teh",
+      "name": "Hock Kee (Lor 8) Bak Kut Teh",
+      "dish": "Bak kut teh",
+      "area": "Toa Payoh",
+      "region": "Central",
+      "address": "210 Lor 8 Toa Payoh, #01-64, Singapore 310210",
+      "lat": 1.334,
+      "lng": 103.856,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "bak kut teh"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Trying Sherr's Toa Payoh Food Recommendations!! | Get Fed Ep 85",
+          "url": "https://www.youtube.com/watch?v=sXfYJVBfBbY",
+          "date": null
+        }
+      ],
+      "matchKey": "hock kee lor 8 bak kut teh|toa payoh"
+    },
+    {
+      "id": "raku-rice-bowls-donburis",
+      "name": "RAKU Rice Bowls & Donburis",
+      "dish": "Rice bowls and donburis",
+      "area": "Joo Chiat",
+      "region": "East",
+      "address": "314 Joo Chiat Rd, Singapore 427565",
+      "lat": 1.311,
+      "lng": 103.903,
+      "priceBand": "unknown",
+      "tags": [
+        "japanese",
+        "rice bowl"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Ate Whatever Ryan Usually Orders at HOME!! | Get Fed Ep 78",
+          "url": "https://www.youtube.com/watch?v=h2ZTVm_HS-M",
+          "date": null
+        }
+      ],
+      "matchKey": "raku rice bowls  and  donburis|joo chiat"
+    },
+    {
+      "id": "oven-fried-chicken",
+      "name": "Oven Fried Chicken",
+      "dish": "Fried chicken",
+      "area": "Tanjong Katong",
+      "region": "East",
+      "address": "230 Tanjong Katong Rd, Singapore 437018",
+      "lat": 1.304,
+      "lng": 103.905,
+      "priceBand": "unknown",
+      "tags": [
+        "fried chicken"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Ate Whatever Ryan Usually Orders at HOME!! | Get Fed Ep 78",
+          "url": "https://www.youtube.com/watch?v=h2ZTVm_HS-M",
+          "date": null
+        }
+      ],
+      "matchKey": "oven fried chicken|tanjong katong"
+    },
+    {
+      "id": "banh-mi-90s",
+      "name": "Banh Mi 90s",
+      "dish": "Banh mi",
+      "area": "Joo Chiat",
+      "region": "East",
+      "address": "304 Joo Chiat Rd, Singapore 427555",
+      "lat": 1.311,
+      "lng": 103.903,
+      "priceBand": "unknown",
+      "tags": [
+        "vietnamese",
+        "banh mi"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "We Ate Whatever Ryan Usually Orders at HOME!! | Get Fed Ep 78",
+          "url": "https://www.youtube.com/watch?v=h2ZTVm_HS-M",
+          "date": null
+        }
+      ],
+      "matchKey": "banh mi 90s|joo chiat"
+    },
+    {
+      "id": "fook-kin",
+      "name": "Fook Kin",
+      "dish": "Crispy roast meats and curry noodles",
+      "area": "Killiney",
+      "region": "Central",
+      "address": "111 Killiney Rd, Singapore 239553",
+      "lat": 1.3,
+      "lng": 103.838,
+      "priceBand": "unknown",
+      "tags": [
+        "roast meats"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Trying food by The Muttons, TommyNBCB and LukeyChan!! | Get Fed Ep 77",
+          "url": "https://www.youtube.com/watch?v=pV0S-SoXJ9k",
+          "date": null
+        }
+      ],
+      "matchKey": "fook kin|killiney"
+    },
+    {
+      "id": "nbcb",
+      "name": "NBCB",
+      "dish": "Burgers and har cheong gai chicken",
+      "area": "Orchard",
+      "region": "Central",
+      "address": "181 Orchard Rd, #04-23 Orchard Central, Singapore 238896",
+      "lat": 1.304,
+      "lng": 103.832,
+      "priceBand": "unknown",
+      "tags": [
+        "burgers"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Trying food by The Muttons, TommyNBCB and LukeyChan!! | Get Fed Ep 77",
+          "url": "https://www.youtube.com/watch?v=pV0S-SoXJ9k",
+          "date": null
+        }
+      ],
+      "matchKey": "nbcb|orchard"
+    },
+    {
+      "id": "pasta-papa",
+      "name": "Pasta Papa",
+      "dish": "Pasta",
+      "area": "Bukit Merah",
+      "region": "Central",
+      "address": "3500A Bukit Merah Central, Singapore 159837",
+      "lat": 1.287,
+      "lng": 103.816,
+      "priceBand": "unknown",
+      "tags": [
+        "pasta",
+        "western"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Trying food by The Muttons, TommyNBCB and LukeyChan!! | Get Fed Ep 77",
+          "url": "https://www.youtube.com/watch?v=pV0S-SoXJ9k",
+          "date": null
+        }
+      ],
+      "matchKey": "pasta papa|bukit merah"
+    },
+    {
+      "id": "lo-hey-hk-seafood",
+      "name": "Lo Hey HK Seafood",
+      "dish": "Hong Kong seafood",
+      "area": "Holland Village",
+      "region": "Central",
+      "address": "7 Holland Village Way, #03-22/23/24, Singapore 275748",
+      "lat": 1.311,
+      "lng": 103.796,
+      "priceBand": "unknown",
+      "tags": [
+        "seafood",
+        "hong kong"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "TOP 3 BEST Food Reco in HOLLAND VILLAGE!!! | Get Fed Ep 73",
+          "url": "https://www.youtube.com/watch?v=k6NhlHdyQ-M",
+          "date": null
+        }
+      ],
+      "matchKey": "lo hey hk seafood|holland village"
+    },
+    {
+      "id": "twirl-pasta",
+      "name": "Twirl Pasta",
+      "dish": "Pasta",
+      "area": "Holland Village",
+      "region": "Central",
+      "address": "1 Lor Mambong, #01-40, Singapore 277700",
+      "lat": 1.311,
+      "lng": 103.796,
+      "priceBand": "unknown",
+      "tags": [
+        "pasta"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "TOP 3 BEST Food Reco in HOLLAND VILLAGE!!! | Get Fed Ep 73",
+          "url": "https://www.youtube.com/watch?v=k6NhlHdyQ-M",
+          "date": null
+        }
+      ],
+      "matchKey": "twirl pasta|holland village"
+    },
+    {
+      "id": "umi-nami",
+      "name": "Umi Nami",
+      "dish": "Japanese food",
+      "area": "Holland Village",
+      "region": "Central",
+      "address": "8 Lor Mambong, Singapore 277674",
+      "lat": 1.311,
+      "lng": 103.796,
+      "priceBand": "unknown",
+      "tags": [
+        "japanese"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "TOP 3 BEST Food Reco in HOLLAND VILLAGE!!! | Get Fed Ep 73",
+          "url": "https://www.youtube.com/watch?v=k6NhlHdyQ-M",
+          "date": null
+        }
+      ],
+      "matchKey": "umi nami|holland village"
+    },
+    {
+      "id": "ming-chung-white-lor-mee",
+      "name": "Ming Chung White Lor Mee",
+      "dish": "White lor mee",
+      "area": "Woodleigh",
+      "region": "Central",
+      "address": "202C Woodleigh Link, #01-27 Woodleigh Village Hawker Centre, Singapore 363202",
+      "lat": 1.339,
+      "lng": 103.87,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "lor mee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Top 4 Finds at Woodleigh Village Hawker!! | Get Fed Ep 68",
+          "url": "https://www.youtube.com/watch?v=sgR1QB63Ijs",
+          "date": null
+        }
+      ],
+      "matchKey": "ming chung white lor mee|woodleigh"
+    },
+    {
+      "id": "liu-kou-shui",
+      "name": "Liu Kou Shui",
+      "dish": "Hawker food",
+      "area": "Woodleigh",
+      "region": "Central",
+      "address": "202C Woodleigh Link, #01-32 Woodleigh Village Hawker Centre, Singapore 363202",
+      "lat": 1.339,
+      "lng": 103.87,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Top 4 Finds at Woodleigh Village Hawker!! | Get Fed Ep 68",
+          "url": "https://www.youtube.com/watch?v=sgR1QB63Ijs",
+          "date": null
+        }
+      ],
+      "matchKey": "liu kou shui|woodleigh"
+    },
+    {
+      "id": "style-palate",
+      "name": "Style Palate",
+      "dish": "Hawker food",
+      "area": "Woodleigh",
+      "region": "Central",
+      "address": "202C Woodleigh Link, #01-30 Woodleigh Village Hawker Centre, Singapore 363202",
+      "lat": 1.339,
+      "lng": 103.87,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Top 4 Finds at Woodleigh Village Hawker!! | Get Fed Ep 68",
+          "url": "https://www.youtube.com/watch?v=sgR1QB63Ijs",
+          "date": null
+        }
+      ],
+      "matchKey": "style palate|woodleigh"
+    },
+    {
+      "id": "penang-man",
+      "name": "Penang Man",
+      "dish": "Penang food",
+      "area": "Woodleigh",
+      "region": "Central",
+      "address": "202C Woodleigh Link, #01-04 Woodleigh Village Hawker Centre, Singapore 363202",
+      "lat": 1.339,
+      "lng": 103.87,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "penang"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Top 4 Finds at Woodleigh Village Hawker!! | Get Fed Ep 68",
+          "url": "https://www.youtube.com/watch?v=sgR1QB63Ijs",
+          "date": null
+        }
+      ],
+      "matchKey": "penang man|woodleigh"
+    },
+    {
+      "id": "chingu-rochester",
+      "name": "Chingu @ Rochester",
+      "dish": "Korean food",
+      "area": "Rochester",
+      "region": "West",
+      "address": "2 Rochester Park, Singapore 139213",
+      "lat": 1.305,
+      "lng": 103.788,
+      "priceBand": "unknown",
+      "tags": [
+        "korean"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Top 3 Reunion Places for this CNY 2025!| Get Fed Ep 62",
+          "url": "https://www.youtube.com/watch?v=ffFjIzZNztI",
+          "date": null
+        }
+      ],
+      "matchKey": "chingu  rochester|rochester"
+    },
+    {
+      "id": "tan-xiang-chai-chee",
+      "name": "Tan Xiang Chai Chee",
+      "dish": "Local dishes, wet-market-themed kopitiam",
+      "area": "Chai Chee",
+      "region": "East",
+      "address": "510 Chai Chee Ln, Singapore 469027",
+      "lat": 1.325,
+      "lng": 103.922,
+      "priceBand": "unknown",
+      "tags": [
+        "kopitiam",
+        "local"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Top 3 Reunion Places for this CNY 2025!| Get Fed Ep 62",
+          "url": "https://www.youtube.com/watch?v=ffFjIzZNztI",
+          "date": null
+        }
+      ],
+      "matchKey": "tan xiang chai chee|chai chee"
+    },
+    {
+      "id": "tien-court-restaurant",
+      "name": "Tien Court Restaurant",
+      "dish": "Teochew food",
+      "area": "Havelock",
+      "region": "Central",
+      "address": "403 Havelock Rd, Level 2 Copthorne King's Hotel, Singapore 169632",
+      "lat": 1.29,
+      "lng": 103.83,
+      "priceBand": "unknown",
+      "tags": [
+        "teochew"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Top 3 Reunion Places for this CNY 2025!| Get Fed Ep 62",
+          "url": "https://www.youtube.com/watch?v=ffFjIzZNztI",
+          "date": null
+        },
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Ryan REVEALS his FAVOURITE RESTAURANTS?! | Get Fed Ep 39",
+          "url": "https://www.youtube.com/watch?v=n9SYHGUttgI",
+          "date": null
+        }
+      ],
+      "matchKey": "tien court restaurant|havelock"
+    },
+    {
+      "id": "ben-s-kitchen",
+      "name": "Ben's Kitchen",
+      "dish": "Restaurant food",
+      "area": "Tanjong Katong",
+      "region": "East",
+      "address": "273 Tanjong Katong Rd, Singapore 437056",
+      "lat": 1.304,
+      "lng": 103.905,
+      "priceBand": "unknown",
+      "tags": [
+        "restaurant"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Ryan ate at THIS place more than 20 times?! | Get Fed Ep 53",
+          "url": "https://www.youtube.com/watch?v=ZZv3sJjRjC4",
+          "date": null
+        }
+      ],
+      "matchKey": "bens kitchen|tanjong katong"
+    },
+    {
+      "id": "shinrai",
+      "name": "SHINRAI",
+      "dish": "Japanese sushi-izakaya",
+      "area": "Telok Ayer",
+      "region": "Central",
+      "address": "173 Telok Ayer St, Singapore 068622",
+      "lat": 1.282,
+      "lng": 103.848,
+      "priceBand": "unknown",
+      "tags": [
+        "japanese",
+        "sushi"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Ryan ate at THIS place more than 20 times?! | Get Fed Ep 53",
+          "url": "https://www.youtube.com/watch?v=ZZv3sJjRjC4",
+          "date": null
+        }
+      ],
+      "matchKey": "shinrai|telok ayer"
+    },
+    {
+      "id": "str-tao-taiwan-cuisine",
+      "name": "Str Tao Taiwan Cuisine",
+      "dish": "Taiwan cuisine",
+      "area": "East Coast Road",
+      "region": "East",
+      "address": "396 E Coast Rd, Singapore 428994",
+      "lat": 1.345,
+      "lng": 103.93,
+      "priceBand": "unknown",
+      "tags": [
+        "taiwanese"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Ryan ate at THIS place more than 20 times?! | Get Fed Ep 53",
+          "url": "https://www.youtube.com/watch?v=ZZv3sJjRjC4",
+          "date": null
+        }
+      ],
+      "matchKey": "str tao taiwan cuisine|east coast road"
+    },
+    {
+      "id": "gokul-raas-vegetarian-restaurant",
+      "name": "Gokul Raas Vegetarian Restaurant",
+      "dish": "Vegetarian Indian food",
+      "area": "Little India",
+      "region": "Central",
+      "address": "19 Upper Dickson Rd, Singapore 207478",
+      "lat": 1.307,
+      "lng": 103.852,
+      "priceBand": "unknown",
+      "tags": [
+        "indian",
+        "vegetarian"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Is this the best BUTTER CHICKEN we ever eaten?! | Get Fed 52",
+          "url": "https://www.youtube.com/watch?v=3ZmYQHr8Txo",
+          "date": null
+        }
+      ],
+      "matchKey": "gokul raas vegetarian restaurant|little india"
+    },
+    {
+      "id": "maha-dosa-taco-bar",
+      "name": "Maha Dosa Taco Bar",
+      "dish": "Dosa tacos",
+      "area": "Cross Street / Chinatown",
+      "region": "Central",
+      "address": "181 South Bridge Rd, #01-03 Cross Street Exchange, Singapore 058743",
+      "lat": 1.283,
+      "lng": 103.844,
+      "priceBand": "unknown",
+      "tags": [
+        "indian",
+        "fusion"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Is this the best BUTTER CHICKEN we ever eaten?! | Get Fed 52",
+          "url": "https://www.youtube.com/watch?v=3ZmYQHr8Txo",
+          "date": null
+        }
+      ],
+      "matchKey": "maha dosa taco bar|cross street"
+    },
+    {
+      "id": "hey-kee-hk-seafood",
+      "name": "Hey Kee HK Seafood",
+      "dish": "Hong Kong seafood",
+      "area": "Guillemard Road",
+      "region": "Central",
+      "address": "102 Guillemard Rd, #01-01, Singapore 399719",
+      "lat": 1.31,
+      "lng": 103.885,
+      "priceBand": "unknown",
+      "tags": [
+        "seafood",
+        "hong kong"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Ryan claims this is his FAVOURITE restaurant of 2024?! | Get Fed Ep 47",
+          "url": "https://www.youtube.com/watch?v=BiXEXWA66-k",
+          "date": null
+        }
+      ],
+      "matchKey": "hey kee hk seafood|guillemard road"
+    },
+    {
+      "id": "song-fa-signatures",
+      "name": "Song Fa Signatures",
+      "dish": "Bak kut teh signatures",
+      "area": "Orchard / Paragon",
+      "region": "Central",
+      "address": "290 Orchard Rd, #B1-06 Paragon, Singapore 238859",
+      "lat": 1.304,
+      "lng": 103.832,
+      "priceBand": "unknown",
+      "tags": [
+        "bak kut teh"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Ryan claims this is his FAVOURITE restaurant of 2024?! | Get Fed Ep 47",
+          "url": "https://www.youtube.com/watch?v=BiXEXWA66-k",
+          "date": null
+        }
+      ],
+      "matchKey": "song fa signatures|orchard"
+    },
+    {
+      "id": "an-la-ghien-buffet-5",
+      "name": "An La Ghien Buffet 5",
+      "dish": "Vietnamese buffet",
+      "area": "Geylang",
+      "region": "Central",
+      "address": "71 Lor 23 Geylang, Singapore 388386",
+      "lat": 1.312,
+      "lng": 103.887,
+      "priceBand": "unknown",
+      "tags": [
+        "vietnamese",
+        "buffet"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Ryan claims this is his FAVOURITE restaurant of 2024?! | Get Fed Ep 47",
+          "url": "https://www.youtube.com/watch?v=BiXEXWA66-k",
+          "date": null
+        }
+      ],
+      "matchKey": "an la ghien buffet 5|geylang"
+    },
+    {
+      "id": "mahmud-s-tandoor",
+      "name": "Mahmud's Tandoor",
+      "dish": "Halal tandoor food",
+      "area": "Singapore",
+      "region": "Central",
+      "address": "",
+      "lat": 1.305,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "halal",
+        "indian"
+      ],
+      "halal": "yes",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Chef Bob's Recommendations Blew Our Minds?? | Get Fed Ep 23",
+          "url": "https://www.youtube.com/watch?v=1XDRHcM2SQo",
+          "date": null
+        }
+      ],
+      "matchKey": "mahmuds tandoor|singapore"
+    },
+    {
+      "id": "bistro-eminami-halal-vietnam",
+      "name": "Bistro Eminami Halal Vietnam",
+      "dish": "Halal Vietnamese food",
+      "area": "Singapore",
+      "region": "Central",
+      "address": "",
+      "lat": 1.305,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "halal",
+        "vietnamese"
+      ],
+      "halal": "yes",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Chef Bob's Recommendations Blew Our Minds?? | Get Fed Ep 23",
+          "url": "https://www.youtube.com/watch?v=1XDRHcM2SQo",
+          "date": null
+        }
+      ],
+      "matchKey": "bistro eminami halal vietnam|singapore"
+    },
+    {
+      "id": "mihrimah-restaurant",
+      "name": "Mihrimah Restaurant",
+      "dish": "Halal restaurant food",
+      "area": "Singapore",
+      "region": "Central",
+      "address": "",
+      "lat": 1.305,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "halal"
+      ],
+      "halal": "yes",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Chef Bob's Recommendations Blew Our Minds?? | Get Fed Ep 23",
+          "url": "https://www.youtube.com/watch?v=1XDRHcM2SQo",
+          "date": null
+        }
+      ],
+      "matchKey": "mihrimah restaurant|singapore"
+    },
+    {
+      "id": "yat-ka-yan",
+      "name": "Yat Ka Yan",
+      "dish": "Traditional desserts",
+      "area": "Bugis",
+      "region": "Central",
+      "address": "9 Tan Quee Lan St, #01-03, Singapore 188098",
+      "lat": 1.299,
+      "lng": 103.856,
+      "priceBand": "unknown",
+      "tags": [
+        "desserts"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Cherylene and Ryan's MOST GATEKEPT Dessert Spot! | Get Fed Ep 35",
+          "url": "https://www.youtube.com/watch?v=X8tYEE7oWdw",
+          "date": null
+        }
+      ],
+      "matchKey": "yat ka yan|bugis"
+    },
+    {
+      "id": "sourbombe-artisanal-bakery",
+      "name": "Sourbombe Artisanal Bakery",
+      "dish": "Bomboloni",
+      "area": "Holland Village",
+      "region": "Central",
+      "address": "7 Holland Village Way, #01-27, Singapore 275748",
+      "lat": 1.311,
+      "lng": 103.796,
+      "priceBand": "unknown",
+      "tags": [
+        "bakery",
+        "desserts"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Cherylene and Ryan's MOST GATEKEPT Dessert Spot! | Get Fed Ep 35",
+          "url": "https://www.youtube.com/watch?v=X8tYEE7oWdw",
+          "date": null
+        }
+      ],
+      "matchKey": "sourbombe artisanal bakery|holland village"
+    },
+    {
+      "id": "goldenroy-sourdough-pizza",
+      "name": "Goldenroy Sourdough Pizza",
+      "dish": "Sourdough pizza",
+      "area": "Singapore",
+      "region": "Central",
+      "address": "",
+      "lat": 1.305,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "pizza"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Ryan REVEALS his FAVOURITE RESTAURANTS?! | Get Fed Ep 39",
+          "url": "https://www.youtube.com/watch?v=n9SYHGUttgI",
+          "date": null
+        }
+      ],
+      "matchKey": "goldenroy sourdough pizza|singapore"
+    },
+    {
+      "id": "jin-wee-restaurant",
+      "name": "Jin Wee Restaurant",
+      "dish": "Nonya food",
+      "area": "Singapore",
+      "region": "Central",
+      "address": "",
+      "lat": 1.305,
+      "lng": 103.845,
+      "priceBand": "unknown",
+      "tags": [
+        "nyonya"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Ryan REVEALS his FAVOURITE RESTAURANTS?! | Get Fed Ep 39",
+          "url": "https://www.youtube.com/watch?v=n9SYHGUttgI",
+          "date": null
+        }
+      ],
+      "matchKey": "jin wee restaurant|singapore"
+    },
+    {
+      "id": "tracy-s-sarawak-kitchen",
+      "name": "Tracy's Sarawak Kitchen",
+      "dish": "Sarawakian food",
+      "area": "Serangoon Gardens",
+      "region": "North-East",
+      "address": "1 Maju Ave, #B1-K1 myVillage, Singapore 556679",
+      "lat": 1.364,
+      "lng": 103.866,
+      "priceBand": "unknown",
+      "tags": [
+        "sarawak"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Sarawak food is BETTER than Singapore food?! | Get Fed Ep 41",
+          "url": "https://www.youtube.com/watch?v=9xgmduVwJE8",
+          "date": null
+        }
+      ],
+      "matchKey": "tracys sarawak kitchen|serangoon gardens"
+    },
+    {
+      "id": "estuary-restaurant-bar",
+      "name": "Estuary Restaurant & Bar",
+      "dish": "Restaurant food",
+      "area": "Orchard",
+      "region": "Central",
+      "address": "390 Orchard Rd, #B1-04/05 Palais Renaissance, Singapore 238871",
+      "lat": 1.304,
+      "lng": 103.832,
+      "priceBand": "unknown",
+      "tags": [
+        "restaurant"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Sarawak food is BETTER than Singapore food?! | Get Fed Ep 41",
+          "url": "https://www.youtube.com/watch?v=9xgmduVwJE8",
+          "date": null
+        }
+      ],
+      "matchKey": "estuary restaurant  and  bar|orchard"
+    },
+    {
+      "id": "kantin-at-jewel-changi",
+      "name": "Kantin At Jewel Changi",
+      "dish": "Sarawakian and Bornean food",
+      "area": "Jewel Changi Airport",
+      "region": "East",
+      "address": "78 Airport Boulevard, #05-206/207 Jewel Changi Airport, Singapore 819666",
+      "lat": 1.36,
+      "lng": 103.989,
+      "priceBand": "unknown",
+      "tags": [
+        "sarawak"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Sarawak food is BETTER than Singapore food?! | Get Fed Ep 41",
+          "url": "https://www.youtube.com/watch?v=9xgmduVwJE8",
+          "date": null
+        }
+      ],
+      "matchKey": "kantin at jewel changi|jewel changi airport"
+    },
+    {
+      "id": "grandfather-carrot-cake",
+      "name": "Grandfather Carrot Cake",
+      "dish": "Carrot cake fried in pork lard",
+      "area": "Upper East Coast",
+      "region": "East",
+      "address": "15 Upper E Coast Rd, Singapore 455207",
+      "lat": 1.345,
+      "lng": 103.93,
+      "priceBand": "unknown",
+      "tags": [
+        "hawker",
+        "carrot cake"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Ryan Found his NEW FAVOURITE Hokkien Mee!! | Get Fed Ep 88",
+          "url": "https://www.youtube.com/watch?v=OSse1S4V_K8",
+          "date": null
+        }
+      ],
+      "matchKey": "grandfather carrot cake|upper east coast"
+    },
+    {
+      "id": "yan-chuan-roaster",
+      "name": "Yan Chuan Roaster",
+      "dish": "Roasted duck",
+      "area": "Ubi",
+      "region": "East",
+      "address": "3020 Ubi Ave 2, #01-111/113, Singapore 408896",
+      "lat": 1.327,
+      "lng": 103.9,
+      "priceBand": "unknown",
+      "tags": [
+        "roast meats"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-26",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Ryan Found his NEW FAVOURITE Hokkien Mee!! | Get Fed Ep 88",
+          "url": "https://www.youtube.com/watch?v=OSse1S4V_K8",
+          "date": null
+        }
+      ],
+      "matchKey": "yan chuan roaster|ubi"
     }
   ]
 }
