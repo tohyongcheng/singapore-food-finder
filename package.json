@@ -6,7 +6,7 @@
   "name": "singapore-food-finder",
   "private": true,
   "scripts": {
-    "check": "node --check server.js && node --check public/app.js && node --check public/eaten.js && node --check public/leaderboard.js && node --check scripts/refresh-sources.mjs",
+    "check": "node --check server.js && node --check public/app.js && node --check public/eaten.js && node --check public/leaderboard.js && node --check public/theme.js && node --check scripts/refresh-sources.mjs",
     "dev": "node --watch server.js",
     "refresh": "node scripts/refresh-sources.mjs",
     "start": "node server.js"

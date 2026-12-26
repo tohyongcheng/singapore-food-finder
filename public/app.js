@@ -354,12 +354,12 @@ function showUserOnMap() {
     if (state.map.userMarker) state.map.userMarker.setPosition({ lat, lng });
     else state.map.userMarker = new google.maps.Marker({
       position: { lat, lng }, map: state.map.map, title: 'You are here',
-      icon: { path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: '#1d7874', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2 },
+      icon: { path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: (getComputedStyle(document.documentElement).getPropertyValue('--teal').trim() || '#0b6e5d'), fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2 },
     });
     state.map.map.panTo({ lat, lng }); state.map.map.setZoom(13);
   } else {
     if (state.map.userMarker) state.map.userMarker.setLatLng([lat, lng]);
-    else state.map.userMarker = L.circleMarker([lat, lng], { radius: 9, color: '#fff', weight: 2, fillColor: '#1d7874', fillOpacity: 1 })
+    else state.map.userMarker = L.circleMarker([lat, lng], { radius: 9, color: '#fff', weight: 2, fillColor: (getComputedStyle(document.documentElement).getPropertyValue('--teal').trim() || '#0b6e5d'), fillOpacity: 1 })
       .addTo(state.map.map).bindTooltip('You are here');
     state.map.map.setView([lat, lng], 13);
   }

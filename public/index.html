@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en-SG">
+<html lang="en-SG" data-theme="a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fff8ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#201812" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fdf6e9">
+<script>/* apply saved theme before first paint (public/theme.js) */
+try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').setAttribute('content',{a:'#fdf6e9',b:'#fdf2f5',c:'#eef7fb'}[t]);}}catch(e){}</script>
 <title>Singapore Food Finder — Shiok spots, as featured by local creators</title>
 <meta name="description" content="Find Singapore's good food near you, curated from local content creators like Get Fed, SethLui.com, Eatbook and more — every spot credited to the video or article that featured it.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23d63c2f'/%3E%3Cpath d='M28 58a22 22 0 0 0 44 0z' fill='%23fff7ea'/%3E%3Cpath d='M38 44c0-6 6-6 6-12M54 44c0-6 6-6 6-12' stroke='%23fff7ea' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -12,6 +13,7 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
+<div class="batik-band" aria-hidden="true"></div>
 <a class="skip-link" href="#app">Skip to food map</a>
 <header class="site-header">
   <a class="brand" href="/">
@@ -24,6 +26,11 @@
     <a href="#creators">Creators</a>
     <a href="#latest">Latest</a>
   </nav>
+  <div class="theme-picker" role="group" aria-label="Choose a colour theme">
+    <button class="theme-btn" type="button" data-theme-choice="a" aria-pressed="true" aria-label="Porcelain Peranakan theme" title="Porcelain Peranakan"><span class="swatch" aria-hidden="true"></span><span class="theme-label">Porcelain</span></button>
+    <button class="theme-btn" type="button" data-theme-choice="b" aria-pressed="false" aria-label="Pastel Batik theme" title="Pastel Batik"><span class="swatch" aria-hidden="true"></span><span class="theme-label">Pastel</span></button>
+    <button class="theme-btn" type="button" data-theme-choice="c" aria-pressed="false" aria-label="Sky and Tile theme" title="Sky &amp; Tile"><span class="swatch" aria-hidden="true"></span><span class="theme-label">Sky</span></button>
+  </div>
   <div id="auth-area" class="auth-area" aria-live="polite"></div>
 </header>
 
@@ -212,6 +219,7 @@
 </dialog>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="/theme.js"></script>
 <script src="/app.js"></script>
 <script src="/eaten.js"></script><!-- SFF-EATEN: eaten check-off (public/eaten.js) -->
 <script src="/leaderboard.js"></script><!-- leaderboard -->
