@@ -1,0 +1,437 @@
+'use strict';
+/* Singapore Food Finder frontend — vanilla JS, no build step. */
+const $ = (sel) => document.querySelector(sel);
+const state = {
+  config: null,
+  places: [],
+  creators: [],
+  userPos: null,
+  selectedId: null,
+  favourites: new Set(JSON.parse(localStorage.getItem('sff_favourites') || '[]')),
+  map: null,          // { kind: 'google'|'leaflet', ... }
+  markers: new Map(), // placeId -> marker
+};
+
+const GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.4 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.3 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" fill="currentColor" transform="scale(.92) translate(1,0)"/></svg>';
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function haversineKm(a, b) {
+  const R = 6371, rad = (d) => (d * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat), dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function fmtDist(km) {
+  if (km == null) return '';
+  return km < 1 ? `${Math.round(km * 1000)} m away` : `${km.toFixed(1)} km away`;
+}
+function mapsSearchUrl(p) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name} ${p.address}`)}`;
+}
+function mapsDirectionsUrl(p) {
+  const dest = p.lat != null ? `${p.lat},${p.lng}` : encodeURIComponent(`${p.name} ${p.address}`);
+  return `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
+}
+const PLATFORM_LABEL = { instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok', article: 'Article', facebook: 'Facebook' };
+function creatorNames(p) { return [...new Set((p.mentions || []).map((m) => m.creator))]; }
+function mentionVerb(m) {
+  return m.platform === 'youtube' ? 'watch' : m.platform === 'instagram' || m.platform === 'tiktok' ? 'view post' : 'read';
+}
+function mentionsHtml(p) {
+  const names = creatorNames(p);
+  const head = names.length > 1
+    ? `Featured by <strong>${names.length} creators</strong> (${esc(names.join(', '))}):`
+    : `Featured by <strong>${esc(names[0] || '')}</strong>:`;
+  const items = (p.mentions || []).map((m) => `<li>
+      <span class="platform-tag platform-${esc(m.platform)}">${esc(PLATFORM_LABEL[m.platform] || m.platform)}</span>
+      <strong>${esc(m.creator)}</strong> — <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer">${mentionVerb(m)}: “${esc(m.title)}”</a>${m.date ? ` <span class="meta">(${esc(m.date)})</span>` : ''}
+    </li>`).join('');
+  return `${head}<ul class="mentions">${items}</ul>`;
+}
+
+/* ---------- auth UI ---------- */
+function renderAuth() {
+  const { authEnabled, previewMode, user } = state.config;
+  const area = $('#auth-area'), hero = $('#hero-auth'), note = $('#auth-note');
+  const params = new URLSearchParams(location.search);
+  if (user) {
+    area.innerHTML = `<span class="user-chip">${user.picture ? `<img src="${esc(user.picture)}" alt="">` : ''}${esc(user.name || user.email)}</span>
+      <a class="btn btn-ghost" href="/auth/logout">Sign out</a>`;
+    hero.innerHTML = '<a class="btn btn-primary" href="#app">See good food near me</a>';
+    note.textContent = `Welcome back${user.name ? `, ${user.name.split(' ')[0]}` : ''}! The map below is all yours.`;
+  } else if (authEnabled) {
+    const btn = `<a class="btn btn-google" href="/auth/google">${GOOGLE_G} Sign in with Gmail</a>`;
+    area.innerHTML = btn;
+    hero.innerHTML = btn;
+    note.textContent = params.get('auth') === 'error'
+      ? 'Sign-in didn’t go through — please try again.'
+      : 'Sign in with your Gmail to unlock the full food map. No password to remember, promise.';
+  } else if (previewMode) {
+    area.innerHTML = '<span class="badge">Preview</span>';
+    hero.innerHTML = '<a class="btn btn-primary" href="#app">Explore the food map</a>';
+    note.textContent = 'Gmail sign-in is being set up — in the meantime, enjoy the preview below. Once it’s ready, signing in will keep your favourites and picks just for you.';
+  }
+  const gated = authEnabled && !user;
+  $('#gate').hidden = !gated;
+  $('#app-body').hidden = gated;
+  if (gated) {
+    $('#gate').innerHTML = `<h3>Sign in to see the good stuff</h3>
+      <p>The full creator-featured food map — nearby discovery, filters and favourites — opens up after a quick Gmail sign-in.</p>
+      <p><a class="btn btn-google" href="/auth/google">${GOOGLE_G} Sign in with Gmail</a></p>`;
+  }
+  return !gated;
+}
+
+/* ---------- data ---------- */
+async function loadData() {
+  const [placesRes, creatorsRes] = await Promise.all([fetch('/api/places'), fetch('/api/creators')]);
+  if (!placesRes.ok) throw new Error(`places HTTP ${placesRes.status}`);
+  const placesData = await placesRes.json();
+  state.places = placesData.places || [];
+  state.creators = creatorsRes.ok ? (await creatorsRes.json()).creators || [] : [];
+}
+async function loadFeed() {
+  const list = $('#feed-list');
+  try {
+    const res = await fetch('/api/feed');
+    if (!res.ok) throw new Error(`feed HTTP ${res.status}`);
+    const { items } = await res.json();
+    if (!items.length) { list.innerHTML = '<p class="loading">No fresh posts right now — check back soon, the creators never stop eating.</p>'; return; }
+    list.innerHTML = items.map((item) => {
+      const when = item.date ? new Date(item.date).toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+      return `<article class="feed-item">
+        <a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>
+        <span class="feed-meta"><span class="feed-creator">${esc(item.creator)}</span>${when ? `<br>${esc(when)}` : ''}</span>
+      </article>`;
+    }).join('');
+  } catch {
+    list.innerHTML = '<p class="loading">Couldn’t load the latest posts just now — the food map above still works fine.</p>';
+  }
+}
+
+/* ---------- filters ---------- */
+function fillFilters() {
+  const regions = [...new Set(state.places.map((p) => p.region).filter(Boolean))].sort();
+  const creators = [...new Set(state.places.flatMap((p) => creatorNames(p)))].sort();
+  const tags = [...new Set(state.places.flatMap((p) => p.tags || []))].sort();
+  $('#filter-region').innerHTML = '<option value="">All Singapore</option>' + regions.map((r) => `<option>${esc(r)}</option>`).join('');
+  $('#filter-creator').innerHTML = '<option value="">All creators</option>' + creators.map((c) => `<option>${esc(c)}</option>`).join('');
+  $('#filter-tag').innerHTML = '<option value="">Anything shiok</option>' + tags.map((t) => `<option>${esc(t)}</option>`).join('');
+}
+function currentFilters() {
+  return {
+    q: $('#search').value.trim().toLowerCase(),
+    region: $('#filter-region').value,
+    creator: $('#filter-creator').value,
+    platform: $('#filter-platform').value,
+    tag: $('#filter-tag').value,
+    price: $('#filter-price').value,
+    radius: Number($('#filter-radius').value) || null,
+    halal: $('#filter-halal').checked,
+    favs: $('#filter-favs').checked,
+    sort: $('#sort').value,
+  };
+}
+function visiblePlaces() {
+  const f = currentFilters();
+  let list = state.places.map((p) => ({
+    ...p,
+    distanceKm: state.userPos && p.lat != null ? haversineKm(state.userPos, p) : null,
+  }));
+  list = list.filter((p) => {
+    if (f.region && p.region !== f.region) return false;
+    if (f.creator && !creatorNames(p).includes(f.creator)) return false;
+    if (f.platform && !(p.mentions || []).some((m) => m.platform === f.platform)) return false;
+    if (f.tag && !(p.tags || []).includes(f.tag)) return false;
+    if (f.price && p.priceBand !== f.price) return false;
+    if (f.halal && p.halal !== 'yes') return false;
+    if (f.favs && !state.favourites.has(p.id)) return false;
+    if (f.radius && (p.distanceKm == null || p.distanceKm > f.radius)) return false;
+    if (f.q) {
+      const hay = `${p.name} ${p.dish} ${p.area} ${p.address} ${creatorNames(p).join(' ')} ${(p.mentions || []).map((m) => m.title).join(' ')} ${(p.tags || []).join(' ')}`.toLowerCase();
+      if (!hay.includes(f.q)) return false;
+    }
+    return true;
+  });
+  if (f.sort === 'nearest' || (f.sort === 'featured' && state.userPos)) {
+    list.sort((a, b) => (a.distanceKm ?? 1e9) - (b.distanceKm ?? 1e9));
+  } else if (f.sort === 'name') {
+    list.sort((a, b) => a.name.localeCompare(b.name));
+  } else if (f.sort === 'most-featured') {
+    list.sort((a, b) => creatorNames(b).length - creatorNames(a).length || (b.mentions || []).length - (a.mentions || []).length);
+  } else {
+    const latest = (p) => Math.max(0, ...(p.mentions || []).map((m) => Date.parse(m.date || '') || 0));
+    list.sort((a, b) => latest(b) - latest(a));
+  }
+  return list;
+}
+
+/* ---------- list rendering ---------- */
+function badges(p) {
+  const bits = [];
+  if (p.distanceKm != null) bits.push(`<span class="badge dist">${esc(fmtDist(p.distanceKm))}</span>`);
+  if (p.priceBand && p.priceBand !== 'unknown') bits.push(`<span class="badge">${esc(p.priceBand)}</span>`);
+  if (p.halal === 'yes') bits.push('<span class="badge halal">Halal</span>');
+  const nCreators = creatorNames(p).length;
+  if (nCreators > 1) bits.push(`<span class="badge featured">Featured by ${nCreators} creators</span>`);
+  for (const t of (p.tags || []).slice(0, 3)) bits.push(`<span class="badge">${esc(t)}</span>`);
+  return bits.join('');
+}
+function cardHtml(p) {
+  const fav = state.favourites.has(p.id);
+  return `<article class="card${p.id === state.selectedId ? ' selected' : ''}" data-id="${esc(p.id)}" tabindex="0" role="button" aria-label="Details for ${esc(p.name)}">
+    <div class="card-top">
+      <h3>${esc(p.name)}</h3>
+      <button class="fav-btn" type="button" data-fav="${esc(p.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Remove' : 'Save'} ${esc(p.name)} ${fav ? 'from' : 'to'} favourites">${HEART}</button>
+    </div>
+    <p class="dish">${esc(p.dish)}</p>
+    <p class="meta">${esc(p.area)} · ${esc(p.address)}</p>
+    <div class="badges">${badges(p)}</div>
+    <div class="credit">${mentionsHtml(p)}</div>
+    <div class="card-actions">
+      <a class="btn btn-ghost" href="${esc(mapsDirectionsUrl(p))}" target="_blank" rel="noopener noreferrer">Directions</a>
+      <a class="btn btn-ghost" href="${esc(mapsSearchUrl(p))}" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
+      <button class="btn btn-ghost" type="button" data-share="${esc(p.id)}">Copy link</button>
+    </div>
+  </article>`;
+}
+function renderList() {
+  const list = visiblePlaces();
+  $('#places').innerHTML = list.map(cardHtml).join('');
+  $('#places-empty').hidden = list.length > 0;
+  $('#result-count').textContent = list.length === 1
+    ? '1 shiok spot found'
+    : `${list.length} shiok spots found${state.userPos ? ', nearest first' : ''}`;
+  syncMarkers(list);
+}
+function creatorHandleLinks(c) {
+  const links = [];
+  if (c.instagram) links.push(`<a href="https://www.instagram.com/${esc(c.instagram)}/" target="_blank" rel="noopener noreferrer"><span class="platform-tag platform-instagram">Instagram</span>@${esc(c.instagram)}</a>`);
+  if (c.youtube) links.push(`<a href="${esc(c.youtube)}" target="_blank" rel="noopener noreferrer"><span class="platform-tag platform-youtube">YouTube</span>${esc(c.youtubeHandle || 'channel')}</a>`);
+  if (c.tiktok) links.push(`<a href="https://www.tiktok.com/@${esc(c.tiktok)}" target="_blank" rel="noopener noreferrer"><span class="platform-tag platform-tiktok">TikTok</span>@${esc(c.tiktok)}</a>`);
+  return links.join('');
+}
+function renderCreators() {
+  const counts = {};
+  for (const p of state.places) for (const name of creatorNames(p)) counts[name] = (counts[name] || 0) + 1;
+  $('#creator-grid').innerHTML = state.creators.map((c) => `<article class="creator-card">
+    <h3>${esc(c.name)}</h3>
+    <p>${esc(c.blurb)}</p>
+    <p><span class="count">${counts[c.name] || 0} spots</span> featured here</p>
+    <div class="creator-handles">${creatorHandleLinks(c)}</div>
+    <a class="btn btn-ghost" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Visit ${esc(c.name)}</a>
+  </article>`).join('') || '<p class="loading">Creator list loading…</p>';
+}
+
+/* ---------- detail dialog ---------- */
+function openDetail(id) {
+  const p = state.places.find((x) => x.id === id);
+  if (!p) return;
+  state.selectedId = id;
+  const distanceKm = state.userPos && p.lat != null ? haversineKm(state.userPos, p) : null;
+  const fav = state.favourites.has(p.id);
+  $('#detail-body').innerHTML = `
+    <h2 id="detail-title">${esc(p.name)}</h2>
+    <p class="dish">${esc(p.dish)}</p>
+    <p class="meta">${esc(p.area)}${p.region ? ` · ${esc(p.region)}` : ''}<br>${esc(p.address)}</p>
+    <div class="badges">${badges({ ...p, distanceKm })}</div>
+    ${p.halal === 'yes' ? '<p class="meta">Halal status as stated by the source — double-check MUIS for the latest.</p>' : ''}
+    <div class="credit">${mentionsHtml(p)}</div>
+    <div class="card-actions">
+      <a class="btn btn-primary" href="${esc(mapsDirectionsUrl(p))}" target="_blank" rel="noopener noreferrer">Get directions</a>
+      <a class="btn btn-ghost" href="${esc(mapsSearchUrl(p))}" target="_blank" rel="noopener noreferrer">Google Maps</a>
+      <button class="btn btn-ghost" type="button" data-fav="${esc(p.id)}" aria-pressed="${fav}">${fav ? 'Saved to favourites' : 'Save to favourites'}</button>
+      <button class="btn btn-ghost" type="button" data-share="${esc(p.id)}">Copy link</button>
+    </div>`;
+  const dialog = $('#detail');
+  if (!dialog.open) dialog.showModal();
+  renderList();
+  focusMarker(p);
+}
+
+/* ---------- map ---------- */
+const SG_CENTER = { lat: 1.3521, lng: 103.8198 };
+async function initMap() {
+  const note = $('#map-note');
+  if (state.config.mapsApiKey) {
+    try {
+      await loadScript(`https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(state.config.mapsApiKey)}`);
+      const map = new google.maps.Map($('#map'), { center: SG_CENTER, zoom: 11, mapTypeControl: false, streetViewControl: false });
+      state.map = { kind: 'google', map, info: new google.maps.InfoWindow(), userMarker: null };
+      note.textContent = 'Google Maps — tap a pin to see who featured it.';
+      return;
+    } catch { /* fall through to Leaflet */ }
+  }
+  if (window.L) {
+    const map = L.map('map').setView([SG_CENTER.lat, SG_CENTER.lng], 11);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19,
+    }).addTo(map);
+    state.map = { kind: 'leaflet', map, userMarker: null };
+    note.textContent = 'Map by OpenStreetMap — add a Google Maps API key to switch to Google Maps. Directions always open in Google Maps.';
+  } else {
+    note.textContent = 'Map couldn’t load — use the Directions buttons, they open in Google Maps.';
+  }
+}
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = src; s.async = true; s.onload = resolve; s.onerror = reject;
+    document.head.appendChild(s);
+  });
+}
+function syncMarkers(list) {
+  if (!state.map) return;
+  const keep = new Set(list.filter((p) => p.lat != null).map((p) => p.id));
+  for (const [id, marker] of state.markers) {
+    if (!keep.has(id)) {
+      if (state.map.kind === 'google') marker.setMap(null); else marker.remove();
+      state.markers.delete(id);
+    }
+  }
+  for (const p of list) {
+    if (p.lat == null || state.markers.has(p.id)) continue;
+    let marker;
+    if (state.map.kind === 'google') {
+      marker = new google.maps.Marker({ position: { lat: p.lat, lng: p.lng }, map: state.map.map, title: p.name });
+      marker.addListener('click', () => openDetail(p.id));
+    } else {
+      marker = L.marker([p.lat, p.lng]).addTo(state.map.map)
+        .bindTooltip(`${p.name} — featured by ${creatorNames(p).join(', ')}`);
+      marker.on('click', () => openDetail(p.id));
+    }
+    state.markers.set(p.id, marker);
+  }
+}
+function focusMarker(p) {
+  if (!state.map || p.lat == null) return;
+  if (state.map.kind === 'google') {
+    state.map.map.panTo({ lat: p.lat, lng: p.lng });
+    state.map.map.setZoom(Math.max(state.map.map.getZoom(), 14));
+  } else {
+    state.map.map.setView([p.lat, p.lng], Math.max(state.map.map.getZoom(), 14));
+  }
+}
+function showUserOnMap() {
+  if (!state.map || !state.userPos) return;
+  const { lat, lng } = state.userPos;
+  if (state.map.kind === 'google') {
+    if (state.map.userMarker) state.map.userMarker.setPosition({ lat, lng });
+    else state.map.userMarker = new google.maps.Marker({
+      position: { lat, lng }, map: state.map.map, title: 'You are here',
+      icon: { path: google.maps.SymbolPath.CIRCLE, scale: 9, fillColor: '#1d7874', fillOpacity: 1, strokeColor: '#fff', strokeWeight: 2 },
+    });
+    state.map.map.panTo({ lat, lng }); state.map.map.setZoom(13);
+  } else {
+    if (state.map.userMarker) state.map.userMarker.setLatLng([lat, lng]);
+    else state.map.userMarker = L.circleMarker([lat, lng], { radius: 9, color: '#fff', weight: 2, fillColor: '#1d7874', fillOpacity: 1 })
+      .addTo(state.map.map).bindTooltip('You are here');
+    state.map.map.setView([lat, lng], 13);
+  }
+}
+
+/* ---------- location ---------- */
+function locate() {
+  const status = $('#location-status');
+  if (!navigator.geolocation) {
+    status.textContent = 'Location isn’t available in this browser — you can still browse by area.';
+    return;
+  }
+  status.textContent = 'Finding you… allow location access when your browser asks.';
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      state.userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      $('#filter-radius').disabled = false;
+      $('#sort').value = 'nearest';
+      status.textContent = 'Got it! Showing the good food nearest to you first.';
+      showUserOnMap();
+      renderList();
+    },
+    (err) => {
+      status.textContent = err.code === err.PERMISSION_DENIED
+        ? 'No worries — location is off, so we’ll show featured spots island-wide. You can enable it anytime with the button above.'
+        : 'Couldn’t get your location just now — browsing by area still works great.';
+    },
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
+  );
+}
+
+/* ---------- events ---------- */
+function toggleFavourite(id) {
+  if (state.favourites.has(id)) state.favourites.delete(id); else state.favourites.add(id);
+  localStorage.setItem('sff_favourites', JSON.stringify([...state.favourites]));
+  renderList();
+  if ($('#detail').open) openDetail(id);
+}
+async function sharePlace(id, btn) {
+  const p = state.places.find((x) => x.id === id);
+  const url = `${location.origin}${location.pathname}#place=${encodeURIComponent(id)}`;
+  const text = p ? `${p.name} (${p.area}) — featured by ${creatorNames(p).join(', ')}` : url;
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Singapore Food Finder', text, url }); return; }
+    await navigator.clipboard.writeText(`${text}\n${url}`);
+    if (btn) { const old = btn.textContent; btn.textContent = 'Copied!'; setTimeout(() => { btn.textContent = old; }, 1600); }
+  } catch { /* user cancelled */ }
+}
+function bindEvents() {
+  for (const id of ['search', 'filter-region', 'filter-creator', 'filter-platform', 'filter-tag', 'filter-price', 'filter-radius', 'filter-halal', 'filter-favs', 'sort']) {
+    document.getElementById(id).addEventListener('input', renderList);
+    document.getElementById(id).addEventListener('change', renderList);
+  }
+  $('#locate').addEventListener('click', locate);
+  $('#clear-filters').addEventListener('click', () => {
+    $('#search').value = '';
+    for (const id of ['filter-region', 'filter-creator', 'filter-platform', 'filter-tag', 'filter-price', 'filter-radius']) document.getElementById(id).value = '';
+    $('#filter-halal').checked = false; $('#filter-favs').checked = false;
+    renderList();
+  });
+  $('#retry').addEventListener('click', () => location.reload());
+  document.addEventListener('click', (e) => {
+    const favBtn = e.target.closest('[data-fav]');
+    if (favBtn) { e.stopPropagation(); toggleFavourite(favBtn.dataset.fav); return; }
+    const shareBtn = e.target.closest('[data-share]');
+    if (shareBtn) { e.stopPropagation(); sharePlace(shareBtn.dataset.share, shareBtn); return; }
+    if (e.target.closest('a')) return;
+    const card = e.target.closest('.card');
+    if (card) openDetail(card.dataset.id);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.classList?.contains('card')) openDetail(e.target.dataset.id);
+  });
+  $('#detail-close').addEventListener('click', () => $('#detail').close());
+  $('#detail').addEventListener('click', (e) => { if (e.target === $('#detail')) $('#detail').close(); });
+}
+
+/* ---------- boot ---------- */
+(async function boot() {
+  bindEvents();
+  try {
+    state.config = await (await fetch('/api/config')).json();
+  } catch {
+    state.config = { authEnabled: false, previewMode: true, user: null, mapsApiKey: null };
+  }
+  const canSeeApp = renderAuth();
+  if (!canSeeApp) {
+    $('#creator-grid').innerHTML = '<p class="loading">Sign in to meet the creators and see their featured spots.</p>';
+    $('#feed-list').innerHTML = '<p class="loading">Sign in to see the latest creator posts.</p>';
+    return;
+  }
+  try {
+    await loadData();
+  } catch {
+    $('#places-error').hidden = false;
+    $('#result-count').textContent = '';
+    return;
+  }
+  fillFilters();
+  renderCreators();
+  await initMap();
+  renderList();
+  loadFeed();
+  const m = location.hash.match(/place=([^&]+)/);
+  if (m) openDetail(decodeURIComponent(m[1]));
+})();
