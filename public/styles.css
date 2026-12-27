@@ -574,3 +574,43 @@ body{transition:background-color .25s ease,color .25s ease}
 .sff-cluster{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;border:3px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.3);color:#fff;font-weight:800}
 .eaten-sync-hint{margin:0;color:var(--muted);font-size:.92rem}
 @media(max-width:900px){.map-wrap{position:relative}}
+
+/* ===== phone width containment (blank-right-side bug) =====
+   Root cause: nowrap card meta (full address, up to ~112 chars ≈ 700px)
+   set the min-content width of grid tracks that default to
+   minmax(auto,1fr)/implicit auto (.places, .app-grid), widening the
+   layout viewport past the phone; iOS zoomed out, leaving blank space.
+   Guard: every grid track that holds user content is minmax(0,1fr) and
+   grid/flex children get min-width:0, so nowrap/ellipsis rows clip
+   inside the card instead of sizing the page. Keep this block last. */
+html,body{width:100%;max-width:100%;overflow-x:clip}
+main,section,.hero{min-width:0}
+.app-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:900px){.app-grid{grid-template-columns:minmax(0,1fr)}}
+.map-wrap,.list-wrap,.places,.card{min-width:0;max-width:100%}
+.places,.feed-list,.lb-list,.mentions,.hero-points{grid-template-columns:minmax(0,1fr)}
+.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero-copy,.hero-art,.creator-card,.feed-item,.lb-card,.eaten-progress,.nearby-panel,.toolbar,.controls{min-width:0;max-width:100%}
+.lb-row{grid-template-columns:3rem minmax(0,1fr) auto}
+@media(max-width:560px){.lb-row{grid-template-columns:2.4rem minmax(0,1fr) auto}}
+.filters{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.filters.open{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:640px){.filters.open{grid-template-columns:minmax(0,1fr)}}
+.filters label,.filters select,.lb-name-label,.lb-name-label input{min-width:0;max-width:100%}
+.lb-name-label input{width:100%}
+.dish,.meta,.badges,.credit,.credit-summary,.card-actions,.eaten-progress-top,.eaten-progress-text{min-width:0;max-width:100%}
+.badge{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.card-actions .btn{min-width:0}
+.radius-chips{min-width:0;max-width:100%;overflow:hidden}
+.radius-chips button{min-width:0}
+.feed-item a,.feed-meta,.lb-who,.lb-name{min-width:0}
+.card h3,.creator-card h3,.map-card h3,#detail-body h2{overflow-wrap:anywhere}
+.meta,.dish,.credit a,.mentions li,.feed-item a{overflow-wrap:anywhere}
+.map-card{max-width:calc(100% - 1.4rem)}
+.detail{max-width:min(560px,100%)}
+@media(max-width:640px){.detail{max-width:100%}}
+.site-header,.brand,.auth-area,.search-box,.view-toggle,.filters-toggle{min-width:0;max-width:100%}
+.skeleton,.eaten-panel,.eaten-date,.eaten-note,.gate-preview,.lb-recent ul,.filters label{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
+.eaten-more{grid-template-columns:minmax(0,1fr)}
+.eaten-filter button,.eaten-stars,.creator-handles a{min-width:0}
