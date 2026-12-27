@@ -1,16 +1,28 @@
 {
-  "description": "Find Singapore's good food, as featured by local content creators \u2014 with a map, nearby discovery, and full credit to every creator.",
-  "engines": {
-    "node": ">=20"
-  },
   "name": "singapore-food-finder",
+  "version": "1.0.0",
   "private": true,
+  "description": "Find Singapore's good food, as featured by local content creators — with a map, nearby discovery, and full credit to every creator.",
+  "type": "module",
   "scripts": {
-    "check": "node --check server.js && node --check public/app.js && node --check public/eaten.js && node --check public/leaderboard.js && node --check public/theme.js && node --check scripts/refresh-sources.mjs",
-    "dev": "node --watch server.js",
+    "build": "tsc -p tsconfig.server.json && tsc -p tsconfig.client.json && node dist/tools/copy-client.js",
+    "typecheck": "tsc -p tsconfig.server.json --noEmit && tsc -p tsconfig.client.json --noEmit",
+    "lint": "oxlint --type-aware src scripts",
+    "format": "oxfmt src scripts package.json tsconfig.json tsconfig.base.json tsconfig.server.json tsconfig.client.json .oxlintrc.json .oxfmtrc.json README.md",
+    "format:check": "oxfmt --check src scripts package.json tsconfig.json tsconfig.base.json tsconfig.server.json tsconfig.client.json .oxlintrc.json .oxfmtrc.json README.md",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run build",
+    "dev": "npm run build && node --watch dist/server.js",
     "refresh": "node scripts/refresh-sources.mjs",
-    "start": "node server.js"
+    "start": "node dist/server.js"
   },
-  "type": "commonjs",
-  "version": "1.0.0"
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
 }
