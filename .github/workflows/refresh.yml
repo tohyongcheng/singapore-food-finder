@@ -1,7 +1,8 @@
 name: Refresh creator feeds
 
-# Pulls the latest creator posts into data/latest.json once a day and
-# commits the snapshot. Railway auto-deploys on push, so the live site
+# Pulls the latest creator posts once a day, aggregates new mentions into
+# data/places.json (ambiguous matches to data/review-queue.json), refreshes
+# data/latest.json, and commits all three. Railway auto-deploys on push, so the live site
 # picks up fresh content without anyone touching it.
 on:
   schedule:
@@ -27,12 +28,12 @@ jobs:
         run: node scripts/refresh-sources.mjs
       - name: Commit refreshed snapshot (if changed)
         run: |
-          if git diff --quiet -- data/latest.json; then
-            echo "No changes to data/latest.json"
+          if git diff --quiet -- data/latest.json data/places.json data/review-queue.json; then
+            echo "No changes to refreshed data"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/latest.json
+          git add data/latest.json data/places.json data/review-queue.json
           git commit -m "chore: refresh creator feeds"
           git push
