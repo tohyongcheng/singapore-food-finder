@@ -8,9 +8,23 @@
 try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){document.documentElement.setAttribute('data-theme',t);document.querySelector('meta[name="theme-color"]').setAttribute('content',{a:'#fdf6e9',b:'#fdf2f5',c:'#eef7fb'}[t]);}}catch(e){}</script>
 <title>Singapore Food Finder — Shiok spots, as featured by local creators</title>
 <meta name="description" content="Find Singapore's good food near you, curated from local content creators like Get Fed, SethLui.com, Eatbook and more — every spot credited to the video or article that featured it.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Singapore Food Finder">
+<meta property="og:title" content="Singapore Food Finder — Shiok spots, as featured by local creators">
+<meta property="og:description" content="222 creator-featured food places around Singapore, credited to Get Fed, Eatbook, SethLui.com and more. Find good food near you, check off what you've eaten, climb the leaderboard.">
+<meta property="og:url" content="https://singapore-food-finder-production.up.railway.app/">
+<meta property="og:image" content="https://singapore-food-finder-production.up.railway.app/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Singapore Food Finder — Shiok spots near you">
+<meta name="twitter:description" content="Good food around Singapore as featured by local creators — nearby first, properly credited.">
+<meta name="twitter:image" content="https://singapore-food-finder-production.up.railway.app/icon-512.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Food Finder">
+<meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23d63c2f'/%3E%3Cpath d='M28 58a22 22 0 0 0 44 0z' fill='%23fff7ea'/%3E%3Cpath d='M38 44c0-6 6-6 6-12M54 44c0-6 6-6 6-12' stroke='%23fff7ea' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/styles.css">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 </head>
 <body>
 <div class="batik-band" aria-hidden="true"></div>
@@ -45,7 +59,7 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
     <div id="nearby-panel" class="nearby-panel" aria-live="polite">
       <div class="nearby-copy">
         <p id="nearby-heading" class="nearby-heading">📍 Hungry? See what's shiok around you</p>
-        <p id="nearby-note" class="nearby-note">One tap and we'll sort 200+ creator-featured places by distance from you.</p>
+        <p id="nearby-note" class="nearby-note">One tap and we'll sort 222 creator-featured places by distance from you.</p>
       </div>
       <button id="nearby-locate" class="btn btn-primary nearby-locate" type="button">📍 Show food near me</button>
       <div class="radius-chips" role="group" aria-label="Distance radius">
@@ -103,10 +117,10 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
         <label>Craving
           <select id="filter-tag"><option value="">Anything shiok</option></select>
         </label>
-        <label>Price
+        <label>Price (where known)
           <select id="filter-price">
             <option value="">Any price</option><option value="$">$ — hawker-friendly</option>
-            <option value="$$">$$ — a bit more</option><option value="$$$">$$$ — treat yourself</option>
+            <option value="$$">$$ — a bit more</option>
           </select>
         </label>
         <label>Within
@@ -115,7 +129,7 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
             <option value="2">2 km</option><option value="3">3 km</option><option value="5">5 km</option><option value="10">10 km</option>
           </select>
         </label>
-        <label class="check"><input type="checkbox" id="filter-halal"> Halal only</label>
+        <label class="check"><input type="checkbox" id="filter-halal"> Source-confirmed halal <span id="halal-count">(18)</span></label>
         <label class="check"><input type="checkbox" id="filter-favs"> My favourites</label>
         <label>Sort
           <select id="sort">
@@ -160,7 +174,7 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
     <div class="hero-copy">
       <p class="eyebrow">From hawker centres to heartland kopitiams</p>
       <h1>Singapore's good food, <span class="accent">as featured by the creators you already watch.</span></h1>
-      <p class="lede">Get Fed filmed it on YouTube and Instagram. SethLui queued for it. Eatbook reeled it. We put all those shiok recommendations on one map — so when you're hungry in Bedok, Bukit Batok or anywhere in between, the good stuff nearby is one tap away.</p>
+      <p class="lede">Get Fed filmed it. SethLui queued for it. Eatbook reeled it. We put all those shiok recommendations on one map — so when you're hungry in Bedok, Bukit Batok or anywhere in between, the good stuff nearby is one tap away.</p>
       <div class="hero-cta">
         <span id="hero-auth"></span>
         <a class="btn btn-ghost" href="#creators">Meet the creators</a>
@@ -233,7 +247,7 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
   <div id="detail-body"></div>
 </dialog>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<!-- Leaflet loads lazily from app.js only when no Google Maps key is configured -->
 <script src="/theme.js"></script>
 <script src="/app.js"></script>
 <script src="/eaten.js"></script><!-- SFF-EATEN: eaten check-off (public/eaten.js) -->

@@ -30,13 +30,16 @@ function haversineKm(a, b) {
 }
 function fmtDist(km) {
   if (km == null) return '';
-  return km < 1 ? `${Math.round(km * 1000)} m away` : `${km.toFixed(1)} km away`;
+  // Coordinates are approximate, so distances are too — say so with "~".
+  return km < 1 ? `~${Math.round(km * 1000)} m away` : `~${km.toFixed(1)} km away`;
 }
 function mapsSearchUrl(p) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name} ${p.address}`)}`;
 }
 function mapsDirectionsUrl(p) {
-  const dest = p.lat != null ? `${p.lat},${p.lng}` : encodeURIComponent(`${p.name} ${p.address}`);
+  // Name + address query, NOT raw lat/lng: our coordinates are approximate,
+  // so let Google resolve the actual stall instead of pinning a wrong block.
+  const dest = encodeURIComponent([p.name, p.address || p.area, 'Singapore'].filter(Boolean).join(', '));
   return `https://www.google.com/maps/dir/?api=1&destination=${dest}`;
 }
 const PLATFORM_LABEL = { instagram: 'Instagram', youtube: 'YouTube', tiktok: 'TikTok', article: 'Article', facebook: 'Facebook' };
@@ -89,12 +92,12 @@ function renderAuth() {
     $('#nearby-panel').hidden = true;
     $('#gate').innerHTML = `<div class="gate-preview" aria-hidden="true">
         <p class="gate-preview-title">📍 Good food near you</p>
-        <div class="gate-preview-card"><span>🍜 Creator-featured stall</span><span class="badge dist">450 m away</span></div>
-        <div class="gate-preview-card"><span>🍳 Featured by 3 creators</span><span class="badge dist">1.2 km away</span></div>
+        <div class="gate-preview-card"><span>🍜 Creator-featured stall</span><span class="badge dist">~450 m away</span></div>
+        <div class="gate-preview-card"><span>🍳 Featured by 3 creators</span><span class="badge dist">~1.2 km away</span></div>
         <div class="gate-preview-card"><span>🍚 Check off what you've eaten ✓</span><span class="badge featured">Leaderboard</span></div>
       </div>
       <h3>Sign in to see what's shiok around you</h3>
-      <p>One Gmail sign-in unlocks nearby sorting by your location, creator credits for 200+ places, eaten check-offs and the leaderboard.</p>
+      <p>One Gmail sign-in unlocks nearby sorting by your location, creator credits for 222 places, eaten check-offs and the leaderboard.</p>
       <p><a class="btn btn-google gate-signin" href="/auth/google">${GOOGLE_G} Sign in with Gmail</a></p>`;
   }
   return !gated;
@@ -135,6 +138,8 @@ function fillFilters() {
   $('#filter-region').innerHTML = '<option value="">All Singapore</option>' + regions.map((r) => `<option>${esc(r)}</option>`).join('');
   $('#filter-creator').innerHTML = '<option value="">All creators</option>' + creators.map((c) => `<option>${esc(c)}</option>`).join('');
   $('#filter-tag').innerHTML = '<option value="">Anything shiok</option>' + tags.map((t) => `<option>${esc(t)}</option>`).join('');
+  const halalCount = $('#halal-count');
+  if (halalCount) halalCount.textContent = `(${state.places.filter((x) => x.halal === 'yes').length})`;
 }
 function currentFilters() {
   return {
@@ -150,6 +155,100 @@ function currentFilters() {
     sort: $('#sort').value,
   };
 }
+
+/* Search: token-AND matching with Singapore food synonyms, so "bcm",
+   "cai png" and "getfed" find what a local means. Each query term becomes a
+   group of alternatives; a place matches when every group has an alternative
+   whose tokens all appear in the place's searchable text. */
+const SYNONYM_GROUPS = [
+  ['bcm', 'bak chor mee', 'minced meat noodle', 'minced meat noodles'],
+  ['ckt', 'char kway teow', 'fried kway teow', 'char kuey teow', 'kway teow'],
+  ['cai png', 'economy rice', 'mixed rice', 'chap chye png'],
+  ['getfed', 'get fed'],
+  ['prata', 'roti prata'],
+  ['hkm', 'hokkien mee', 'hokkien prawn mee', 'fried hokkien mee'],
+  ['bkt', 'bak kut teh'],
+  ['ccf', 'chee cheong fun'],
+  ['ytf', 'yong tau foo', 'yong tofu', 'yong tau fu'],
+  ['sethlui', 'seth lui'],
+  ['misstamchiak', 'miss tam chiak'],
+  ['danielfooddiary', 'daniel food diary'],
+  ['wanton mee', 'wonton mee', 'wantan mee'],
+  ['char siew', 'char siu', 'charsiew'],
+  ['kway chap', 'kueh chap'],
+  ['mee pok', 'mee pok tah'],
+  ['nasi lemak', 'nasi lemaks'],
+  ['chicken rice', 'hainanese chicken rice'],
+  ['fishball', 'fish ball', 'fishballs'],
+  ['carrot cake', 'chai tow kway', 'chai tao kway'],
+  ['oyster omelette', 'orh luak', 'or luak', 'orh lua'],
+  ['prawn mee', 'hae mee', 'prawn noodle', 'prawn noodles'],
+  ['laksa', 'katong laksa'],
+  ['satay', 'sate'],
+  ['rojak', 'indian rojak'],
+  ['kopi', 'coffee'],
+  ['teh', 'tea'],
+  ['dessert', 'desserts', 'sweet soup', 'cheng tng'],
+  ['bbq', 'barbecue', 'barbeque'],
+  ['cafe', 'café'],
+];
+const SEARCH_STOPWORDS = new Set(['shiok', 'best', 'good', 'food', 'near', 'nearby', 'me', 'the', 'in', 'at', 'singapore', 'sg', 'place', 'places', 'eat', 'what']);
+function normSearch(text) {
+  return ` ${String(text || '').toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim()} `;
+}
+function queryGroups(q) {
+  let rest = normSearch(q);
+  const groups = [];
+  // Longest synonym phrases first so "hokkien prawn mee" beats "hokkien mee".
+  const phrases = SYNONYM_GROUPS.flatMap((g) => g.map((phrase) => [phrase, g]))
+    .sort((a, b) => b[0].length - a[0].length);
+  for (const [phrase, group] of phrases) {
+    if (rest.includes(` ${phrase} `)) {
+      groups.push(group);
+      rest = rest.replace(` ${phrase} `, ' ');
+    }
+  }
+  for (const token of rest.trim().split(' ').filter(Boolean)) {
+    if (!SEARCH_STOPWORDS.has(token)) groups.push([token]);
+  }
+  return groups;
+}
+function editDistance1(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++;
+    else if (b.length > a.length) j++;
+    else { i++; j++; }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+const hayCache = new Map();
+function placeHaystack(p) {
+  if (!hayCache.has(p.id)) {
+    const hay = normSearch(`${p.name} ${p.dish} ${p.area} ${p.region || ''} ${p.address} ${creatorNames(p).join(' ')} ${(p.mentions || []).map((m) => m.title).join(' ')} ${(p.tags || []).join(' ')}`);
+    hayCache.set(p.id, { hay, tokens: new Set(hay.trim().split(' ').filter(Boolean)) });
+  }
+  return hayCache.get(p.id);
+}
+function tokenMatches(token, hayTokens) {
+  if (hayTokens.has(token)) return true;
+  if (token.length < 4) return false;
+  for (const t of hayTokens) {
+    if (t.startsWith(token) || (token.length >= 5 && editDistance1(token, t))) return true;
+  }
+  return false;
+}
+function matchesSearch(p, q) {
+  const groups = queryGroups(q);
+  if (!groups.length) return true; // e.g. just "shiok" — show everything
+  const { hay, tokens } = placeHaystack(p);
+  return groups.every((group) => group.some((alt) =>
+    alt.includes(' ') ? hay.includes(` ${alt} `) : tokenMatches(alt, tokens)));
+}
+
 function visiblePlaces() {
   const f = currentFilters();
   let list = state.places.map((p) => ({
@@ -166,10 +265,7 @@ function visiblePlaces() {
     if (f.favs && !state.favourites.has(p.id)) return false;
     if (window.SFFEaten && !window.SFFEaten.matches(p.id)) return false; /* SFF-EATEN hook: All/Eaten/Not-yet filter (public/eaten.js) */
     if (f.radius && (p.distanceKm == null || p.distanceKm > f.radius)) return false;
-    if (f.q) {
-      const hay = `${p.name} ${p.dish} ${p.area} ${p.address} ${creatorNames(p).join(' ')} ${(p.mentions || []).map((m) => m.title).join(' ')} ${(p.tags || []).join(' ')}`.toLowerCase();
-      if (!hay.includes(f.q)) return false;
-    }
+    if (f.q && !matchesSearch(p, f.q)) return false;
     return true;
   });
   if (f.sort === 'nearest' || (f.sort === 'featured' && state.userPos)) {
@@ -188,7 +284,7 @@ function visiblePlaces() {
 /* ---------- list rendering ---------- */
 function badges(p) {
   const bits = [];
-  if (p.distanceKm != null) bits.push(`<span class="badge dist">${state.userPosSource === 'cached' ? '~' : ''}${esc(fmtDist(p.distanceKm))}</span>`);
+  if (p.distanceKm != null) bits.push(`<span class="badge dist">${esc(fmtDist(p.distanceKm))}</span>`);
   if (p.priceBand && p.priceBand !== 'unknown') bits.push(`<span class="badge">${esc(p.priceBand)}</span>`);
   if (p.halal === 'yes') bits.push('<span class="badge halal">Halal</span>');
   const nCreators = creatorNames(p).length;
@@ -245,6 +341,7 @@ function switchView(view) {
   $('#app-grid').dataset.view = view;
   $('#view-list').setAttribute('aria-pressed', String(view === 'list'));
   $('#view-map').setAttribute('aria-pressed', String(view === 'map'));
+  if (view === 'map') ensureMap(); // lazy: first Map tap loads the engine
   if (view === 'map' && state.map) {
     // Map was display:none; nudge both engines to recompute their size.
     requestAnimationFrame(() => {
@@ -303,6 +400,38 @@ window.SFFOpenDetail = openDetail; /* SFF-EATEN hook: "surprise me" pick in publ
 
 /* ---------- map ---------- */
 const SG_CENTER = { lat: 1.3521, lng: 103.8198 };
+let mapInitPromise = null;
+/* Lazy + idempotent: the list and location never wait on a maps library.
+   Leaflet assets load only when there is no Google Maps key (or Google
+   fails) — with a key live, unpkg is never touched. */
+function ensureMap() {
+  if (state.map) return Promise.resolve(state.map);
+  if (!mapInitPromise) {
+    mapInitPromise = initMap().then(() => {
+      if (state.map) {
+        syncMarkers(visiblePlaces().slice(0, state.visibleLimit));
+        if (state.userPos) showUserOnMap();
+        if ($('#app-grid').dataset.view === 'map') switchView('map');
+      }
+      return state.map;
+    });
+  }
+  return mapInitPromise;
+}
+async function loadLeaflet() {
+  if (window.L) return true;
+  try {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+    css.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+    css.crossOrigin = '';
+    document.head.appendChild(css);
+    await loadScript('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',
+      'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=');
+    return !!window.L;
+  } catch { return false; }
+}
 async function initMap() {
   const note = $('#map-note');
   if (state.config.mapsApiKey) {
@@ -314,7 +443,7 @@ async function initMap() {
       return;
     } catch { /* fall through to Leaflet */ }
   }
-  if (window.L) {
+  if (await loadLeaflet()) {
     const map = L.map('map').setView([SG_CENTER.lat, SG_CENTER.lng], 11);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
@@ -326,10 +455,11 @@ async function initMap() {
     note.textContent = 'Map couldn’t load — use the Directions buttons, they open in Google Maps.';
   }
 }
-function loadScript(src) {
+function loadScript(src, integrity) {
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
     s.src = src; s.async = true; s.onload = resolve; s.onerror = reject;
+    if (integrity) { s.integrity = integrity; s.crossOrigin = ''; }
     document.head.appendChild(s);
   });
 }
@@ -410,7 +540,7 @@ function setNearbyPanel(kind) {
   panel.dataset.state = kind;
   const conf = {
     prompt: ['📍 Hungry? See what\'s shiok around you',
-      'One tap and we\'ll sort 200+ creator-featured places by distance from you. Meanwhile, here are featured spots island-wide.',
+      `One tap and we'll sort ${state.places.length || 222} creator-featured places by distance from you. Meanwhile, here are featured spots island-wide.`,
       '📍 Show food near me', 'Good food near you', 'Creator-featured spots — tap above and the nearest come first.'],
     locating: ['📍 Finding you…', 'Sorting the shiok spots nearest to you.',
       'Finding you…', 'Good food near you', 'One moment — finding your nearest creator-featured spots.'],
@@ -584,10 +714,16 @@ function bindEvents() {
   }
   fillFilters();
   renderCreators();
-  await initMap();
+  // Usable first: list + location immediately, map lazily. On desktop the
+  // map pane is visible, so warm it up at idle; on mobile it loads on the
+  // first Map toggle (see switchView).
   renderList();
   initLocation();
   loadFeed();
+  if (window.matchMedia('(min-width: 901px)').matches) {
+    if (window.requestIdleCallback) requestIdleCallback(() => ensureMap(), { timeout: 3000 });
+    else setTimeout(ensureMap, 1200);
+  }
   const m = location.hash.match(/place=([^&]+)/);
   if (m) openDetail(decodeURIComponent(m[1]));
 })();

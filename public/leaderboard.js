@@ -8,11 +8,11 @@
  * - Eaten check-offs are read from the exact localStorage document
  *   public/eaten.js maintains: key "sff_eaten_v1:guest" when signed out,
  *   "sff_eaten_v1:u:<fnv1a(email)>" when signed in, value
- *   { version: 1, entries: { [placeId]: { date, rating, note, updatedAt } } }.
- *   eaten.js dispatches no change event, so we poll that key (cheap string
- *   compare) plus listen for cross-tab "storage" events, then debounce-sync.
- *   If eaten.js later emits an event, hook scheduleSync() to it and drop
- *   the poll.
+ *   { version: 1, entries: { [placeId]: { date, rating, note, updatedAt,
+ *   deletedAt? } } } — entries with deletedAt are tombstones (unchecked)
+ *   and never count. eaten.js dispatches a bubbling `sff:eaten-changed`
+ *   CustomEvent on every change; we listen for it (plus cross-tab
+ *   "storage" events) and debounce-sync. No polling.
  * - Server API: GET /api/leaderboard (public), POST /api/leaderboard/sync,
  *   POST /api/leaderboard/opt-out, POST /api/leaderboard/me.
  * - Identity: signed-in users are keyed server-side from the session;
@@ -47,8 +47,9 @@
     var ids = [];
     var last = null;
     Object.keys(entries || {}).forEach(function (id) {
-      ids.push(id);
       var e = entries[id] || {};
+      if (e.deletedAt) return; // tombstone: unchecked, doesn't count
+      ids.push(id);
       var when = (typeof e.date === 'string' && e.date) || (typeof e.updatedAt === 'string' && e.updatedAt.slice(0, 10)) || null;
       if (when && (!last || when > last)) last = when;
     });
@@ -309,14 +310,13 @@
 
   function watchEatenChanges() {
     lastEatenRaw = readEatenRaw();
-    window.setInterval(function () {
-      var raw = readEatenRaw();
-      if (raw !== lastEatenRaw) {
-        lastEatenRaw = raw;
-        if (prefs.optedIn) scheduleSync();
-        else fetchBoard(); // keep "you" highlight/counts fresh either way
-      }
-    }, 1500);
+    // Same-tab changes (incl. server-sync merges applied by eaten.js).
+    window.addEventListener('sff:eaten-changed', function () {
+      lastEatenRaw = readEatenRaw();
+      if (prefs.optedIn) scheduleSync();
+      else fetchBoard(); // keep "you" highlight/counts fresh either way
+    });
+    // Cross-tab changes for the same person.
     window.addEventListener('storage', function (e) {
       if (e.key === eatenKeyFor(user)) {
         lastEatenRaw = readEatenRaw();

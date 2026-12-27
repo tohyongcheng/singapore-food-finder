@@ -5,7 +5,13 @@
  * - Serves the static frontend from /public
  * - Google (Gmail) OAuth 2.0 authorization-code sign-in, signed httpOnly cookie
  * - JSON APIs: /api/config, /api/me, /api/places, /api/creators, /api/feed,
- *   /api/leaderboard (opt-in public ranking by places eaten; see below)
+ *   /api/leaderboard (opt-in public ranking by places eaten; see below),
+ *   /api/eaten (signed-in user's own check-offs, synced across devices)
+ *
+ * Durable per-user data (leaderboard entries + eaten docs) lives in ONE
+ * JSON file — see "durable store" below. Env: APP_DATA_PATH (preferred;
+ * point it at a Railway volume, e.g. /data/app-data.json), falling back to
+ * the older LEADERBOARD_DATA_PATH, then os.tmpdir() for local dev.
  * - /api/feed pulls creator RSS feeds live (cached), falling back to
  *   data/latest.json (refreshed daily by GitHub Actions) on any failure.
  *
@@ -259,61 +265,117 @@ async function authCallback(req, res, url) {
   }
 }
 
-// ---------- leaderboard ----------
-// Opt-in public ranking: display name + how many places someone has eaten.
-// Privacy: GET responses never contain emails, session data, guest tokens or
-// internal keys — only displayName, guest flag, counts and last-active date.
-// Identity: signed-in users are keyed server-side by a hash of their email;
-// guests by a hash of a random client token (localStorage). Opting out
-// deletes the entry outright.
+// ---------- durable store (leaderboard + eaten) ----------
+// One JSON file holds both kinds of per-user data:
+//   { version: 2,
+//     leaderboard: { entries: { [internalKey]: entry } },
+//     eaten:       { users:   { [internalKey]: { doc, updatedAt } } } }
+// Internal keys are hashes (see leaderboardKey / eatenKey) — raw emails and
+// guest tokens are never written to disk or returned by any API.
 //
-// Persistence honesty: entries live in one JSON file. Railway's filesystem
-// is ephemeral, so by default (os.tmpdir) the board resets on redeploy.
-// For durability, attach a Railway volume and set LEADERBOARD_DATA_PATH to
-// a path on it (e.g. /data/leaderboard.json), or swap this storage layer
-// for Postgres — all reads/writes go through leaderboardStore below, so
-// that swap stays contained. No DB is bundled (zero dependencies).
-const LEADERBOARD_DATA_PATH = process.env.LEADERBOARD_DATA_PATH
-  || path.join(os.tmpdir(), 'singapore-food-finder-leaderboard.json');
+// Path resolution: APP_DATA_PATH (preferred — on Railway attach a volume
+// and set APP_DATA_PATH=/data/app-data.json), else the legacy
+// LEADERBOARD_DATA_PATH, else os.tmpdir() for local dev (ephemeral: data
+// resets on redeploy until a volume path is configured).
+// Migration: the old leaderboard-only shape { version: 1, entries: {...} }
+// is recognised and upgraded in memory, then written back in the new shape
+// on the next persist. If APP_DATA_PATH points at a fresh volume while a
+// legacy LEADERBOARD_DATA_PATH file exists, the legacy file is read once
+// and migrated. Missing/corrupt files start empty — never crash.
+const APP_DATA_PATH = process.env.APP_DATA_PATH
+  || process.env.LEADERBOARD_DATA_PATH
+  || path.join(os.tmpdir(), 'singapore-food-finder-app-data.json');
+const LEGACY_LEADERBOARD_PATH = process.env.LEADERBOARD_DATA_PATH || null;
 const LEADERBOARD_MAX_IDS = 1000;
 const LEADERBOARD_MAX_BODY = 64 * 1024;
+const EATEN_MAX_ENTRIES = 1000;
+const EATEN_MAX_BODY = 256 * 1024;
 
-const leaderboardStore = (() => {
-  let cache = null; // { version: 1, entries: { [internalKey]: entry } }
+function emptyAppData() {
+  return { version: 2, leaderboard: { entries: {} }, eaten: { users: {} } };
+}
+function normaliseAppData(parsed) {
+  if (!parsed || typeof parsed !== 'object') return null;
+  // Legacy leaderboard-only shape.
+  if (parsed.entries && typeof parsed.entries === 'object' && !parsed.leaderboard && !parsed.eaten) {
+    const data = emptyAppData();
+    data.leaderboard.entries = parsed.entries;
+    return data;
+  }
+  const data = emptyAppData();
+  if (parsed.leaderboard && typeof parsed.leaderboard.entries === 'object' && parsed.leaderboard.entries) {
+    data.leaderboard.entries = parsed.leaderboard.entries;
+  }
+  if (parsed.eaten && typeof parsed.eaten.users === 'object' && parsed.eaten.users) {
+    data.eaten.users = parsed.eaten.users;
+  }
+  return data;
+}
+
+const appStore = (() => {
+  let cache = null;
+  function tryLoad(file) {
+    try { return normaliseAppData(JSON.parse(fs.readFileSync(file, 'utf8'))); }
+    catch { return null; }
+  }
   function load() {
     if (cache) return cache;
-    try {
-      const parsed = JSON.parse(fs.readFileSync(LEADERBOARD_DATA_PATH, 'utf8'));
-      cache = parsed && parsed.entries && typeof parsed.entries === 'object'
-        ? { version: 1, entries: parsed.entries } : { version: 1, entries: {} };
-    } catch { cache = { version: 1, entries: {} }; }
+    cache = tryLoad(APP_DATA_PATH);
+    if (!cache && LEGACY_LEADERBOARD_PATH && LEGACY_LEADERBOARD_PATH !== APP_DATA_PATH) {
+      cache = tryLoad(LEGACY_LEADERBOARD_PATH); // one-time migration source
+    }
+    if (!cache) cache = emptyAppData();
     return cache;
   }
   function persist() {
     // Atomic-ish: write a temp file in the same directory, then rename.
-    const dir = path.dirname(LEADERBOARD_DATA_PATH);
-    fs.mkdirSync(dir, { recursive: true });
-    const tmp = path.join(dir, `.leaderboard-${process.pid}-${Date.now()}.tmp`);
-    fs.writeFileSync(tmp, JSON.stringify(cache));
-    fs.renameSync(tmp, LEADERBOARD_DATA_PATH);
+    // A failed write (e.g. volume not mounted yet) must not crash a
+    // request — in-memory cache keeps serving, next write retries.
+    try {
+      const dir = path.dirname(APP_DATA_PATH);
+      fs.mkdirSync(dir, { recursive: true });
+      const tmp = path.join(dir, `.app-data-${process.pid}-${Date.now()}.tmp`);
+      fs.writeFileSync(tmp, JSON.stringify(cache));
+      fs.renameSync(tmp, APP_DATA_PATH);
+    } catch (err) {
+      console.error('Failed to persist app data:', err.message);
+    }
   }
-  return {
-    all: () => Object.values(load().entries),
-    get: (key) => load().entries[key] || null,
-    put: (key, entry) => { load().entries[key] = entry; persist(); },
-    remove: (key) => {
-      if (!load().entries[key]) return false;
-      delete cache.entries[key];
-      persist();
-      return true;
-    },
-  };
+  return { load, persist };
 })();
+
+const leaderboardStore = {
+  all: () => Object.values(appStore.load().leaderboard.entries),
+  get: (key) => appStore.load().leaderboard.entries[key] || null,
+  put: (key, entry) => { appStore.load().leaderboard.entries[key] = entry; appStore.persist(); },
+  remove: (key) => {
+    const entries = appStore.load().leaderboard.entries;
+    if (!entries[key]) return false;
+    delete entries[key];
+    appStore.persist();
+    return true;
+  },
+};
+
+const eatenStore = {
+  get: (key) => {
+    const rec = appStore.load().eaten.users[key];
+    return rec && rec.doc ? rec.doc : { version: 1, entries: {} };
+  },
+  put: (key, doc) => {
+    appStore.load().eaten.users[key] = { doc, updatedAt: new Date().toISOString() };
+    appStore.persist();
+  },
+};
+
+function userKeyForEmail(email) {
+  return `user:${crypto.createHash('sha256').update(String(email).trim().toLowerCase()).digest('hex')}`;
+}
 
 function leaderboardKey(req, body) {
   const user = readSession(req);
   if (user && user.email) {
-    return { key: `user:${crypto.createHash('sha256').update(user.email.trim().toLowerCase()).digest('hex')}`, guest: false };
+    return { key: userKeyForEmail(user.email), guest: false };
   }
   const token = body && typeof body.guestToken === 'string' ? body.guestToken : '';
   if (/^[A-Za-z0-9_-]{16,128}$/.test(token)) {
@@ -322,13 +384,13 @@ function leaderboardKey(req, body) {
   return null;
 }
 
-function readJsonBody(req) {
+function readJsonBody(req, maxBody = LEADERBOARD_MAX_BODY) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let size = 0;
     req.on('data', (chunk) => {
       size += chunk.length;
-      if (size > LEADERBOARD_MAX_BODY) { reject(new Error('body_too_large')); req.destroy(); return; }
+      if (size > maxBody) { reject(new Error('body_too_large')); req.destroy(); return; }
       chunks.push(chunk);
     });
     req.on('end', () => {
@@ -339,16 +401,16 @@ function readJsonBody(req) {
   });
 }
 
-// Basic per-IP rate limit for leaderboard writes (30/min is plenty for a
-// debounced check-off sync; reads are cheap and unlimited).
-const leaderboardHits = new Map();
-function leaderboardRateLimited(req) {
+// Basic per-IP rate limit for leaderboard + eaten writes (30/min is
+// plenty for a debounced check-off sync; reads are cheap and unlimited).
+const writeHits = new Map();
+function writeRateLimited(req) {
   const ip = String(req.headers['x-forwarded-for'] || req.socket.remoteAddress || 'unknown').split(',')[0].trim();
   const now = Date.now();
-  const hits = (leaderboardHits.get(ip) || []).filter((t) => now - t < 60 * 1000);
+  const hits = (writeHits.get(ip) || []).filter((t) => now - t < 60 * 1000);
   hits.push(now);
-  if (leaderboardHits.size > 5000) leaderboardHits.clear();
-  leaderboardHits.set(ip, hits);
+  if (writeHits.size > 5000) writeHits.clear();
+  writeHits.set(ip, hits);
   return hits.length > 30;
 }
 
@@ -390,7 +452,7 @@ function publicLeaderboard() {
 }
 
 async function leaderboardSync(req, res) {
-  if (leaderboardRateLimited(req)) return sendJson(res, 429, { error: 'rate_limited', message: 'Slow down a bit — try again in a minute.' });
+  if (writeRateLimited(req)) return sendJson(res, 429, { error: 'rate_limited', message: 'Slow down a bit — try again in a minute.' });
   let body;
   try { body = await readJsonBody(req); }
   catch (err) { return sendJson(res, err.message === 'body_too_large' ? 413 : 400, { error: err.message }); }
@@ -427,7 +489,7 @@ async function leaderboardSync(req, res) {
 }
 
 async function leaderboardOptOut(req, res) {
-  if (leaderboardRateLimited(req)) return sendJson(res, 429, { error: 'rate_limited' });
+  if (writeRateLimited(req)) return sendJson(res, 429, { error: 'rate_limited' });
   let body = {};
   try { body = await readJsonBody(req); } catch { /* empty body is fine for signed-in users */ }
   const identity = leaderboardKey(req, body);
@@ -449,6 +511,96 @@ async function leaderboardMe(req, res) {
     displayName: entry.displayName,
     eatenCount: Array.isArray(entry.eatenPlaceIds) ? entry.eatenPlaceIds.length : 0,
   });
+}
+
+
+// ---------- eaten sync ----------
+// A signed-in user's check-offs, synced across devices. The doc shape is
+// the one public/eaten.js maintains:
+//   { version: 1, entries: { [placeId]: { date, rating, note, updatedAt,
+//                                          deletedAt? } } }
+// Unchecking writes a tombstone ({ deletedAt }) instead of removing the
+// entry, so a stale device syncing later cannot resurrect it. Merge rule
+// (same as eaten.js mergeDocs): per place, the entry with the newer
+// timestamp (deletedAt || updatedAt) wins; ties prefer the tombstone,
+// then fill rating/note/date gaps from the losing live entry.
+// Privacy: the doc is keyed by a hash of the session email and is only
+// ever returned to that signed-in owner. Guests never sync (local only).
+function eatenEntryTime(e) {
+  const t = Date.parse((e && (e.deletedAt || e.updatedAt)) || '');
+  return Number.isNaN(t) ? 0 : t;
+}
+function sanitiseEatenEntry(raw) {
+  const e = raw && typeof raw === 'object' ? raw : {};
+  const isoOrNull = (v) => (typeof v === 'string' && !Number.isNaN(Date.parse(v)) ? new Date(v).toISOString() : null);
+  const date = typeof e.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(e.date)
+    && !Number.isNaN(Date.parse(e.date)) ? e.date : null;
+  return {
+    date,
+    rating: [1, 2, 3, 4, 5].includes(e.rating) ? e.rating : null,
+    note: typeof e.note === 'string' ? e.note.replace(/[\u0000-\u001f\u007f]/g, '').slice(0, 280) : '',
+    updatedAt: isoOrNull(e.updatedAt) || new Date().toISOString(),
+    ...(isoOrNull(e.deletedAt) ? { deletedAt: isoOrNull(e.deletedAt) } : {}),
+  };
+}
+function mergeEatenDocs(base, extra) {
+  const out = { version: 1, entries: {} };
+  const ids = new Set([...Object.keys(base.entries || {}), ...Object.keys(extra.entries || {})]);
+  for (const id of ids) {
+    const a = base.entries[id] ? sanitiseEatenEntry(base.entries[id]) : null;
+    const b = extra.entries[id] ? sanitiseEatenEntry(extra.entries[id]) : null;
+    if (!a) { out.entries[id] = b; continue; }
+    if (!b) { out.entries[id] = a; continue; }
+    const ta = eatenEntryTime(a);
+    const tb = eatenEntryTime(b);
+    let winner;
+    let loser;
+    if (tb > ta || (tb === ta && b.deletedAt && !a.deletedAt)) { winner = b; loser = a; }
+    else { winner = a; loser = b; }
+    if (!winner.deletedAt && !loser.deletedAt) {
+      if (winner.rating == null && loser.rating != null) winner.rating = loser.rating;
+      if (!winner.note && loser.note) winner.note = loser.note;
+      if (!winner.date && loser.date) winner.date = loser.date;
+    }
+    out.entries[id] = winner;
+  }
+  return out;
+}
+function eatenIdentity(req, res) {
+  const user = readSession(req);
+  if (!user || !user.email) {
+    sendJson(res, 401, { error: 'sign_in_required', message: 'Sign in with Gmail to sync your check-offs.' });
+    return null;
+  }
+  return userKeyForEmail(user.email);
+}
+function eatenGet(req, res) {
+  const key = eatenIdentity(req, res);
+  if (!key) return;
+  return sendJson(res, 200, eatenStore.get(key));
+}
+async function eatenPut(req, res) {
+  if (writeRateLimited(req)) return sendJson(res, 429, { error: 'rate_limited', message: 'Slow down a bit — try again in a minute.' });
+  const key = eatenIdentity(req, res);
+  if (!key) return;
+  let body;
+  try { body = await readJsonBody(req, EATEN_MAX_BODY); }
+  catch (err) { return sendJson(res, err.message === 'body_too_large' ? 413 : 400, { error: err.message }); }
+  if (!body || typeof body !== 'object' || !body.entries || typeof body.entries !== 'object' || Array.isArray(body.entries)) {
+    return sendJson(res, 400, { error: 'entries_required', message: 'Send { version: 1, entries: { [placeId]: entry } }.' });
+  }
+  const ids = Object.keys(body.entries);
+  if (ids.length > EATEN_MAX_ENTRIES) return sendJson(res, 400, { error: 'too_many_entries', max: EATEN_MAX_ENTRIES });
+  const { ids: validIds } = validPlaceIds();
+  const invalid = ids.filter((id) => !validIds.has(id));
+  if (invalid.length) {
+    return sendJson(res, 400, { error: 'invalid_place_ids', invalidPlaceIds: invalid.slice(0, 20) });
+  }
+  const incoming = { version: 1, entries: {} };
+  for (const id of ids) incoming.entries[id] = sanitiseEatenEntry(body.entries[id]);
+  const merged = mergeEatenDocs(eatenStore.get(key), incoming);
+  eatenStore.put(key, merged);
+  return sendJson(res, 200, { ok: true, ...merged });
 }
 
 // ---------- server ----------
@@ -490,6 +642,9 @@ const server = http.createServer(async (req, res) => {
     if (pathname === '/api/leaderboard/sync' && req.method === 'POST') return await leaderboardSync(req, res);
     if (pathname === '/api/leaderboard/opt-out' && (req.method === 'POST' || req.method === 'DELETE')) return await leaderboardOptOut(req, res);
     if (pathname === '/api/leaderboard/me' && req.method === 'POST') return await leaderboardMe(req, res);
+    // Eaten sync: owner-only (see eatenIdentity); guests stay local.
+    if (pathname === '/api/eaten' && req.method === 'GET') return eatenGet(req, res);
+    if (pathname === '/api/eaten' && req.method === 'PUT') return await eatenPut(req, res);
     if (pathname === '/auth/google') return authStart(req, res);
     if (pathname === '/auth/google/callback') return await authCallback(req, res, url);
     if (pathname === '/auth/logout') {

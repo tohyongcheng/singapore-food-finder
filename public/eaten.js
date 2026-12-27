@@ -12,10 +12,22 @@
  * that user's list and the guest copy is cleared.
  *
  * Storage layer: everything goes through EatenStore (load/save/toggle/…),
- * backed today by a localStorage adapter. To add server sync later (Railway's
- * filesystem is ephemeral, so it needs a real DB), swap the adapter for one
- * that GETs/PUTs the same { version, entries } document to e.g. /api/eaten —
- * no UI code changes needed.
+ * backed by a localStorage adapter (always the offline source of truth).
+ * When signed in, the same { version, entries } document also syncs with
+ * the server (GET/PUT /api/eaten, stored durably server-side keyed by a
+ * hash of the account email), so check-offs follow the person across
+ * devices. Guests/preview stay local-only; guest check-offs merge into
+ * the account on first sign-in and then sync up.
+ *
+ * Unchecking writes a tombstone ({ deletedAt }) rather than deleting the
+ * entry, so a stale device syncing later cannot resurrect it. Merge rule
+ * (client and server identical): per place, newer timestamp
+ * (deletedAt || updatedAt) wins; ties prefer the tombstone, then fill
+ * rating/note/date gaps from the losing live entry. UI helpers only ever
+ * see live (non-tombstone) entries.
+ *
+ * Every local change dispatches a bubbling `sff:eaten-changed` CustomEvent
+ * on document (leaderboard.js listens instead of polling).
  *
  * Integration with app.js is deliberately tiny (see hooks marked SFF-EATEN):
  *   - visiblePlaces() consults window.SFFEaten.matches(id) for the filter
@@ -55,27 +67,58 @@
         note: typeof e.note === 'string' ? e.note.slice(0, 280) : '',
         updatedAt: typeof e.updatedAt === 'string' ? e.updatedAt : null,
       };
+      if (typeof e.deletedAt === 'string' && e.deletedAt) doc.entries[id].deletedAt = e.deletedAt;
     });
     return doc;
   }
-  // Merge guest entries into a user's doc. Existing user entries win;
-  // a guest entry only fills gaps (rating/note) the user entry lacks.
+  function entryTime(e) {
+    var t = Date.parse((e && (e.deletedAt || e.updatedAt)) || '');
+    return isNaN(t) ? 0 : t;
+  }
+  function isLive(e) { return Boolean(e && !e.deletedAt); }
+  function liveEntries(entries) {
+    var out = {};
+    Object.keys(entries || {}).forEach(function (id) {
+      if (isLive(entries[id])) out[id] = entries[id];
+    });
+    return out;
+  }
+  // Merge two docs (guest→user migration, local↔server sync). Per place
+  // the newer entry wins, so a tombstone beats an older live entry and a
+  // re-check beats an older tombstone; ties prefer the tombstone, then
+  // the base entry, filling rating/note/date gaps from the loser.
   function mergeDocs(base, extra) {
-    var out = normaliseDoc(base);
-    var src = normaliseDoc(extra);
-    Object.keys(src.entries).forEach(function (id) {
-      var g = src.entries[id];
-      var u = out.entries[id];
-      if (!u) { out.entries[id] = g; return; }
-      if (u.rating == null && g.rating != null) u.rating = g.rating;
-      if (!u.note && g.note) u.note = g.note;
-      if (!u.date && g.date) u.date = g.date;
+    var a = normaliseDoc(base);
+    var b = normaliseDoc(extra);
+    var out = emptyDoc();
+    var ids = {};
+    Object.keys(a.entries).forEach(function (id) { ids[id] = true; });
+    Object.keys(b.entries).forEach(function (id) { ids[id] = true; });
+    Object.keys(ids).forEach(function (id) {
+      var ea = a.entries[id];
+      var eb = b.entries[id];
+      if (!ea) { out.entries[id] = eb; return; }
+      if (!eb) { out.entries[id] = ea; return; }
+      var winner;
+      var loser;
+      if (entryTime(eb) > entryTime(ea) || (entryTime(eb) === entryTime(ea) && eb.deletedAt && !ea.deletedAt)) {
+        winner = eb; loser = ea;
+      } else {
+        winner = ea; loser = eb;
+      }
+      winner = Object.assign({}, winner);
+      if (isLive(winner) && isLive(loser)) {
+        if (winner.rating == null && loser.rating != null) winner.rating = loser.rating;
+        if (!winner.note && loser.note) winner.note = loser.note;
+        if (!winner.date && loser.date) winner.date = loser.date;
+      }
+      out.entries[id] = winner;
     });
     return out;
   }
   function matchesFilter(entries, id, filter) {
-    if (filter === 'eaten') return Boolean(entries[id]);
-    if (filter === 'not-yet') return !entries[id];
+    if (filter === 'eaten') return isLive(entries[id]);
+    if (filter === 'not-yet') return !isLive(entries[id]);
     return true;
   }
   function progressStats(places, entries) {
@@ -85,7 +128,7 @@
       var region = p.region || 'Elsewhere';
       if (!byRegion[region]) byRegion[region] = { eaten: 0, total: 0 };
       byRegion[region].total += 1;
-      if (entries[p.id]) { eaten += 1; byRegion[region].eaten += 1; }
+      if (isLive(entries[p.id])) { eaten += 1; byRegion[region].eaten += 1; }
     });
     var total = (places || []).length;
     return {
@@ -119,18 +162,25 @@
     };
   }
 
-  function createStore(adapter, namespace) {
+  function createStore(adapter, namespace, onChange) {
     var doc = adapter.read(namespace);
-    function save() { adapter.write(namespace, doc); }
+    function save() {
+      adapter.write(namespace, doc);
+      if (typeof onChange === 'function') onChange();
+    }
     return {
       namespace: namespace,
-      entries: function () { return doc.entries; },
-      get: function (id) { return doc.entries[id] || null; },
-      count: function () { return Object.keys(doc.entries).length; },
-      // Returns the new entry, or null when unchecked.
+      // Live entries only — tombstones never reach the UI.
+      entries: function () { return liveEntries(doc.entries); },
+      // Full document including tombstones, for sync.
+      doc: function () { return JSON.parse(JSON.stringify(doc)); },
+      get: function (id) { return isLive(doc.entries[id]) ? doc.entries[id] : null; },
+      count: function () { return Object.keys(liveEntries(doc.entries)).length; },
+      // Returns the new entry, or null when unchecked (tombstone written).
       toggle: function (id, dateStr) {
-        if (doc.entries[id]) {
-          delete doc.entries[id];
+        if (isLive(doc.entries[id])) {
+          var now = new Date().toISOString();
+          doc.entries[id] = { date: null, rating: null, note: '', updatedAt: now, deletedAt: now };
           save();
           return null;
         }
@@ -140,7 +190,7 @@
       },
       setMeta: function (id, patch) {
         var e = doc.entries[id];
-        if (!e) return null;
+        if (!isLive(e)) return null;
         if (patch.date !== undefined) e.date = patch.date || null;
         if (patch.rating !== undefined) e.rating = [1, 2, 3, 4, 5].indexOf(patch.rating) >= 0 ? patch.rating : null;
         if (patch.note !== undefined) e.note = String(patch.note || '').slice(0, 280);
@@ -154,13 +204,13 @@
   }
 
   // Resolve identity, migrate guest check-offs into the signed-in user once.
-  function openStoreForUser(adapter, user) {
+  function openStoreForUser(adapter, user, onChange) {
     var ns = namespaceFor(user);
-    var store = createStore(adapter, ns);
+    var store = createStore(adapter, ns, onChange);
     if (user && user.email) {
       var guest = adapter.read(GUEST_NAMESPACE);
       if (Object.keys(guest.entries).length) {
-        store.replace(mergeDocs(store.entries() ? { version: 1, entries: store.entries() } : emptyDoc(), guest));
+        store.replace(mergeDocs(store.doc(), guest));
         adapter.clear(GUEST_NAMESPACE);
       }
     }
@@ -173,6 +223,9 @@
     namespaceFor: namespaceFor,
     normaliseDoc: normaliseDoc,
     mergeDocs: mergeDocs,
+    isLive: isLive,
+    liveEntries: liveEntries,
+    entryTime: entryTime,
     matchesFilter: matchesFilter,
     progressStats: progressStats,
     todayStr: todayStr,
@@ -203,6 +256,53 @@
   var allPlaces = [];
   var filter = 'all'; // 'all' | 'eaten' | 'not-yet'
   var els = {};
+  var currentUser = null;
+  var syncTimer = null;
+  var applyingRemote = false; // suppress echo-PUT when applying a server doc
+
+  function dispatchChanged() {
+    document.dispatchEvent(new CustomEvent('sff:eaten-changed', { bubbles: true }));
+  }
+  // Called by the store on every local save (toggle, rating, note, merge).
+  function onLocalChange() {
+    dispatchChanged();
+    if (currentUser && currentUser.email && !applyingRemote) scheduleSync();
+  }
+  function scheduleSync() {
+    window.clearTimeout(syncTimer);
+    syncTimer = window.setTimeout(pushSync, 800);
+  }
+  function applyRemoteDoc(remote) {
+    if (!remote || !remote.entries) return;
+    var merged = mergeDocs(store.doc(), remote);
+    if (JSON.stringify(merged) === JSON.stringify(store.doc())) return;
+    applyingRemote = true;
+    try { store.replace(merged); } finally { applyingRemote = false; }
+    refreshAll(true);
+  }
+  function pushSync() {
+    if (!currentUser || !currentUser.email || !store) return;
+    fetch('/api/eaten', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(store.doc()),
+    }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data) applyRemoteDoc(data); })
+      .catch(function () { /* offline: localStorage is truth; retry on next change/load/online */ });
+  }
+  // Load: pull the server doc, merge with local (incl. just-migrated guest
+  // check-offs), then push the merged doc back so both sides converge.
+  function initialSync() {
+    if (!currentUser || !currentUser.email) return;
+    fetch('/api/eaten')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (remote) {
+        if (remote) applyRemoteDoc(remote);
+        pushSync();
+      })
+      .catch(function () { /* offline: retry on next change/load/online */ });
+  }
+  window.addEventListener('online', function () { scheduleSync(); });
 
   // Public surface for the app.js hooks.
   window.SFFEaten = {
@@ -458,6 +558,7 @@
     window.addEventListener('storage', function (e) {
       if (store && e.key === store.namespace) {
         store.reload();
+        dispatchChanged();
         refreshAll(true);
       }
     });
@@ -473,13 +574,15 @@
       if (!placesData || !Array.isArray(placesData.places)) return; // gated or offline: stay invisible
       allPlaces = placesData.places;
       placesById = new Map(allPlaces.map(function (p) { return [p.id, p]; }));
-      store = openStoreForUser(localStorageAdapter(window.localStorage), me && me.user);
+      currentUser = (me && me.user) || null;
+      store = openStoreForUser(localStorageAdapter(window.localStorage), currentUser, onLocalChange);
       if (!buildProgressBar()) return;
       observe();
       renderProgress();
       decorateCards();
       decorateDetail();
       if (filter !== 'all') requestListRender();
+      initialSync();
     });
   }
 
