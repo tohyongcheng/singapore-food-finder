@@ -407,3 +407,149 @@ body{transition:background-color .25s ease,color .25s ease}
   .hero-below h1{font-size:1.55rem}
   .hero-below .hero-points{display:none}
 }
+
+/* ===== mobile de-cramp (phone viewport audit) ===== */
+/* Base pieces for the compact layout; desktop keeps the richer presentation.
+   [hidden] must beat component display values (empty filter badge, gated panel). */
+[hidden]{display:none!important}
+.signin-short{display:none}
+.user-initial{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--teal);color:#fff;font-weight:800;font-size:.85rem}
+.credit-summary{display:none}
+.card-chevron{display:none}
+.share-icon{display:none;width:20px;height:20px}
+.footer-theme{display:none}
+.filters-sheet-head{display:none}
+.filters-scrim{display:none}
+.filters .radius-field{display:none}
+.check-label{white-space:nowrap}
+.credit a{padding:.45rem 0}
+.fav-btn{color:var(--muted)}
+/* Radius chips only exist once we know where you are — no greyed dead UI. */
+.nearby-panel[data-state="prompt"] .radius-chips,
+.nearby-panel[data-state="locating"] .radius-chips,
+.nearby-panel[data-state="denied"] .radius-chips,
+.nearby-panel[data-state="unavailable"] .radius-chips{display:none}
+.radius-chips{flex-wrap:nowrap}
+.radius-chips button{white-space:nowrap}
+/* Eaten progress: expandable controls; desktop always shows them. */
+.eaten-expand{display:none}
+.eaten-more{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between;margin-top:.65rem}
+.eaten-more .eaten-toast{flex-basis:100%}
+@media(min-width:901px){
+  .toolbar .filters-toggle,.toolbar .view-toggle{display:none}
+}
+@media(max-width:900px){
+  .controls{flex-wrap:nowrap;align-items:center;gap:.45rem}
+  .search-box{flex:1 1 auto;min-width:0}
+  .filters-toggle{flex:none}
+  .view-toggle{flex:none}
+}
+@media(max-width:640px){
+  :root{--header-h:52px}
+  .batik-band{height:6px}
+  /* header: one slim opaque row — brand + auth only */
+  .site-header{min-height:var(--header-h);gap:.6rem;padding:.25rem max(.8rem,env(safe-area-inset-right)) .25rem max(.8rem,env(safe-area-inset-left));background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .brand{min-height:44px;gap:.45rem;flex:none}
+  .brand-mark{width:32px;height:32px}
+  .brand-name-short{font-size:.98rem;white-space:nowrap}
+  .site-header .theme-picker{display:none}
+  .auth-area{gap:.5rem;margin-left:auto;flex:none}
+  .user-chip{max-width:none}
+  .user-name{display:none}
+  .signout-btn{white-space:nowrap;padding:.5rem .8rem;min-height:44px;font-size:.88rem}
+  .auth-area .signin-long{display:none}
+  .auth-area .signin-short{display:inline}
+  .auth-area .btn-google{padding:.5rem .8rem;min-height:44px;font-size:.9rem;white-space:nowrap}
+  /* theme picker lives in the footer on phones, labelled */
+  .footer-theme{display:block;margin:0 auto 1.2rem}
+  .footer-theme-label{font-weight:800;color:var(--ink);margin:0 0 .55rem}
+  .theme-picker-footer{justify-content:center;margin:0;flex-wrap:wrap}
+  .theme-picker-footer .theme-label{display:inline}
+  /* first screen: nearby strip owns the title, no stacked panels */
+  .app-section{padding-top:.4rem}
+  .app-section .section-head{display:none}
+  .nearby-panel{padding:.45rem .7rem;margin:0 0 .5rem;gap:.45rem .6rem;border-left-width:4px}
+  .nearby-copy{display:contents}
+  .nearby-heading{order:1;flex:1 1 auto;min-width:0;font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nearby-note{display:none;order:3;flex-basis:100%;margin:0;font-size:.88rem}
+  .nearby-panel[data-state="denied"] .nearby-note,
+  .nearby-panel[data-state="unavailable"] .nearby-note{display:block}
+  .nearby-locate{order:2;flex:none;width:auto;min-height:44px;padding:.5rem .9rem;font-size:.92rem;white-space:nowrap}
+  .radius-chips{order:4;flex:1 1 auto;min-width:0;gap:.35rem}
+  .radius-chips button{min-height:44px;padding:.45rem .65rem;font-size:.86rem}
+  .nearby-panel[data-state="live"] .nearby-heading,
+  .nearby-panel[data-state="cached"] .nearby-heading{display:none}
+  .nearby-panel[data-state="live"] .radius-chips,
+  .nearby-panel[data-state="cached"] .radius-chips{order:1}
+  .nearby-panel[data-state="live"] .nearby-locate,
+  .nearby-panel[data-state="cached"] .nearby-locate{order:2}
+  /* one-row opaque sticky toolbar */
+  .toolbar{padding:.3rem 0;margin:0;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .controls{padding:0;gap:.4rem}
+  .search-box{min-height:44px;padding:0 .7rem;gap:.4rem}
+  .search-box input{min-height:40px}
+  .filters-toggle{min-height:44px;padding:.5rem .65rem;gap:.3rem}
+  .filters-label{display:none}
+  .view-toggle{padding:2px}
+  .view-toggle button{min-height:40px;padding:.45rem .7rem;font-size:.9rem}
+  .location-status{display:none}
+  /* filters as a bottom sheet */
+  .filters-scrim{display:block;position:fixed;inset:0;background:rgba(43,33,24,.5);z-index:75}
+  .filters-scrim[hidden]{display:none}
+  body.filters-open{overflow:hidden}
+  .filters.open{display:grid;grid-template-columns:1fr;gap:.85rem;position:fixed;left:0;right:0;bottom:0;z-index:80;max-height:86dvh;overflow:auto;margin:0;padding:0 1rem calc(1.1rem + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;border-bottom:0;animation:sheet-up .28s ease-out}
+  .filters-sheet-head{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem;position:sticky;top:0;background:var(--surface);padding:.55rem 0 .7rem;z-index:1}
+  .filters-sheet-head .sheet-handle{display:block;flex-basis:100%;width:44px;height:5px;border-radius:999px;background:var(--line);margin:0 auto}
+  .filters-sheet-head h3{flex:1;margin:0;font-size:1.1rem;font-family:Georgia,"Times New Roman",serif}
+  .filters-sheet-head .btn{min-height:44px;padding:.5rem 1.1rem}
+  .filters select{width:100%}
+  .filters .check{min-height:44px}
+  /* slim eaten progress line; controls behind the chevron */
+  .eaten-progress{position:relative;padding:.5rem .7rem;margin:0 0 .5rem}
+  .eaten-progress-top{flex-wrap:nowrap;min-height:0}
+  .eaten-progress-text{font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:2.6rem}
+  .eaten-expand{display:grid;place-items:center;position:absolute;right:.25rem;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:1.15rem;cursor:pointer;border-radius:50%;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .eaten-expand span{transition:transform .2s ease}
+  .eaten-progress.expanded .eaten-expand span{transform:rotate(180deg)}
+  .eaten-bar{height:6px;margin:.35rem 2.6rem 0 0}
+  .eaten-more{display:none;margin-top:.7rem}
+  .eaten-progress.expanded .eaten-more{display:grid;gap:.65rem;justify-content:stretch}
+  .eaten-more .result-count{margin:0;font-size:.9rem}
+  .result-count{margin:.2rem 0 .55rem;font-size:.9rem}
+  /* compact cards: ~280px, one action row */
+  .places{gap:.7rem}
+  .card{padding:.85rem;line-height:1.45}
+  .card h3{font-size:1.05rem}
+  .fav-btn{margin:-.4rem -.4rem 0 0;background:var(--cream)}
+  .fav-btn svg{width:26px;height:26px}
+  .dish{margin-top:.15rem;font-size:.95rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .meta{margin-top:.25rem;font-size:.87rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badges{flex-wrap:nowrap;overflow:hidden;margin-top:.5rem}
+  .badge{white-space:nowrap;padding:.24rem .55rem;font-size:.74rem}
+  .badge.dist{font-size:.8rem}
+  .badge-tag{display:none}
+  .credit-full{display:none}
+  .credit-summary{display:flex;align-items:center;gap:.3rem;min-height:44px;margin-top:.45rem;padding-top:.45rem;font-size:.9rem;overflow:hidden}
+  .credit-summary a{padding:.65rem .1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .credit-by,.credit-dot,.credit-more{color:var(--muted);white-space:nowrap}
+  .credit-more{margin-left:auto}
+  .credit-chevron{color:var(--muted);font-size:1.25rem;line-height:1;margin-left:.15rem}
+  .card-actions{flex-wrap:nowrap;gap:.45rem;margin-top:.55rem}
+  .card-actions .btn{min-height:44px;padding:.5rem .6rem;font-size:.9rem;white-space:nowrap}
+  .card-actions .btn-primary{order:1;flex:1.25 1 0}
+  .card-actions .eaten-btn{order:2;flex:1.1 1 0}
+  .card-actions .btn-details{display:none}
+  .card-actions .btn-share{order:3;flex:0 0 44px;width:44px;padding:0}
+  .card .share-label{display:none}
+  .card .share-icon{display:block}
+  /* map accounts for the slimmer sticky stack */
+  #map{height:min(62dvh,calc(100dvh - 190px));min-height:320px}
+  .gate{padding:1.1rem 1rem}
+}
+@media(max-width:380px){
+  .radius-chips button{padding:.45rem .55rem}
+  .nearby-locate{padding:.5rem .7rem}
+  .brand-name-short{font-size:.94rem}
+}
+@media(min-width:901px){.search-box{flex:0 1 560px}}
+@media(max-width:640px){.radius-chips{overflow:hidden}.radius-chips button{flex:0 1 auto;min-width:0}}

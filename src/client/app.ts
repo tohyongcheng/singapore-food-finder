@@ -216,6 +216,8 @@ const state: {
 
 const GOOGLE_G =
   '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+const SHARE_ICON =
+  '<svg class="share-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v13M7.5 7.5L12 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 13v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const HEART =
   '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.7-10-9.3C.4 8.6 2.4 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4C15 6.1 16.4 5 18.3 5c3.3 0 5.3 3.6 3.7 6.7C19.5 16.3 12 21 12 21z" fill="currentColor" transform="scale(.92) translate(1,0)"/></svg>';
 
@@ -321,6 +323,24 @@ function mentionsHtml(place: Place, limit = Number.POSITIVE_INFINITY): string {
   return `${head}<ul class="mentions">${items}</ul>${more}`;
 }
 
+/* Mobile card credit: one line, each creator name links to their original.
+   Full mention list stays on desktop cards + detail sheet. */
+function creditSummaryHtml(place: Place): string {
+  const seen = new Set<string>();
+  const links: string[] = [];
+  for (const mention of place.mentions) {
+    if (seen.has(mention.creator)) continue;
+    seen.add(mention.creator);
+    links.push(
+      `<a href="${esc(safeUrl(mention.url))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(mention.creator)} — ${esc(mentionVerb(mention))} the original">${esc(mention.creator)}</a>`,
+    );
+  }
+  const extra = place.mentions.length - links.length;
+  return `<span class="credit-by">by</span> ${links.join('<span class="credit-dot" aria-hidden="true">·</span>')}${
+    extra > 0 ? `<span class="credit-more">+${extra} more</span>` : ''
+  }<span class="credit-chevron" aria-hidden="true">›</span>`;
+}
+
 /* ---------- auth UI ---------- */
 function renderAuth(): boolean {
   const config = state.config ?? {
@@ -336,12 +356,18 @@ function renderAuth(): boolean {
   const params = new URLSearchParams(location.search);
   if (user) {
     const picture = safeUrlOrNull(user.picture);
-    area.innerHTML = `<span class="user-chip">${picture ? `<img src="${esc(picture)}" alt="">` : ''}${esc(user.name || user.email)}</span>
-      <a class="btn btn-ghost" href="/auth/logout">Sign out</a>`;
+    const displayName = user.name || user.email;
+    const initial = esc((displayName.trim()[0] ?? '?').toUpperCase());
+    area.innerHTML = `<span class="user-chip" title="${esc(displayName)}">${
+      picture
+        ? `<img src="${esc(picture)}" alt="">`
+        : `<span class="user-initial" aria-hidden="true">${initial}</span>`
+    }<span class="user-name">${esc(displayName)}</span></span>
+      <a class="btn btn-ghost signout-btn" href="/auth/logout">Sign out</a>`;
     hero.innerHTML = '<a class="btn btn-primary" href="#app">See good food near me</a>';
     note.textContent = `Welcome back${user.name ? `, ${user.name.split(' ')[0]}` : ''}! Your nearby shiok spots are up top.`;
   } else if (authEnabled) {
-    const btn = `<a class="btn btn-google" href="/auth/google">${GOOGLE_G} Sign in with Gmail</a>`;
+    const btn = `<a class="btn btn-google" href="/auth/google">${GOOGLE_G} <span class="signin-long">Sign in with Gmail</span><span class="signin-short">Sign in</span></a>`;
     area.innerHTML = btn;
     hero.innerHTML = btn;
     note.textContent = state.configLoadFailed
@@ -648,12 +674,12 @@ function badges(place: Place & { distanceKm?: number | null }): string {
     bits.push(`<span class="badge dist">${esc(fmtDist(place.distanceKm))}</span>`);
   }
   if (place.priceBand && place.priceBand !== 'unknown') {
-    bits.push(`<span class="badge">${esc(place.priceBand)}</span>`);
+    bits.push(`<span class="badge badge-price">${esc(place.priceBand)}</span>`);
   }
   if (place.halal === 'yes') bits.push('<span class="badge halal">Halal</span>');
   const nCreators = creatorNames(place).length;
   if (nCreators > 1) bits.push(`<span class="badge featured">Featured by ${nCreators} creators</span>`);
-  for (const tag of place.tags.slice(0, 3)) bits.push(`<span class="badge">${esc(tag)}</span>`);
+  for (const tag of place.tags.slice(0, 3)) bits.push(`<span class="badge badge-tag">${esc(tag)}</span>`);
   return bits.join('');
 }
 function cardHtml(place: PlaceWithDistance): string {
@@ -661,16 +687,18 @@ function cardHtml(place: PlaceWithDistance): string {
   return `<article class="card${place.id === state.selectedId ? ' selected' : ''}" data-id="${esc(place.id)}">
     <div class="card-top">
       <h3>${esc(place.name)}</h3>
+      <span class="card-chevron" aria-hidden="true">›</span>
       <button class="fav-btn" type="button" data-fav="${esc(place.id)}" aria-pressed="${fav}" aria-label="${fav ? 'Remove' : 'Save'} ${esc(place.name)} ${fav ? 'from' : 'to'} favourites">${HEART}</button>
     </div>
     <p class="dish">${esc(place.dish)}</p>
     <p class="meta">${esc(place.area)} · ${esc(place.address)}</p>
     <div class="badges">${badges(place)}</div>
-    <div class="credit">${mentionsHtml(place, 3)}</div>
+    <div class="credit credit-full">${mentionsHtml(place, 3)}</div>
+    <div class="credit credit-summary">${creditSummaryHtml(place)}</div>
     <div class="card-actions">
       <a class="btn btn-primary" href="${esc(mapsDirectionsUrl(place))}" target="_blank" rel="noopener noreferrer" aria-label="Directions to ${esc(place.name)}">Directions</a>
-      <button class="btn btn-ghost" type="button" data-detail="${esc(place.id)}">Details</button>
-      <button class="btn btn-ghost" type="button" data-share="${esc(place.id)}" aria-label="Share ${esc(place.name)}">Share</button>
+      <button class="btn btn-ghost btn-details" type="button" data-detail="${esc(place.id)}">Details</button>
+      <button class="btn btn-ghost btn-share" type="button" data-share="${esc(place.id)}" aria-label="Share ${esc(place.name)}">${SHARE_ICON}<span class="share-label">Share</span></button>
     </div>
   </article>`;
 }
@@ -706,6 +734,10 @@ function renderList(): void {
     list.length === 1
       ? '1 shiok spot found'
       : `${state.userPos ? 'Nearest first · ' : ''}Showing ${shown.length} of ${list.length} shiok spots`;
+  const filtersClose = $maybe('#filters-close');
+  if (filtersClose) {
+    filtersClose.textContent = list.length === 1 ? 'Show 1 place' : `Show ${list.length} places`;
+  }
   const count = activeFilterCount();
   const badge = $('#filters-count');
   badge.hidden = count === 0;
@@ -1013,9 +1045,9 @@ function setNearbyPanel(kind: LocState): void {
   panel.dataset.state = kind;
   const conf: Record<string, [string, string, string, string, string]> = {
     prompt: [
-      '📍 Hungry? See what’s shiok around you',
+      '📍 Good food near you',
       `One tap and we'll sort ${state.places.length || 222} creator-featured places by distance from you. Meanwhile, here are featured spots island-wide.`,
-      '📍 Show food near me',
+      '📍 Show near me',
       'Good food near you',
       'Creator-featured spots — tap above and the nearest come first.',
     ],
@@ -1027,16 +1059,16 @@ function setNearbyPanel(kind: LocState): void {
       'One moment — finding your nearest creator-featured spots.',
     ],
     live: [
-      '📍 You’re here — nearest first',
+      '📍 Nearest first',
       'Sorted by distance from your current location.',
-      'Update my location',
+      'Update',
       'Good food near you',
       'Nearest creator-featured spots first. Tap Map to see them around you.',
     ],
     cached: [
-      '📍 Near your last spot — nearest first',
+      '📍 Near your last spot',
       'Distances are approximate from your last visit while we refresh your location.',
-      '📍 Update my location',
+      'Update',
       'Good food near you',
       'Approximate distances from last time — updating now.',
     ],
@@ -1090,7 +1122,7 @@ function locate(): void {
   }
   const hadPos = Boolean(state.userPos);
   setNearbyPanel(hadPos ? state.locState : 'locating');
-  const btn = $<HTMLButtonElement>('#locate');
+  const btn = $<HTMLButtonElement>('#nearby-locate');
   btn.disabled = true;
   btn.setAttribute('aria-busy', 'true');
   const done = (): void => {
@@ -1179,10 +1211,13 @@ async function sharePlace(id: string, btn: HTMLElement | null): Promise<void> {
     }
     await navigator.clipboard.writeText(`${text}\n${url}`);
     if (btn) {
-      const old = btn.textContent;
-      btn.textContent = 'Copied!';
+      const label = btn.querySelector('.share-label');
+      const old = label?.textContent ?? btn.textContent;
+      if (label) label.textContent = 'Copied!';
+      else btn.textContent = 'Copied!';
       setTimeout(() => {
-        btn.textContent = old;
+        if (label) label.textContent = old;
+        else btn.textContent = old;
       }, 1600);
     }
   } catch {
@@ -1205,7 +1240,6 @@ function bindEvents(): void {
     byId(id).addEventListener('input', renderList);
     byId(id).addEventListener('change', renderList);
   }
-  $('#locate').addEventListener('click', locate);
   $('#nearby-locate').addEventListener('click', locate);
   document.querySelectorAll<HTMLButtonElement>('.radius-chips button').forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -1219,10 +1253,22 @@ function bindEvents(): void {
     state.visibleLimit += 20;
     renderList();
   });
-  $('#filters-toggle').addEventListener('click', () => {
-    const panel = $('#filters-panel');
-    const open = panel.classList.toggle('open');
+  const setFiltersOpen = (open: boolean): void => {
+    $('#filters-panel').classList.toggle('open', open);
+    $('#filters-scrim').hidden = !open;
+    document.body.classList.toggle('filters-open', open);
     $('#filters-toggle').setAttribute('aria-expanded', String(open));
+    if (open) $('#filters-close').focus();
+  };
+  $('#filters-toggle').addEventListener('click', () => {
+    setFiltersOpen(!$('#filters-panel').classList.contains('open'));
+  });
+  $('#filters-close').addEventListener('click', () => setFiltersOpen(false));
+  $('#filters-scrim').addEventListener('click', () => setFiltersOpen(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && $('#filters-panel').classList.contains('open')) {
+      setFiltersOpen(false);
+    }
   });
   $('#view-list').addEventListener('click', () => switchView('list'));
   $('#view-map').addEventListener('click', () => switchView('map'));
@@ -1240,6 +1286,7 @@ function bindEvents(): void {
     }
     $<HTMLInputElement>('#filter-halal').checked = false;
     $<HTMLInputElement>('#filter-favs').checked = false;
+    setNearbyPanel(state.locState);
     renderList();
   });
   $('#retry').addEventListener('click', () => location.reload());

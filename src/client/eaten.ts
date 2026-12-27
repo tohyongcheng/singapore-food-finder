@@ -480,11 +480,14 @@
     wrap.innerHTML =
       '<div class="eaten-progress-top">' +
       '<p class="eaten-progress-text" role="status"></p>' +
-      '<button type="button" class="btn btn-ghost eaten-surprise">Surprise me — one I haven’t tried</button>' +
+      '<button type="button" class="eaten-expand" aria-expanded="false" aria-label="Show eaten check-off controls">' +
+      '<span aria-hidden="true">▾</span></button>' +
       '</div>' +
       '<div class="eaten-bar" role="progressbar" aria-label="Places eaten" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' +
       '<span class="eaten-bar-fill"></span>' +
       '</div>' +
+      '<div class="eaten-more">' +
+      '<button type="button" class="btn btn-ghost eaten-surprise">Surprise me — one I haven’t tried</button>' +
       '<div class="eaten-controls">' +
       '<div class="eaten-filter" role="group" aria-label="Filter by eaten status">' +
       '<button type="button" data-eaten-filter="all" aria-pressed="true">All</button>' +
@@ -493,7 +496,8 @@
       '</div>' +
       '<p class="eaten-regions"></p>' +
       '</div>' +
-      '<p class="eaten-toast" role="status" aria-live="polite"></p>';
+      '<p class="eaten-toast" role="status" aria-live="polite"></p>' +
+      '</div>';
     const listWrap = document.querySelector('.list-wrap');
     const count = document.getElementById('result-count');
     if (listWrap && count) listWrap.insertBefore(wrap, count);
@@ -516,6 +520,20 @@
       });
     });
     wrap.querySelector('.eaten-surprise')?.addEventListener('click', surpriseMe);
+    const expandBtn = wrap.querySelector<HTMLButtonElement>('.eaten-expand');
+    expandBtn?.addEventListener('click', () => {
+      const expanded = wrap.classList.toggle('expanded');
+      expandBtn.setAttribute('aria-expanded', String(expanded));
+      expandBtn.setAttribute(
+        'aria-label',
+        expanded ? 'Hide eaten check-off controls' : 'Show eaten check-off controls',
+      );
+    });
+    /* Phone: the result count lives inside the expandable area so the
+       slim progress line is the only block before the first card. */
+    if (count && window.matchMedia('(max-width: 640px)').matches) {
+      wrap.querySelector('.eaten-more')?.appendChild(count);
+    }
     return true;
   }
 
