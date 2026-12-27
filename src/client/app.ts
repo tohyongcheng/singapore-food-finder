@@ -184,6 +184,79 @@ function loadFavourites(): Set<string> {
   }
 }
 
+/* ---------- content cache (instant repeat visits) ----------
+   Last successful places+creators payload in localStorage, rendered
+   immediately on load while fresh data fetches in the background
+   (stale-while-revalidate). The payload is auth-gated server-side, so the
+   cache is cleared whenever the gate shows (signed out / session expired)
+   and on Sign out click — cached content must not outlive the session on
+   a shared device. Versioned key: a schema change bumps _v1 and old
+   entries are simply ignored. */
+const CONTENT_CACHE_KEY = 'sff_content_v1';
+const CONTENT_CACHE_MAX_BYTES = 1_500_000;
+const CONTENT_CACHE_MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
+
+interface ContentCache {
+  hash: string;
+  places: Place[];
+  creators: Creator[];
+}
+
+function contentHash(places: Place[], creators: Creator[]): string {
+  const text = JSON.stringify({ places, creators });
+  let hash = 0x811c9dc5;
+  for (let i = 0; i < text.length; i++) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 0x01000193);
+  }
+  return (hash >>> 0).toString(16);
+}
+
+function readContentCache(): ContentCache | null {
+  try {
+    const raw = localStorage.getItem(CONTENT_CACHE_KEY);
+    if (!raw || raw.length > CONTENT_CACHE_MAX_BYTES) return null;
+    const parsed: unknown = JSON.parse(raw);
+    if (!isRecord(parsed) || parsed.v !== 1) return null;
+    if (typeof parsed.savedAt !== 'number' || Date.now() - parsed.savedAt > CONTENT_CACHE_MAX_AGE_MS) {
+      return null;
+    }
+    const places = parseList(parsed, 'places', parsePlace);
+    if (!places.length) return null;
+    return {
+      hash: asString(parsed.hash),
+      places,
+      creators: parseList(parsed, 'creators', parseCreator),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function writeContentCache(places: Place[], creators: Creator[]): string {
+  const hash = contentHash(places, creators);
+  try {
+    const text = JSON.stringify({ v: 1, savedAt: Date.now(), hash, places, creators });
+    if (text.length <= CONTENT_CACHE_MAX_BYTES) localStorage.setItem(CONTENT_CACHE_KEY, text);
+  } catch {
+    // Quota/private-mode: instant render is a nicety, never break boot.
+    try {
+      localStorage.removeItem(CONTENT_CACHE_KEY);
+    } catch {
+      /* storage unavailable entirely */
+    }
+  }
+  return hash;
+}
+
+function clearContentCache(): void {
+  try {
+    localStorage.removeItem(CONTENT_CACHE_KEY);
+  } catch {
+    /* storage unavailable */
+  }
+}
+
 const state: {
   config: ConfigResponse | null;
   configLoadFailed: boolean;
@@ -382,6 +455,7 @@ function renderAuth(): boolean {
       'Gmail sign-in is being set up — in the meantime, enjoy the preview below. Once it’s ready, signing in will keep your favourites and picks just for you.';
   }
   const gated = authEnabled && !user;
+  if (gated) clearContentCache();
   $('#gate').hidden = !gated;
   $('#app-body').hidden = gated;
   // Panel + app body start hidden in the HTML; only unhide once the auth
@@ -407,14 +481,40 @@ function renderAuth(): boolean {
 }
 
 /* ---------- data ---------- */
-async function loadData(): Promise<void> {
+async function fetchData(): Promise<{ places: Place[]; creators: Creator[] }> {
   const [placesRes, creatorsRes] = await Promise.all([fetch('/api/places'), fetch('/api/creators')]);
   if (!placesRes.ok) throw new Error(`places HTTP ${placesRes.status}`);
   const placesData: unknown = await placesRes.json();
-  state.places = parseList(placesData, 'places', parsePlace);
-  state.creators = creatorsRes.ok
-    ? parseList((await creatorsRes.json()) as unknown, 'creators', parseCreator)
-    : [];
+  return {
+    places: parseList(placesData, 'places', parsePlace),
+    creators: creatorsRes.ok
+      ? parseList((await creatorsRes.json()) as unknown, 'creators', parseCreator)
+      : [],
+  };
+}
+
+/* Background revalidation after a cached instant render: swap in fresh
+   data only if it actually changed, preserving the user's filter picks. */
+async function refreshDataInBackground(cachedHash: string): Promise<void> {
+  try {
+    const fresh = await fetchData();
+    const hash = writeContentCache(fresh.places, fresh.creators);
+    if (hash === cachedHash) return;
+    const picked = ['filter-region', 'filter-creator', 'filter-tag'].map(
+      (id) => byId<HTMLSelectElement>(id).value,
+    );
+    state.places = fresh.places;
+    state.creators = fresh.creators;
+    fillFilters();
+    ['filter-region', 'filter-creator', 'filter-tag'].forEach((id, i) => {
+      byId<HTMLSelectElement>(id).value = picked[i] ?? '';
+    });
+    renderCreators();
+    renderList();
+  } catch {
+    /* Offline or session expired mid-visit: keep showing the cached
+       render; the next load's gate check handles sign-out. */
+  }
 }
 async function loadFeed(): Promise<void> {
   const list = $('#feed-list');
@@ -1227,6 +1327,10 @@ async function sharePlace(id: string, btn: HTMLElement | null): Promise<void> {
   }
 }
 function bindEvents(): void {
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (target instanceof Element && target.closest('a[href="/auth/logout"]')) clearContentCache();
+  });
   for (const id of [
     'search',
     'filter-region',
@@ -1322,6 +1426,11 @@ function bindEvents(): void {
   });
 }
 
+function scheduleIdle(fn: () => void): void {
+  if (window.requestIdleCallback) window.requestIdleCallback(fn, { timeout: 2000 });
+  else setTimeout(fn, 300);
+}
+
 /* ---------- boot ---------- */
 void (async function boot(): Promise<void> {
   bindEvents();
@@ -1345,23 +1454,37 @@ void (async function boot(): Promise<void> {
     $('#feed-list').innerHTML = '<p class="loading">Sign in to see the latest creator posts.</p>';
     return;
   }
-  try {
-    await loadData();
-  } catch {
-    $('#places').innerHTML = '';
-    $('#places').setAttribute('aria-busy', 'false');
-    $('#places-error').hidden = false;
-    $('#result-count').textContent = '';
-    return;
+  const cached = readContentCache();
+  if (cached) {
+    // Instant render from the last visit; fresh data revalidates behind it.
+    state.places = cached.places;
+    state.creators = cached.creators;
+    void refreshDataInBackground(cached.hash);
+  } else {
+    try {
+      const fresh = await fetchData();
+      state.places = fresh.places;
+      state.creators = fresh.creators;
+      writeContentCache(fresh.places, fresh.creators);
+    } catch {
+      $('#places').innerHTML = '';
+      $('#places').setAttribute('aria-busy', 'false');
+      $('#places-error').hidden = false;
+      $('#result-count').textContent = '';
+      return;
+    }
   }
   fillFilters();
-  renderCreators();
   // Usable first: list + location immediately, map lazily. On desktop the
   // map pane is visible, so warm it up at idle; on mobile it loads on the
-  // first Map toggle (see switchView).
+  // first Map toggle (see switchView). Creators/latest are below the fold
+  // and never block the list: render/fetch them at idle.
   renderList();
   void initLocation();
-  void loadFeed();
+  scheduleIdle(() => {
+    renderCreators();
+    void loadFeed();
+  });
   if (window.matchMedia('(min-width: 901px)').matches) {
     if (window.requestIdleCallback) {
       window.requestIdleCallback(

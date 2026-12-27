@@ -762,8 +762,32 @@
             return null;
         }
     }
+    /* Places for check-off decoration: normally the /api/places fetch (the
+       browser HTTP cache makes the duplicate cheap). Offline/5xx falls back
+       to app.js's localStorage content cache so decoration still applies to
+       the instant cached render. A 401 means gated/signed-out: no cache
+       fallback — cached content must not surface past the gate. */
+    async function fetchPlacesData() {
+        try {
+            const response = await fetch('/api/places');
+            if (response.ok)
+                return (await response.json());
+            if (response.status === 401 || response.status === 403)
+                return null;
+        }
+        catch {
+            /* network failure: fall through to cache */
+        }
+        try {
+            const parsed = JSON.parse(window.localStorage.getItem('sff_content_v1') || 'null');
+            return isRecord(parsed) && parsed.v === 1 ? parsed : null;
+        }
+        catch {
+            return null;
+        }
+    }
     async function init() {
-        const [me, placesData] = await Promise.all([fetchJsonOrNull('/api/me'), fetchJsonOrNull('/api/places')]);
+        const [me, placesData] = await Promise.all([fetchJsonOrNull('/api/me'), fetchPlacesData()]);
         const places = parsePlaces(placesData);
         if (!places)
             return; // Gated or offline: stay invisible.

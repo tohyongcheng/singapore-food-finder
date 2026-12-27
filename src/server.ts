@@ -28,6 +28,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 
 import { isRecord } from './shared/types.js';
@@ -331,27 +332,153 @@ function loadLatestItems(): FeedItem[] {
   return parsed.items.map(normaliseFeedItem).filter((i): i is FeedItem => i !== null);
 }
 
+// Places/creators change only when data/ changes (a deploy/refresh commit
+// restarts the process), so parse + serialise once and reuse the bytes and
+// ETag. The mtime check keeps local data edits working without a restart.
+interface DataPayload<T> {
+  value: T;
+  body: Buffer;
+  etag: string;
+}
+function makePayload<T>(value: T): DataPayload<T> {
+  const body = Buffer.from(JSON.stringify(value), 'utf8');
+  return { value, body, etag: etagFor(body) };
+}
+function dataMtimeMs(file: string): number {
+  try {
+    return fs.statSync(path.join(DATA_DIR, file)).mtimeMs;
+  } catch {
+    return 0; // missing file: loader returns the empty shape
+  }
+}
+let placesCache: { mtimeMs: number; payload: DataPayload<PlacesFile> } | null = null;
+function placesPayload(): DataPayload<PlacesFile> {
+  const mtimeMs = dataMtimeMs('places.json');
+  if (!placesCache || placesCache.mtimeMs !== mtimeMs) {
+    placesCache = { mtimeMs, payload: makePayload(loadPlaces()) };
+  }
+  return placesCache.payload;
+}
+let creatorsCache: { mtimeMs: number; payload: DataPayload<CreatorsFile> } | null = null;
+function creatorsPayload(): DataPayload<CreatorsFile> {
+  const mtimeMs = dataMtimeMs('creators.json');
+  if (!creatorsCache || creatorsCache.mtimeMs !== mtimeMs) {
+    creatorsCache = { mtimeMs, payload: makePayload(loadCreators()) };
+  }
+  return creatorsCache.payload;
+}
+
 // ---------- response helpers ----------
-function sendJson(res: http.ServerResponse, status: number, obj: unknown): void {
+// Compression + conditional requests in one place. Text/JSON bodies over
+// 1 KB are brotli- (preferred) or gzip-encoded when Accept-Encoding allows
+// — /api/places drops from ~141 KB to ~22 KB (br) / ~29 KB (gzip), which
+// is the single biggest load-time win on mobile data. Compressed variants
+// are memoised by ETag (bodies repeat: static assets, places/creators), so
+// the sync zlib cost is paid once per distinct body, not per request.
+// ETags are per-encoding (strong ETags must differ between representations
+// that differ byte-wise): identity "abc", brotli "abc-br", gzip "abc-gzip".
+const COMPRESSIBLE_TYPE = /^(text\/|application\/json|application\/manifest\+json|image\/svg\+xml)/;
+const MIN_COMPRESS_BYTES = 1024;
+type ContentEncoding = 'br' | 'gzip';
+const compressedCache = new Map<string, Buffer>();
+
+function negotiateEncoding(req: http.IncomingMessage): ContentEncoding | null {
+  const header = req.headers['accept-encoding'];
+  if (!header) return null;
+  const quality = new Map<string, number>();
+  for (const part of (Array.isArray(header) ? header.join(',') : header).split(',')) {
+    const [tokenRaw, ...params] = part.split(';');
+    const token = (tokenRaw || '').trim().toLowerCase();
+    if (!token) continue;
+    let q = 1;
+    for (const param of params) {
+      const m = param.trim().match(/^q=([0-9.]+)$/);
+      if (m?.[1] !== undefined) q = Number(m[1]);
+    }
+    quality.set(token, q);
+  }
+  const accepted = (token: ContentEncoding): boolean => (quality.get(token) ?? quality.get('*') ?? 0) > 0;
+  if (accepted('br')) return 'br';
+  if (accepted('gzip')) return 'gzip';
+  return null;
+}
+
+function compressBody(body: Buffer, encoding: ContentEncoding, cacheKey: string): Buffer {
+  const key = `${cacheKey}:${encoding}`;
+  const hit = compressedCache.get(key);
+  if (hit) return hit;
+  const compressed =
+    encoding === 'br'
+      ? zlib.brotliCompressSync(body, {
+          params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 },
+        })
+      : zlib.gzipSync(body, { level: 6 });
+  if (compressedCache.size > 64) compressedCache.clear();
+  compressedCache.set(key, compressed);
+  return compressed;
+}
+
+interface SendOptions {
+  cacheControl?: string;
+  etag?: string;
+  lastModified?: Date;
+}
+
+function sendBuffer(
+  req: http.IncomingMessage,
+  res: http.ServerResponse,
+  status: number,
+  body: Buffer,
+  contentType: string,
+  options: SendOptions = {},
+): void {
   if (res.destroyed || res.writableEnded) return;
-  const body = JSON.stringify(obj);
-  res.writeHead(status, {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Content-Length': Buffer.byteLength(body),
-    'Cache-Control': 'no-store',
-  });
+  const cacheControl = options.cacheControl ?? 'no-store';
+  const compressible = COMPRESSIBLE_TYPE.test(contentType);
+  const encoding = compressible && body.length >= MIN_COMPRESS_BYTES ? negotiateEncoding(req) : null;
+  const etag = options.etag
+    ? encoding
+      ? options.etag.replace(/"$/, `-${encoding}"`)
+      : options.etag
+    : undefined;
+  const headers: http.OutgoingHttpHeaders = { 'Cache-Control': cacheControl };
+  // Vary whenever the response could differ by Accept-Encoding, so caches
+  // never serve a brotli body to a gzip-only (or identity) client.
+  if (compressible) headers.Vary = 'Accept-Encoding';
+  if (etag) headers.ETag = etag;
+  if (options.lastModified) headers['Last-Modified'] = options.lastModified.toUTCString();
+  if (
+    etag &&
+    status === 200 &&
+    (req.method === 'GET' || req.method === 'HEAD') &&
+    isNotModified(req, etag, options.lastModified?.getTime() ?? 0)
+  ) {
+    res.writeHead(304, headers);
+    res.end();
+    return;
+  }
+  const outBody = encoding ? compressBody(body, encoding, etag ?? contentType) : body;
+  headers['Content-Type'] = contentType;
+  headers['Content-Length'] = outBody.length;
+  if (encoding) headers['Content-Encoding'] = encoding;
+  res.writeHead(status, headers);
   // HEAD responses carry headers only.
-  res.end(res.req.method === 'HEAD' ? undefined : body);
+  res.end(req.method === 'HEAD' ? undefined : outBody);
+}
+
+function sendJson(res: http.ServerResponse, status: number, obj: unknown, options: SendOptions = {}): void {
+  sendBuffer(
+    res.req,
+    res,
+    status,
+    Buffer.from(JSON.stringify(obj), 'utf8'),
+    'application/json; charset=utf-8',
+    options,
+  );
 }
 
 function sendText(res: http.ServerResponse, status: number, text: string): void {
-  if (res.destroyed || res.writableEnded) return;
-  res.writeHead(status, {
-    'Content-Type': 'text/plain; charset=utf-8',
-    'Content-Length': Buffer.byteLength(text),
-    'Cache-Control': 'no-store',
-  });
-  res.end(res.req.method === 'HEAD' ? undefined : text);
+  sendBuffer(res.req, res, status, Buffer.from(text, 'utf8'), 'text/plain; charset=utf-8');
 }
 
 function redirect(
@@ -655,7 +782,7 @@ function isNotModified(req: http.IncomingMessage, etag: string, mtimeMs: number)
   if (ifModifiedSince) {
     const since = Date.parse(ifModifiedSince);
     // HTTP dates have one-second resolution; compare at that grain.
-    if (!Number.isNaN(since)) return Math.floor(mtimeMs / 1000) <= Math.floor(since / 1000);
+    if (!Number.isNaN(since) && mtimeMs > 0) return Math.floor(mtimeMs / 1000) <= Math.floor(since / 1000);
   }
   return false;
 }
@@ -734,21 +861,11 @@ function serveStatic(
     return;
   }
   if (rel === 'index.html') body = Buffer.from(stampAssetUrls(body.toString('utf8')), 'utf8');
-  const etag = etagFor(body);
-  const lastModified = stat.mtime.toUTCString();
-  if (isNotModified(req, etag, stat.mtimeMs)) {
-    res.writeHead(304, { 'Cache-Control': cacheControl, ETag: etag, 'Last-Modified': lastModified });
-    res.end();
-    return;
-  }
-  res.writeHead(200, {
-    'Content-Type': contentType,
-    'Content-Length': body.length,
-    'Cache-Control': cacheControl,
-    ETag: etag,
-    'Last-Modified': lastModified,
+  sendBuffer(req, res, 200, body, contentType, {
+    cacheControl,
+    etag: etagFor(body),
+    lastModified: stat.mtime,
   });
-  res.end(req.method === 'HEAD' ? undefined : body);
 }
 
 // ---------- auth (Google OAuth 2.0 + PKCE) ----------
@@ -1089,7 +1206,7 @@ function sendBodyError(res: http.ServerResponse, err: unknown): void {
 }
 
 function validPlaceIds(): { ids: Set<string>; total: number } {
-  const { places } = loadPlaces();
+  const { places } = placesPayload().value;
   return { ids: new Set(places.map((p) => p.id)), total: places.length };
 }
 
@@ -1484,28 +1601,62 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
         return;
       }
     }
+    // Places/creators are identical for every signed-in user and change
+    // only on deploy/data refresh, so browsers may cache them privately
+    // (never shared caches — the payload is auth-gated) and revalidate
+    // with the ETag. max-age=300 keeps repeat visits instant; SWR lets a
+    // stale copy render while the browser revalidates in the background.
+    // Sign-out sends Clear-Site-Data: "cache" and the client drops its
+    // localStorage copy, so cached content does not outlive the session
+    // on a shared device beyond that short window.
     if (pathname === '/api/places') {
       if (!requireAuth(req, res)) return;
       {
-        sendJson(res, 200, loadPlaces());
+        const payload = placesPayload();
+        sendBuffer(req, res, 200, payload.body, 'application/json; charset=utf-8', {
+          cacheControl: 'private, max-age=300, stale-while-revalidate=86400',
+          etag: payload.etag,
+        });
         return;
       }
     }
     if (pathname === '/api/creators') {
       if (!requireAuth(req, res)) return;
       {
-        sendJson(res, 200, loadCreators());
+        const payload = creatorsPayload();
+        sendBuffer(req, res, 200, payload.body, 'application/json; charset=utf-8', {
+          cacheControl: 'private, max-age=300, stale-while-revalidate=86400',
+          etag: payload.etag,
+        });
         return;
       }
     }
     if (pathname === '/api/feed') {
       if (!requireAuth(req, res)) return;
-      const items = await fetchFeed();
+      const items = (await fetchFeed()).slice(0, 30);
       {
-        sendJson(res, 200, {
-          items: items.slice(0, 30),
-          fetchedAt: new Date(feedCache.at || Date.now()).toISOString(),
-        });
+        // Short private cache + SWR, aligned with the 30-minute server
+        // feed cache. ETag is over the items only, so a revalidation
+        // after max-age is a cheap 304 until the feed actually changes.
+        // fetchedAt falls back to the snapshot file's mtime (stable)
+        // rather than now, for the same reason.
+        let fetchedAtMs = feedCache.at;
+        if (!fetchedAtMs) {
+          try {
+            fetchedAtMs = fs.statSync(path.join(DATA_DIR, 'latest.json')).mtimeMs;
+          } catch {
+            fetchedAtMs = Date.now();
+          }
+        }
+        sendJson(
+          res,
+          200,
+          { items, fetchedAt: new Date(fetchedAtMs).toISOString() },
+          {
+            cacheControl: 'private, max-age=60, stale-while-revalidate=1800',
+            etag: etagFor(Buffer.from(JSON.stringify(items), 'utf8')),
+          },
+        );
         return;
       }
     }
@@ -1546,6 +1697,10 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
     if (pathname === '/auth/logout') {
       redirect(res, '/', {
         'Set-Cookie': [cookie(SESSION_COOKIE, '', 0), cookie(STATE_COOKIE, '', 0)],
+        // Drop the browser HTTP cache (privately-cached places/creators)
+        // with the session. Deliberately NOT "storage": localStorage
+        // holds the eaten check-offs' offline source of truth.
+        'Clear-Site-Data': '"cache"',
       });
       return;
     }
