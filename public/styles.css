@@ -614,3 +614,20 @@ main,section,.hero{min-width:0}
 .skeleton,.eaten-panel,.eaten-date,.eaten-note,.gate-preview,.lb-recent ul,.filters label{grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%}
 .eaten-more{grid-template-columns:minmax(0,1fr)}
 .eaten-filter button,.eaten-stars,.creator-handles a{min-width:0}
+
+/* ===== mobile map view fills the screen (blank-gap bug) =====
+   In map view the list (incl. eaten progress + result count, which live
+   inside .list-wrap) is display:none and filters are display:none, so
+   nothing sits between toolbar and map — the blank band was the map's
+   62dvh height cap leaving unused viewport, compounded by scroll offset
+   when switching from a scrolled list. Map now fills the height left by
+   batik(6) + header(52) + section padding(~6) + nearby strip(~62) +
+   toolbar(~54) + gaps(~16) ≈ 196px; switchView scrolls the app back
+   under the sticky stack. Progress stays hidden in map view (it is in
+   the list pane) — food first, check-offs return in list view. */
+@media(max-width:640px){
+  .app-grid[data-view="map"]{gap:0}
+  .app-grid[data-view="map"] .map-wrap{margin:0}
+  .app-grid[data-view="map"] #map{height:calc(100dvh - 196px);min-height:320px}
+  .app-grid[data-view="map"] .map-note{margin:.35rem 0 0}
+}

@@ -798,8 +798,19 @@ function switchView(view) {
     $('#app-grid').dataset.view = view;
     $('#view-list').setAttribute('aria-pressed', String(view === 'list'));
     $('#view-map').setAttribute('aria-pressed', String(view === 'map'));
-    if (view === 'map')
+    if (view === 'map') {
         void ensureMap(); // Lazy: first Map tap loads the engine.
+        // Switching from a scrolled list leaves the map below a blank band:
+        // the list pane (and its height) vanishes but scroll offset remains.
+        // Bring the app back under the sticky header so the map fills the
+        // screen right under the toolbar. Mobile only; desktop shows both.
+        if (window.matchMedia('(max-width: 640px)').matches) {
+            const app = document.getElementById('app');
+            if (app && window.scrollY > app.offsetTop) {
+                window.scrollTo({ top: Math.max(0, app.offsetTop - 58), behavior: 'instant' });
+            }
+        }
+    }
     if (view === 'map' && state.map) {
         // Map was display:none; nudge both engines to recompute their size.
         requestAnimationFrame(() => {
