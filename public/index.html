@@ -56,7 +56,10 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
       <p id="app-subtitle">Creator-featured spots, sorted for hungry people.</p>
     </div>
 
-    <div id="nearby-panel" class="nearby-panel" data-state="prompt" aria-live="polite">
+    <!-- Hidden until app.js confirms the auth state (renderAuth): a
+         signed-out visitor must never see the nearby panel + perpetual
+         "Loading…" shell if JS is stale, slow or failed. -->
+    <div id="nearby-panel" class="nearby-panel" data-state="prompt" aria-live="polite" hidden>
       <div class="nearby-copy">
         <p id="nearby-heading" class="nearby-heading">📍 Good food near you</p>
         <p id="nearby-note" class="nearby-note">One tap and we'll sort 222 creator-featured places by distance from you.</p>
@@ -71,8 +74,9 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
     </div>
 
     <div id="gate" class="gate" hidden></div>
+    <noscript><div class="gate"><h3>JavaScript needed</h3><p>Singapore Food Finder needs JavaScript for the food map and Gmail sign-in. Please enable it and reload.</p></div></noscript>
 
-    <div id="app-body">
+    <div id="app-body" hidden>
       <div class="toolbar">
         <div class="controls" role="search">
           <label class="search-box">

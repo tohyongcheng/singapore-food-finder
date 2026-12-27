@@ -607,7 +607,65 @@ const MIME: Record<string, string> = {
   '.webmanifest': 'application/manifest+json',
 };
 
-function serveStatic(req: http.IncomingMessage, res: http.ServerResponse, pathname: string): void {
+// Cache-busting: index.html is served no-cache (revalidated every load)
+// with its CSS/JS URLs stamped ?v=<content-hash> (see stampAssetUrls).
+// A deploy that changes any asset therefore changes the URLs in the very
+// next HTML response, so a phone can never pair new HTML with cached old
+// CSS/JS again (the 2026-12-27 de-cramp incident: footer picker from new
+// HTML + header swatches/dead taps from hour-old cached assets).
+// Stamping at serve time (hash computed once at startup; deploys restart
+// the process) beats build-time stamping: it also covers styles.css-only
+// changes and can never drift from the files actually on disk.
+const VERSIONED_ASSETS = ['styles.css', 'theme.js', 'app.js', 'eaten.js', 'leaderboard.js'] as const;
+const ASSET_VERSION: string = (() => {
+  const hash = crypto.createHash('sha256');
+  for (const name of VERSIONED_ASSETS) {
+    try {
+      hash.update(name);
+      hash.update(fs.readFileSync(path.join(PUBLIC_DIR, name)));
+    } catch {
+      hash.update('missing');
+    }
+  }
+  return hash.digest('hex').slice(0, 12);
+})();
+
+function stampAssetUrls(html: string): string {
+  return html.replace(
+    new RegExp(`(href|src)="/(${VERSIONED_ASSETS.join('|').replaceAll('.', '\\.')})(\\?v=[^"]*)?"`, 'g'),
+    `$1="/$2?v=${ASSET_VERSION}"`,
+  );
+}
+
+function etagFor(body: Buffer): string {
+  return `"${crypto.createHash('sha256').update(body).digest('hex').slice(0, 32)}"`;
+}
+
+// Conditional requests: If-None-Match wins over If-Modified-Since
+// (RFC 9110). Weak comparison: strip any W/ prefix before comparing.
+function isNotModified(req: http.IncomingMessage, etag: string, mtimeMs: number): boolean {
+  const ifNoneMatch = req.headers['if-none-match'];
+  if (ifNoneMatch) {
+    return ifNoneMatch
+      .split(',')
+      .map((tag) => tag.trim().replace(/^W\//, ''))
+      .some((tag) => tag === '*' || tag === etag);
+  }
+  const ifModifiedSince = req.headers['if-modified-since'];
+  if (ifModifiedSince) {
+    const since = Date.parse(ifModifiedSince);
+    // HTTP dates have one-second resolution; compare at that grain.
+    if (!Number.isNaN(since)) return Math.floor(mtimeMs / 1000) <= Math.floor(since / 1000);
+  }
+  return false;
+}
+
+function serveStatic(
+  req: http.IncomingMessage,
+  res: http.ServerResponse,
+  pathname: string,
+  searchParams: URLSearchParams,
+): void {
   let decoded: string;
   try {
     decoded = decodeURIComponent(pathname);
@@ -651,22 +709,46 @@ function serveStatic(req: http.IncomingMessage, res: http.ServerResponse, pathna
     sendText(res, 404, 'Not found');
     return;
   }
-  res.writeHead(200, {
-    'Content-Type': contentType,
-    'Content-Length': stat.size,
-    'Cache-Control': rel === 'index.html' ? 'no-cache' : 'public, max-age=3600',
-  });
-  if (req.method === 'HEAD') {
+  // Cache policy (see ASSET_VERSION above):
+  // - HTML: no-cache — stored but revalidated every load (cheap 304 via
+  //   ETag), so deploys take effect on the next visit.
+  // - CSS/JS at the current ?v=<hash> URL: immutable for a year; the URL
+  //   changes whenever content does. The same files unversioned or at a
+  //   stale version: no-cache + ETag, so they can never be served stale
+  //   from a browser cache (e.g. an old bookmarked HTML shell).
+  // - Icons/manifest/other: one day, revalidatable via ETag.
+  const isHtml = rel.endsWith('.html');
+  const isVersionedAsset = (VERSIONED_ASSETS as readonly string[]).includes(rel);
+  const cacheControl = isHtml
+    ? 'no-cache'
+    : isVersionedAsset
+      ? searchParams.get('v') === ASSET_VERSION
+        ? 'public, max-age=31536000, immutable'
+        : 'no-cache'
+      : 'public, max-age=86400';
+  let body: Buffer;
+  try {
+    body = fs.readFileSync(file);
+  } catch {
+    sendText(res, 404, 'Not found');
+    return;
+  }
+  if (rel === 'index.html') body = Buffer.from(stampAssetUrls(body.toString('utf8')), 'utf8');
+  const etag = etagFor(body);
+  const lastModified = stat.mtime.toUTCString();
+  if (isNotModified(req, etag, stat.mtimeMs)) {
+    res.writeHead(304, { 'Cache-Control': cacheControl, ETag: etag, 'Last-Modified': lastModified });
     res.end();
     return;
   }
-  const stream = fs.createReadStream(file);
-  stream.on('error', (err: Error) => {
-    console.error('Static file stream failed:', err.message);
-    if (!res.headersSent) sendText(res, 500, 'Server error');
-    else res.destroy();
+  res.writeHead(200, {
+    'Content-Type': contentType,
+    'Content-Length': body.length,
+    'Cache-Control': cacheControl,
+    ETag: etag,
+    'Last-Modified': lastModified,
   });
-  stream.pipe(res);
+  res.end(req.method === 'HEAD' ? undefined : body);
 }
 
 // ---------- auth (Google OAuth 2.0 + PKCE) ----------
@@ -1479,7 +1561,7 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
       }
     }
     {
-      serveStatic(req, res, pathname);
+      serveStatic(req, res, pathname, url.searchParams);
       return;
     }
   } catch (err) {

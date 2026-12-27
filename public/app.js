@@ -361,8 +361,10 @@ function renderAuth() {
     const gated = authEnabled && !user;
     $('#gate').hidden = !gated;
     $('#app-body').hidden = gated;
+    // Panel + app body start hidden in the HTML; only unhide once the auth
+    // state is known, so signed-out never flashes the loading shell.
+    $('#nearby-panel').hidden = gated;
     if (gated) {
-        $('#nearby-panel').hidden = true;
         $('#gate').innerHTML = `<div class="gate-preview" aria-hidden="true">
         <p class="gate-preview-title">📍 Good food near you</p>
         <div class="gate-preview-card"><span>🍜 Creator-featured stall</span><span class="badge dist">~450 m away</span></div>
