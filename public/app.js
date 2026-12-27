@@ -6,6 +6,10 @@ const state = {
   places: [],
   creators: [],
   userPos: null,
+  userPosSource: null, // 'live' | 'cached'
+  locState: 'unknown', // unknown|prompt|locating|live|cached|denied|unavailable
+  visibleLimit: 10,
+  lastFilterSig: '',
   selectedId: null,
   favourites: new Set(JSON.parse(localStorage.getItem('sff_favourites') || '[]')),
   map: null,          // { kind: 'google'|'leaflet', ... }
@@ -65,7 +69,7 @@ function renderAuth() {
     area.innerHTML = `<span class="user-chip">${user.picture ? `<img src="${esc(user.picture)}" alt="">` : ''}${esc(user.name || user.email)}</span>
       <a class="btn btn-ghost" href="/auth/logout">Sign out</a>`;
     hero.innerHTML = '<a class="btn btn-primary" href="#app">See good food near me</a>';
-    note.textContent = `Welcome back${user.name ? `, ${user.name.split(' ')[0]}` : ''}! The map below is all yours.`;
+    note.textContent = `Welcome back${user.name ? `, ${user.name.split(' ')[0]}` : ''}! Your nearby shiok spots are up top.`;
   } else if (authEnabled) {
     const btn = `<a class="btn btn-google" href="/auth/google">${GOOGLE_G} Sign in with Gmail</a>`;
     area.innerHTML = btn;
@@ -82,9 +86,16 @@ function renderAuth() {
   $('#gate').hidden = !gated;
   $('#app-body').hidden = gated;
   if (gated) {
-    $('#gate').innerHTML = `<h3>Sign in to see the good stuff</h3>
-      <p>The full creator-featured food map — nearby discovery, filters and favourites — opens up after a quick Gmail sign-in.</p>
-      <p><a class="btn btn-google" href="/auth/google">${GOOGLE_G} Sign in with Gmail</a></p>`;
+    $('#nearby-panel').hidden = true;
+    $('#gate').innerHTML = `<div class="gate-preview" aria-hidden="true">
+        <p class="gate-preview-title">📍 Good food near you</p>
+        <div class="gate-preview-card"><span>🍜 Creator-featured stall</span><span class="badge dist">450 m away</span></div>
+        <div class="gate-preview-card"><span>🍳 Featured by 3 creators</span><span class="badge dist">1.2 km away</span></div>
+        <div class="gate-preview-card"><span>🍚 Check off what you've eaten ✓</span><span class="badge featured">Leaderboard</span></div>
+      </div>
+      <h3>Sign in to see what's shiok around you</h3>
+      <p>One Gmail sign-in unlocks nearby sorting by your location, creator credits for 200+ places, eaten check-offs and the leaderboard.</p>
+      <p><a class="btn btn-google gate-signin" href="/auth/google">${GOOGLE_G} Sign in with Gmail</a></p>`;
   }
   return !gated;
 }
@@ -177,7 +188,7 @@ function visiblePlaces() {
 /* ---------- list rendering ---------- */
 function badges(p) {
   const bits = [];
-  if (p.distanceKm != null) bits.push(`<span class="badge dist">${esc(fmtDist(p.distanceKm))}</span>`);
+  if (p.distanceKm != null) bits.push(`<span class="badge dist">${state.userPosSource === 'cached' ? '~' : ''}${esc(fmtDist(p.distanceKm))}</span>`);
   if (p.priceBand && p.priceBand !== 'unknown') bits.push(`<span class="badge">${esc(p.priceBand)}</span>`);
   if (p.halal === 'yes') bits.push('<span class="badge halal">Halal</span>');
   const nCreators = creatorNames(p).length;
@@ -210,18 +221,24 @@ function activeFilterCount() {
 }
 function renderList() {
   const list = visiblePlaces();
+  const sig = JSON.stringify(currentFilters());
+  if (sig !== state.lastFilterSig) { state.lastFilterSig = sig; state.visibleLimit = 10; }
+  const shown = list.slice(0, state.visibleLimit);
   const placesEl = $('#places');
-  placesEl.innerHTML = list.map(cardHtml).join('');
+  placesEl.innerHTML = shown.map(cardHtml).join('');
   placesEl.setAttribute('aria-busy', 'false');
   $('#places-empty').hidden = list.length > 0;
+  const moreBtn = $('#show-more');
+  moreBtn.hidden = list.length <= shown.length;
+  moreBtn.textContent = `Show more places (${list.length - shown.length} more)`;
   $('#result-count').textContent = list.length === 1
     ? '1 shiok spot found'
-    : `${list.length} shiok spots found${state.userPos ? ', nearest first' : ''}`;
+    : `${state.userPos ? 'Nearest first · ' : ''}Showing ${shown.length} of ${list.length} shiok spots`;
   const n = activeFilterCount();
   const badge = $('#filters-count');
   badge.hidden = n === 0;
   badge.textContent = n ? String(n) : '';
-  syncMarkers(list);
+  syncMarkers(shown);
 }
 /* Mobile: one pane at a time. Desktop shows both regardless of data-view. */
 function switchView(view) {
@@ -233,6 +250,7 @@ function switchView(view) {
     requestAnimationFrame(() => {
       if (state.map.kind === 'leaflet') state.map.map.invalidateSize();
       else if (window.google?.maps) google.maps.event.trigger(state.map.map, 'resize');
+      if (state.userPos) showUserOnMap();
     });
   }
 }
@@ -365,36 +383,118 @@ function showUserOnMap() {
   }
 }
 
-/* ---------- location ---------- */
+/* ---------- location: nearby-first flow ---------- */
+const LOC_KEY = 'sff_last_location_v1';
+function readCachedPos() {
+  try {
+    const c = JSON.parse(localStorage.getItem(LOC_KEY) || 'null');
+    if (c && Number.isFinite(c.lat) && Number.isFinite(c.lng)) return { lat: c.lat, lng: c.lng };
+  } catch { /* ignore */ }
+  return null;
+}
+function saveCachedPos(pos) {
+  try {
+    // Coarse (~100 m) — enough for "nearby", not a precise trail.
+    localStorage.setItem(LOC_KEY, JSON.stringify({
+      lat: Math.round(pos.lat * 1000) / 1000,
+      lng: Math.round(pos.lng * 1000) / 1000,
+      ts: Date.now(),
+    }));
+  } catch { /* ignore */ }
+}
+function setNearbyPanel(kind) {
+  state.locState = kind;
+  const panel = $('#nearby-panel'); if (!panel) return;
+  const heading = $('#nearby-heading'), note = $('#nearby-note'), btn = $('#nearby-locate');
+  const title = $('#nearby-title'), subtitle = $('#app-subtitle');
+  panel.dataset.state = kind;
+  const conf = {
+    prompt: ['📍 Hungry? See what\'s shiok around you',
+      'One tap and we\'ll sort 200+ creator-featured places by distance from you. Meanwhile, here are featured spots island-wide.',
+      '📍 Show food near me', 'Good food near you', 'Creator-featured spots — tap above and the nearest come first.'],
+    locating: ['📍 Finding you…', 'Sorting the shiok spots nearest to you.',
+      'Finding you…', 'Good food near you', 'One moment — finding your nearest creator-featured spots.'],
+    live: ['📍 You\'re here — nearest first', 'Sorted by distance from your current location.',
+      'Update my location', 'Good food near you', 'Nearest creator-featured spots first. Tap Map to see them around you.'],
+    cached: ['📍 Near your last spot — nearest first', 'Distances are approximate from your last visit while we refresh your location.',
+      '📍 Update my location', 'Good food near you', 'Approximate distances from last time — updating now.'],
+    denied: ['Featured shiok spots', 'Location is off, so here are creator favourites island-wide. Enable location in your browser settings, then tap retry.',
+      'Retry location', 'Featured good food', 'Location is off — showing featured spots. Turn it on for nearest-first.'],
+    unavailable: ['Featured shiok spots', 'Location isn\'t available here, so here are creator favourites island-wide. Browsing by area works great too.',
+      'Try location again', 'Featured good food', 'Showing featured creator spots across Singapore.'],
+  }[kind] || [];
+  if (!conf.length) return;
+  [heading.textContent, note.textContent, btn.textContent, title.textContent, subtitle.textContent] = conf;
+  btn.disabled = kind === 'locating';
+  btn.setAttribute('aria-busy', String(kind === 'locating'));
+  btn.classList.toggle('nearby-locate-small', kind === 'live');
+  const chipsOn = !!state.userPos;
+  document.querySelectorAll('.radius-chips button').forEach((chip) => {
+    chip.disabled = !chipsOn;
+    chip.setAttribute('aria-pressed', String(chip.dataset.radius === $('#filter-radius').value));
+  });
+}
+function applyPos(pos, source) {
+  state.userPos = pos;
+  state.userPosSource = source;
+  $('#filter-radius').disabled = false;
+  $('#sort').value = 'nearest';
+  setNearbyPanel(source === 'live' ? 'live' : 'cached');
+  $('#location-status').textContent = source === 'live'
+    ? 'Got it! Showing the good food nearest to you first.'
+    : 'Showing places near your last location (approximate) while we refresh.';
+  showUserOnMap();
+  renderList();
+}
 function locate() {
-  const status = $('#location-status');
-  if (!navigator.geolocation) {
-    status.textContent = 'Location isn’t available in this browser — you can still browse by area.';
-    return;
-  }
-  status.textContent = 'Finding you… allow location access when your browser asks.';
+  if (!navigator.geolocation) { setNearbyPanel('unavailable'); return; }
+  const hadPos = !!state.userPos;
+  setNearbyPanel(hadPos ? state.locState : 'locating');
   const btn = $('#locate');
-  btn.disabled = true;
-  btn.setAttribute('aria-busy', 'true');
+  btn.disabled = true; btn.setAttribute('aria-busy', 'true');
   const done = () => { btn.disabled = false; btn.removeAttribute('aria-busy'); };
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       done();
-      state.userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      $('#filter-radius').disabled = false;
-      $('#sort').value = 'nearest';
-      status.textContent = 'Got it! Showing the good food nearest to you first.';
-      showUserOnMap();
-      renderList();
+      const p = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      saveCachedPos(p);
+      applyPos(p, 'live');
     },
     (err) => {
       done();
-      status.textContent = err.code === err.PERMISSION_DENIED
-        ? 'No worries — location is off, so we’ll show featured spots island-wide. You can enable it anytime with the button above.'
-        : 'Couldn’t get your location just now — browsing by area still works great.';
+      if (state.userPos) {
+        // Keep the cached nearby list — never a dead end.
+        setNearbyPanel('cached');
+        $('#location-status').textContent = 'Couldn\'t refresh your location — still showing places near your last spot.';
+        renderList();
+        return;
+      }
+      $('#sort').value = 'most-featured';
+      setNearbyPanel(err.code === err.PERMISSION_DENIED ? 'denied' : 'unavailable');
+      $('#location-status').textContent = 'Showing featured spots island-wide instead.';
+      renderList();
     },
     { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 },
   );
+}
+/* Permission-aware start:
+   granted -> auto-locate, no tap needed
+   prompt  -> never cold-prompt; cached list if we have one, else one-tap button
+   denied  -> featured fallback with retry */
+async function initLocation() {
+  const cached = readCachedPos();
+  if (cached) applyPos(cached, 'cached');
+  if (!navigator.geolocation) { if (!cached) setNearbyPanel('unavailable'); return; }
+  let perm = null;
+  try { perm = await navigator.permissions?.query({ name: 'geolocation' }); } catch { perm = null; }
+  if (!perm) { if (!cached) setNearbyPanel('prompt'); return; }
+  const react = () => {
+    if (perm.state === 'granted') locate();
+    else if (perm.state === 'denied' && !state.userPos) { $('#sort').value = 'most-featured'; setNearbyPanel('denied'); renderList(); }
+    else if (perm.state === 'prompt' && !cached) setNearbyPanel('prompt');
+  };
+  perm.onchange = react;
+  react();
 }
 
 /* ---------- events ---------- */
@@ -420,6 +520,16 @@ function bindEvents() {
     document.getElementById(id).addEventListener('change', renderList);
   }
   $('#locate').addEventListener('click', locate);
+  $('#nearby-locate').addEventListener('click', locate);
+  document.querySelectorAll('.radius-chips button').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      $('#filter-radius').value = chip.dataset.radius;
+      setNearbyPanel(state.locState);
+      renderList();
+    });
+  });
+  $('#filter-radius').addEventListener('change', () => setNearbyPanel(state.locState));
+  $('#show-more').addEventListener('click', () => { state.visibleLimit += 20; renderList(); });
   $('#filters-toggle').addEventListener('click', () => {
     const panel = $('#filters-panel');
     const open = panel.classList.toggle('open');
@@ -476,6 +586,7 @@ function bindEvents() {
   renderCreators();
   await initMap();
   renderList();
+  initLocation();
   loadFeed();
   const m = location.hash.match(/place=([^&]+)/);
   if (m) openDetail(decodeURIComponent(m[1]));

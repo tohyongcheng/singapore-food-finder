@@ -375,3 +375,35 @@ body{transition:background-color .25s ease,color .25s ease}
 .leaflet-bar a{background:var(--surface);color:var(--ink);border-color:var(--line)}
 .leaflet-bar a:hover{background:var(--cream)}
 .leaflet-container a.leaflet-popup-close-button{color:var(--muted)}
+
+/* ===== nearby-first home (first screen = usable) ===== */
+.app-section{padding-top:1rem}
+.nearby-panel{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:var(--radius);box-shadow:var(--shadow);padding:1rem 1.1rem;margin:0 0 1rem}
+.nearby-copy{flex:1 1 260px;min-width:0}
+.nearby-heading{margin:0;font-weight:800;font-size:1.08rem;font-family:Georgia,"Times New Roman",serif}
+.nearby-note{margin:.25rem 0 0;color:var(--muted);font-size:.92rem}
+.nearby-locate{min-height:54px;font-size:1.02rem;padding:.7rem 1.5rem;flex:0 1 auto}
+.nearby-locate-small{min-height:44px;font-size:.9rem;padding:.5rem 1.1rem}
+.radius-chips{display:flex;flex-wrap:wrap;gap:.45rem;flex-basis:100%}
+.radius-chips button{min-height:44px;padding:.5rem .95rem;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.9rem;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.radius-chips button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.radius-chips button[disabled]{opacity:.45;cursor:not-allowed}
+.show-more{width:100%;min-height:52px;margin-top:.9rem;font-size:.98rem}
+/* signed-out preview of the nearby experience */
+.gate{text-align:left}
+.gate-preview{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin-bottom:1rem;display:grid;gap:.55rem}
+.gate-preview-title{margin:0;font-weight:800;font-family:Georgia,"Times New Roman",serif}
+.gate-preview-card{display:flex;justify-content:space-between;gap:.6rem;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.65rem .8rem;font-weight:600;font-size:.93rem;min-width:0}
+.gate-signin{min-height:54px;font-size:1.02rem;width:100%}
+/* hero now sits below the usable app; slim on mobile */
+.hero-below{margin-top:1rem}
+@media(max-width:860px){
+  .app-section{padding-top:.7rem}
+  .section-head p{margin-bottom:.8rem}
+  .nearby-panel{padding:.9rem}
+  .nearby-locate{flex:1 1 100%;width:100%}
+  .hero-below{padding-top:1rem}
+  .hero-below .hero-art{display:none}
+  .hero-below h1{font-size:1.55rem}
+  .hero-below .hero-points{display:none}
+}
