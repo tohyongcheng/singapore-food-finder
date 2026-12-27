@@ -407,7 +407,8 @@
       '<p class="lb-privacy">Others will see your display name and how many places you’ve eaten — never your email. ' +
       (user
         ? 'Your entry is tied to your signed-in account.'
-        : 'You’re browsing as a guest, so your entry is labelled “guest”.') +
+        : 'You’re browsing as a guest, so your entry is labelled “guest”. ' +
+          '<a href="/auth/google">Sign in</a> to join with your name and sync check-offs.') +
       ' You can leave any time and your entry is deleted.</p>' +
       '<div class="lb-join-row">' +
       '<label class="lb-name-label">Display name ' +

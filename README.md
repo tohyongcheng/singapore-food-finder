@@ -17,10 +17,15 @@ oxlint and oxfmt are dev-only. Deploys cleanly on Railway (Nixpacks runs
 ## Features
 
 - Warm, mobile-first landing page for Singaporeans; accessible markup.
-- **Gmail sign-in** (Google OAuth 2.0 authorization-code flow, server-side)
-  gating the food map when configured. Signed, httpOnly session cookie.
+- **No login needed to browse**: places/creators/feed APIs are public
+  (rate-limited, ETag-cached). **Optional Gmail sign-in** (Google OAuth 2.0
+  authorization-code flow with PKCE, server-side) only adds cross-device
+  eaten sync and a named leaderboard identity. Signed, httpOnly session cookie.
 - **Map + nearby discovery**: browser geolocation ("Use my location"),
-  distance calculation, nearest-first sorting, radius filter.
+  distance calculation, nearest-first sorting, radius filter + radius
+  circle. Themed pins (creator-count / eaten-✓ labels), own grid
+  clustering, tap-pin mini card, recenter/fit controls, all filtered
+  places pinned.
   Uses the **Google Maps JavaScript API** when `GOOGLE_MAPS_API_KEY` is set;
   otherwise an OpenStreetMap/Leaflet fallback map, with Google Maps
   directions/search links on every place either way.
@@ -73,7 +78,7 @@ nearby sorting and map pins, and Directions always resolves via Google Maps.
 
 ```bash
 npm install            # dev tooling only (TypeScript, oxlint, oxfmt)
-cp .env.example .env   # optional for preview mode; required for Gmail sign-in
+cp .env.example .env   # optional; only needed for Gmail sign-in sync
 npm run build          # compile server -> dist/, client -> public/*.js
 npm start              # http://localhost:3000 (node dist/server.js)
 npm run dev            # build, then run with --watch
@@ -84,9 +89,9 @@ npm run check          # typecheck + lint + format:check + build
 npm run refresh        # pull creator feeds into data/latest.json (+ aggregation)
 ```
 
-Without OAuth env vars the app runs in an open **preview mode** and the
-landing page clearly says Gmail sign-in is being set up (no fake login).
-Once the env vars below are set, the map and data APIs require sign-in.
+Without OAuth env vars the app is fully usable signed-out; sign-in is
+simply unavailable (no fake login). With them set, sign-in appears as an
+optional sync feature — browsing never requires it.
 
 ## Environment variables
 

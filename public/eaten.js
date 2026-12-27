@@ -7,7 +7,7 @@
  *
  * Per-person storage: entries live in localStorage under a namespace derived
  * from the signed-in user's email (from /api/me), so different people on the
- * same browser keep separate checklists. In preview/guest mode a guest
+ * same browser keep separate checklists. Signed out, a guest
  * namespace is used; on first sign-in the guest check-offs are merged into
  * that user's list and the guest copy is cleared.
  *
@@ -16,7 +16,7 @@
  * When signed in, the same { version, entries } document also syncs with
  * the server (GET/PUT /api/eaten, stored durably server-side keyed by a
  * hash of the account email), so check-offs follow the person across
- * devices. Guests/preview stay local-only; guest check-offs merge into
+ * devices. Guests stay local-only (browsing needs no login); guest check-offs merge into
  * the account on first sign-in and then sync up.
  *
  * Unchecking writes a tombstone ({ deletedAt }) rather than deleting the
@@ -349,7 +349,15 @@
     let placesById = new Map();
     let allPlaces = [];
     let filter = 'all';
-    const els = { progress: null, progressText: null, bar: null, barFill: null, regions: null, toast: null };
+    const els = {
+        progress: null,
+        progressText: null,
+        bar: null,
+        barFill: null,
+        regions: null,
+        toast: null,
+        syncHint: null,
+    };
     let currentUser = null;
     let syncTimer;
     let applyingRemote = false; // Suppress echo-PUT when applying a server doc.
@@ -421,6 +429,8 @@
     // Public surface for the app.ts hooks.
     window.SFFEaten = {
         matches: (id) => !store || matchesFilter(store.entries(), id, filter),
+        isEaten: (id) => Boolean(store?.get(id)),
+        toggle: (id) => onToggle(id),
         refresh: () => {
             refreshAll();
         },
@@ -453,6 +463,7 @@
                 '</div>' +
                 '<p class="eaten-regions"></p>' +
                 '</div>' +
+                '<p class="eaten-sync-hint"></p>' +
                 '<p class="eaten-toast" role="status" aria-live="polite"></p>' +
                 '</div>';
         const listWrap = document.querySelector('.list-wrap');
@@ -469,6 +480,7 @@
         els.barFill = wrap.querySelector('.eaten-bar-fill');
         els.regions = wrap.querySelector('.eaten-regions');
         els.toast = wrap.querySelector('.eaten-toast');
+        els.syncHint = wrap.querySelector('.eaten-sync-hint');
         wrap.querySelectorAll('[data-eaten-filter]').forEach((btn) => {
             btn.addEventListener('click', () => {
                 const next = btn.dataset.eatenFilter;
@@ -540,6 +552,11 @@
             return regionStats ? `${region} ${regionStats.eaten}/${regionStats.total}` : region;
         })
             .join(' · ');
+        if (els.syncHint) {
+            els.syncHint.innerHTML = currentUser?.email
+                ? '✓ Signed in — check-offs sync across your devices.'
+                : 'Check-offs are saved on this device. <a href="/auth/google">Sign in to sync across devices</a> — optional, browsing never needs it.';
+        }
     }
     function eatenButtonHtml(id, name) {
         const entry = store?.get(id) ?? null;
@@ -765,15 +782,13 @@
     /* Places for check-off decoration: normally the /api/places fetch (the
        browser HTTP cache makes the duplicate cheap). Offline/5xx falls back
        to app.js's localStorage content cache so decoration still applies to
-       the instant cached render. A 401 means gated/signed-out: no cache
-       fallback — cached content must not surface past the gate. */
+       the instant cached render. Content is public, so the cache is fine
+       signed-out too. */
     async function fetchPlacesData() {
         try {
             const response = await fetch('/api/places');
             if (response.ok)
                 return (await response.json());
-            if (response.status === 401 || response.status === 403)
-                return null;
         }
         catch {
             /* network failure: fall through to cache */
@@ -790,7 +805,7 @@
         const [me, placesData] = await Promise.all([fetchJsonOrNull('/api/me'), fetchPlacesData()]);
         const places = parsePlaces(placesData);
         if (!places)
-            return; // Gated or offline: stay invisible.
+            return; // Offline with no cache: stay invisible.
         allPlaces = places;
         placesById = new Map(allPlaces.map((place) => [place.id, place]));
         currentUser = parseUser(me);

@@ -166,8 +166,18 @@ function parseList<T>(value: unknown, key: string, parse: (item: unknown) => T |
 /* ---------- state ---------- */
 type LocState = 'unknown' | 'prompt' | 'locating' | 'live' | 'cached' | 'denied' | 'unavailable';
 type MapState =
-  | { kind: 'google'; map: SFFGoogleMap; info: SFFGoogleInfoWindow; userMarker: SFFGoogleMarker | null }
-  | { kind: 'leaflet'; map: SFFLeafletMap; userMarker: SFFLeafletMarker | null };
+  | {
+      kind: 'google';
+      map: SFFGoogleMap;
+      userMarker: SFFGoogleMarker | null;
+      radiusCircle: SFFGoogleCircle | null;
+    }
+  | {
+      kind: 'leaflet';
+      map: SFFLeafletMap;
+      userMarker: SFFLeafletMarker | null;
+      radiusCircle: SFFLeafletCircle | null;
+    };
 type MarkerEntry =
   | { kind: 'google'; marker: SFFGoogleMarker }
   | { kind: 'leaflet'; marker: SFFLeafletMarker };
@@ -187,10 +197,9 @@ function loadFavourites(): Set<string> {
 /* ---------- content cache (instant repeat visits) ----------
    Last successful places+creators payload in localStorage, rendered
    immediately on load while fresh data fetches in the background
-   (stale-while-revalidate). The payload is auth-gated server-side, so the
-   cache is cleared whenever the gate shows (signed out / session expired)
-   and on Sign out click — cached content must not outlive the session on
-   a shared device. Versioned key: a schema change bumps _v1 and old
+   (stale-while-revalidate). Content is public (no login to browse), so
+   the cache is used signed-out too and survives sign-out. Versioned key:
+   a schema change bumps _v1 and old
    entries are simply ignored. */
 const CONTENT_CACHE_KEY = 'sff_content_v1';
 const CONTENT_CACHE_MAX_BYTES = 1_500_000;
@@ -249,14 +258,6 @@ function writeContentCache(places: Place[], creators: Creator[]): string {
   return hash;
 }
 
-function clearContentCache(): void {
-  try {
-    localStorage.removeItem(CONTENT_CACHE_KEY);
-  } catch {
-    /* storage unavailable */
-  }
-}
-
 const state: {
   config: ConfigResponse | null;
   configLoadFailed: boolean;
@@ -270,7 +271,10 @@ const state: {
   selectedId: string | null;
   favourites: Set<string>;
   map: MapState | null;
-  markers: Map<string, MarkerEntry>;
+  markers: MarkerEntry[];
+  mapPlaces: PlaceWithDistance[];
+  mapZoom: number;
+  lastFitSig: string;
 } = {
   config: null,
   configLoadFailed: false,
@@ -284,7 +288,10 @@ const state: {
   selectedId: null,
   favourites: loadFavourites(),
   map: null,
-  markers: new Map(),
+  markers: [],
+  mapPlaces: [],
+  mapZoom: 11,
+  lastFitSig: '',
 };
 
 const GOOGLE_G =
@@ -414,15 +421,17 @@ function creditSummaryHtml(place: Place): string {
   }<span class="credit-chevron" aria-hidden="true">›</span>`;
 }
 
-/* ---------- auth UI ---------- */
-function renderAuth(): boolean {
+/* ---------- optional sign-in UI ----------
+   Browsing needs no login. Sign-in only adds cross-device eaten sync and
+   a named leaderboard identity, so it is positioned as sync, never a gate. */
+function renderAuth(): void {
   const config = state.config ?? {
-    authEnabled: true,
-    previewMode: false,
+    authEnabled: false,
+    previewMode: true,
     mapsApiKey: null,
     user: null,
   };
-  const { authEnabled, previewMode, user } = config;
+  const { authEnabled, user } = config;
   const area = $('#auth-area');
   const hero = $('#hero-auth');
   const note = $('#auth-note');
@@ -438,46 +447,22 @@ function renderAuth(): boolean {
     }<span class="user-name">${esc(displayName)}</span></span>
       <a class="btn btn-ghost signout-btn" href="/auth/logout">Sign out</a>`;
     hero.innerHTML = '<a class="btn btn-primary" href="#app">See good food near me</a>';
-    note.textContent = `Welcome back${user.name ? `, ${user.name.split(' ')[0]}` : ''}! Your nearby shiok spots are up top.`;
+    note.textContent = `Welcome back${user.name ? `, ${user.name.split(' ')[0]}` : ''}! Your check-offs sync across devices.`;
   } else if (authEnabled) {
-    const btn = `<a class="btn btn-google" href="/auth/google">${GOOGLE_G} <span class="signin-long">Sign in with Gmail</span><span class="signin-short">Sign in</span></a>`;
-    area.innerHTML = btn;
-    hero.innerHTML = btn;
+    area.innerHTML = `<a class="btn btn-google" href="/auth/google" title="Optional — syncs your check-offs across devices">${GOOGLE_G} <span class="signin-long">Sign in to sync</span><span class="signin-short">Sign in</span></a>`;
+    hero.innerHTML =
+      '<a class="btn btn-primary" href="#app">See good food near me</a> ' +
+      `<a class="btn btn-ghost" href="/auth/google">${GOOGLE_G} Sign in to sync</a>`;
     note.textContent = state.configLoadFailed
-      ? 'We couldn’t check your sign-in just now — please sign in again, or reload the page.'
+      ? 'No login needed to browse — sign-in status just couldn’t be checked right now.'
       : params.get('auth') === 'error'
-        ? 'Sign-in didn’t go through — please try again.'
-        : 'Sign in with your Gmail to unlock the full food map. No password to remember, promise.';
-  } else if (previewMode) {
-    area.innerHTML = '<span class="badge">Preview</span>';
+        ? 'Sign-in didn’t go through — no worries, everything still works without it. Try again to sync check-offs.'
+        : 'No login needed — browse, search and check off freely. Sign in only to sync your check-offs across devices.';
+  } else {
+    area.innerHTML = '';
     hero.innerHTML = '<a class="btn btn-primary" href="#app">Explore the food map</a>';
-    note.textContent =
-      'Gmail sign-in is being set up — in the meantime, enjoy the preview below. Once it’s ready, signing in will keep your favourites and picks just for you.';
+    note.textContent = 'No login needed — browse, search and check off freely on this device.';
   }
-  const gated = authEnabled && !user;
-  if (gated) clearContentCache();
-  $('#gate').hidden = !gated;
-  $('#app-body').hidden = gated;
-  // Panel + app body start hidden in the HTML; only unhide once the auth
-  // state is known, so signed-out never flashes the loading shell.
-  $('#nearby-panel').hidden = gated;
-  if (gated) {
-    $('#gate').innerHTML = `<div class="gate-preview" aria-hidden="true">
-        <p class="gate-preview-title">📍 Good food near you</p>
-        <div class="gate-preview-card"><span>🍜 Creator-featured stall</span><span class="badge dist">~450 m away</span></div>
-        <div class="gate-preview-card"><span>🍳 Featured by 3 creators</span><span class="badge dist">~1.2 km away</span></div>
-        <div class="gate-preview-card"><span>🍚 Check off what you've eaten ✓</span><span class="badge featured">Leaderboard</span></div>
-      </div>
-      <h3>Sign in to see what's shiok around you</h3>
-      ${
-        state.configLoadFailed
-          ? '<p class="gate-error" role="alert">We couldn’t check your sign-in just now. Please sign in again, or reload the page.</p>'
-          : ''
-      }
-      <p>One Gmail sign-in unlocks nearby sorting by your location, creator credits for 222 places, eaten check-offs and the leaderboard.</p>
-      <p><a class="btn btn-google gate-signin" href="/auth/google">${GOOGLE_G} Sign in with Gmail</a></p>`;
-  }
-  return !gated;
 }
 
 /* ---------- data ---------- */
@@ -512,8 +497,7 @@ async function refreshDataInBackground(cachedHash: string): Promise<void> {
     renderCreators();
     renderList();
   } catch {
-    /* Offline or session expired mid-visit: keep showing the cached
-       render; the next load's gate check handles sign-out. */
+    /* Offline mid-visit: keep showing the cached render. */
   }
 }
 async function loadFeed(): Promise<void> {
@@ -844,7 +828,8 @@ function renderList(): void {
   const badge = $('#filters-count');
   badge.hidden = count === 0;
   badge.textContent = count ? String(count) : '';
-  syncMarkers(shown);
+  syncMarkers(list); // All filtered places pinned, not just the shown page.
+  maybeFitMap(list);
 }
 /* Mobile: one pane at a time. Desktop shows both regardless of data-view. */
 function switchView(view: 'list' | 'map'): void {
@@ -931,13 +916,101 @@ function openDetail(id: string): void {
   const dialog = $<HTMLDialogElement>('#detail');
   if (!dialog.open) dialog.showModal();
   renderList();
+  showMapCard(place);
   focusMarker(place);
 }
 window.SFFOpenDetail = openDetail; // SFF-EATEN hook: "surprise me" pick in eaten.ts.
 
-/* ---------- map ---------- */
+/* ---------- map ----------
+   Nicer map: themed teardrop pins (creator-count / eaten-✓ labels,
+   selected enlarged), our own grid clustering (no extra CDN dependency,
+   CSP stays tight), tap-pin mini card, radius circle, recenter + fit
+   controls, all filtered places pinned. Google Maps when a key is
+   configured, Leaflet/OSM fallback with equivalent pins/clusters. */
 const SG_CENTER: SFFLatLng = { lat: 1.3521, lng: 103.8198 };
 let mapInitPromise: Promise<MapState | null> | null = null;
+
+/* Pure clustering helpers (unit-testable logic, no map engine needed):
+   grid-cell grouping whose cell shrinks as you zoom in; at street zoom
+   every place gets its own pin. */
+function clusterCellDeg(zoom: number): number {
+  if (zoom >= 16) return 0;
+  if (zoom >= 15) return 0.0025;
+  if (zoom >= 14) return 0.005;
+  if (zoom >= 13) return 0.01;
+  if (zoom >= 12) return 0.02;
+  return 0.04;
+}
+interface PlaceCluster {
+  key: string;
+  lat: number;
+  lng: number;
+  places: PlaceWithDistance[];
+}
+function clusterPlaces(places: PlaceWithDistance[], zoom: number): PlaceCluster[] {
+  const cell = clusterCellDeg(zoom);
+  if (!cell) {
+    return places.map((place) => ({ key: place.id, lat: place.lat, lng: place.lng, places: [place] }));
+  }
+  const groups = new Map<string, PlaceWithDistance[]>();
+  for (const place of places) {
+    const key = `${Math.floor(place.lat / cell)}:${Math.floor(place.lng / cell)}`;
+    const group = groups.get(key);
+    if (group) group.push(place);
+    else groups.set(key, [place]);
+  }
+  return [...groups.entries()].map(([key, group]) => ({
+    key,
+    lat: group.reduce((sum, place) => sum + place.lat, 0) / group.length,
+    lng: group.reduce((sum, place) => sum + place.lng, 0) / group.length,
+    places: group,
+  }));
+}
+function placesBounds(
+  places: PlaceWithDistance[],
+): { minLat: number; maxLat: number; minLng: number; maxLng: number } | null {
+  if (!places.length) return null;
+  let minLat = 90;
+  let maxLat = -90;
+  let minLng = 180;
+  let maxLng = -180;
+  for (const place of places) {
+    minLat = Math.min(minLat, place.lat);
+    maxLat = Math.max(maxLat, place.lat);
+    minLng = Math.min(minLng, place.lng);
+    maxLng = Math.max(maxLng, place.lng);
+  }
+  return { minLat, maxLat, minLng, maxLng };
+}
+
+function themeColor(name: string, fallback: string): string {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
+function pinLabel(place: Place): string {
+  if (window.SFFEaten?.isEaten(place.id)) return '✓';
+  const n = creatorNames(place).length;
+  return n > 1 ? String(n) : '';
+}
+function pinColor(place: Place): string {
+  if (place.id === state.selectedId) return themeColor('--amber', '#e9a13b');
+  if (window.SFFEaten?.isEaten(place.id)) return themeColor('--teal', '#0b6e5d');
+  return themeColor('--red', '#d63d7c');
+}
+function pinSvg(color: string): string {
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="46" viewBox="0 0 36 46">` +
+    `<path d="M18 45C10 34 3 26 3 16a15 15 0 1 1 30 0c0 10-7 18-15 29z" fill="${color}" stroke="#ffffff" stroke-width="2.5"/>` +
+    `<circle cx="18" cy="16" r="8.5" fill="#ffffff" fill-opacity="0.92"/></svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+function clusterSvg(color: string): string {
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">` +
+    `<circle cx="24" cy="24" r="21" fill="${color}" fill-opacity="0.88" stroke="#ffffff" stroke-width="3"/>` +
+    `<circle cx="24" cy="24" r="15" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="2"/></svg>`;
+  return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+}
+
 /* Lazy + idempotent: the list and location never wait on a maps library.
    Leaflet assets load only when there is no Google Maps key (or Google
    fails) — with a key live, unpkg is never touched. */
@@ -946,7 +1019,7 @@ function ensureMap(): Promise<MapState | null> {
   if (!mapInitPromise) {
     mapInitPromise = initMap().then(() => {
       if (state.map) {
-        syncMarkers(visiblePlaces().slice(0, state.visibleLimit));
+        syncMarkers(visiblePlaces());
         if (state.userPos) showUserOnMap();
         if ($('#app-grid').dataset.view === 'map') switchView('map');
       }
@@ -987,6 +1060,17 @@ async function loadLeaflet(): Promise<boolean> {
     return false;
   }
 }
+/* Light, low-clutter Google style: POI/transit labels off (our pins are
+   the point), softened roads, theme-ish water/land tints. */
+const GOOGLE_MAP_STYLES: SFFGoogleMapStyleRule[] = [
+  { featureType: 'poi', stylers: [{ visibility: 'off' }] },
+  { featureType: 'transit', stylers: [{ visibility: 'off' }] },
+  { featureType: 'road', elementType: 'labels.icon', stylers: [{ visibility: 'off' }] },
+  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#cfe8ef' }] },
+  { featureType: 'landscape', elementType: 'geometry', stylers: [{ color: '#f7f3e4' }] },
+  { featureType: 'road.highway', elementType: 'geometry', stylers: [{ color: '#ffe3b3' }] },
+  { featureType: 'administrative', elementType: 'labels.text.fill', stylers: [{ color: '#5f7268' }] },
+];
 async function initMap(): Promise<void> {
   const note = $('#map-note');
   if (state.config?.mapsApiKey) {
@@ -995,58 +1079,305 @@ async function initMap(): Promise<void> {
         `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(state.config.mapsApiKey)}`,
       );
       const map = new google.maps.Map($('#map'), {
-        center: SG_CENTER,
-        zoom: 11,
+        center: state.userPos ?? SG_CENTER,
+        zoom: state.userPos ? 13 : 11,
         mapTypeControl: false,
         streetViewControl: false,
+        fullscreenControl: false,
+        gestureHandling: 'greedy',
+        clickableIcons: false,
+        styles: GOOGLE_MAP_STYLES,
       });
-      state.map = { kind: 'google', map, info: new google.maps.InfoWindow(), userMarker: null };
-      note.textContent = 'Google Maps — tap a pin to see who featured it.';
+      state.map = { kind: 'google', map, userMarker: null, radiusCircle: null };
+      state.mapZoom = map.getZoom();
+      map.addListener('idle', () => {
+        const zoom = map.getZoom();
+        if (zoom !== state.mapZoom) {
+          state.mapZoom = zoom;
+          refreshMarkers();
+        }
+      });
+      map.addListener('click', hideMapCard);
+      note.textContent =
+        'Tap a pin — number = creators who featured it, ✓ = eaten. Tap a cluster to zoom in.';
       return;
     } catch {
       /* Fall through to Leaflet. */
     }
   }
   if (await loadLeaflet()) {
-    const map = L.map('map').setView([SG_CENTER.lat, SG_CENTER.lng], 11);
+    const map = L.map('map').setView(
+      state.userPos ? [state.userPos.lat, state.userPos.lng] : [SG_CENTER.lat, SG_CENTER.lng],
+      state.userPos ? 13 : 11,
+    );
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       maxZoom: 19,
     }).addTo(map);
-    state.map = { kind: 'leaflet', map, userMarker: null };
-    note.textContent =
-      'Map by OpenStreetMap — add a Google Maps API key to switch to Google Maps. Directions always open in Google Maps.';
+    state.map = { kind: 'leaflet', map, userMarker: null, radiusCircle: null };
+    state.mapZoom = map.getZoom();
+    map.on('zoomend', () => {
+      state.mapZoom = map.getZoom();
+      refreshMarkers();
+    });
+    map.on('click', hideMapCard);
+    note.textContent = 'Tap a pin — number = creators who featured it, ✓ = eaten. Tap a cluster to zoom in.';
   } else {
     note.textContent = 'Map couldn’t load — use the Directions buttons, they open in Google Maps.';
   }
 }
-function syncMarkers(list: PlaceWithDistance[]): void {
-  if (!state.map) return;
-  const keep = new Set(list.map((place) => place.id));
-  for (const [id, entry] of state.markers) {
-    if (!keep.has(id)) {
-      if (entry.kind === 'google') entry.marker.setMap(null);
-      else entry.marker.remove();
-      state.markers.delete(id);
-    }
+
+function clearMarkers(): void {
+  for (const entry of state.markers) {
+    if (entry.kind === 'google') entry.marker.setMap(null);
+    else entry.marker.remove();
   }
-  for (const place of list) {
-    if (state.markers.has(place.id)) continue;
-    if (state.map.kind === 'google') {
-      const marker = new google.maps.Marker({
-        position: { lat: place.lat, lng: place.lng },
+  state.markers = [];
+}
+function syncMarkers(list: PlaceWithDistance[]): void {
+  state.mapPlaces = list;
+  refreshMarkers();
+  updateRadiusCircle();
+}
+function refreshMarkers(): void {
+  if (!state.map) return;
+  clearMarkers();
+  const clusters = clusterPlaces(state.mapPlaces, state.mapZoom);
+  for (const cluster of clusters) {
+    if (cluster.places.length === 1 && cluster.places[0]) addPin(cluster.places[0]);
+    else addCluster(cluster);
+  }
+}
+function addPin(place: PlaceWithDistance): void {
+  if (!state.map) return;
+  const selected = place.id === state.selectedId;
+  const label = pinLabel(place);
+  const title = `${place.name} — featured by ${creatorNames(place).join(', ')}`;
+  if (state.map.kind === 'google') {
+    const width = selected ? 44 : 34;
+    const height = selected ? 56 : 44;
+    const marker = new google.maps.Marker({
+      position: { lat: place.lat, lng: place.lng },
+      map: state.map.map,
+      title,
+      zIndex: selected ? 999 : label ? 10 : 1,
+      icon: {
+        url: pinSvg(pinColor(place)),
+        scaledSize: new google.maps.Size(width, height),
+        anchor: new google.maps.Point(width / 2, height),
+        labelOrigin: new google.maps.Point(width / 2, height * 0.36),
+      },
+      ...(label
+        ? {
+            label: {
+              text: label,
+              color: pinColor(place),
+              fontSize: selected ? '15px' : '13px',
+              fontWeight: '800',
+            },
+          }
+        : {}),
+    });
+    marker.addListener('click', () => selectPlace(place.id, false));
+    state.markers.push({ kind: 'google', marker });
+  } else {
+    const size = selected ? 44 : 34;
+    const marker = L.marker([place.lat, place.lng], {
+      title,
+      zIndexOffset: selected ? 999 : 0,
+      icon: L.divIcon({
+        className: 'sff-pin-wrap',
+        html: `<span class="sff-pin${selected ? ' selected' : ''}" style="background:${pinColor(place)}"><span>${esc(label || '●')}</span></span>`,
+        iconSize: [size, size + 10],
+        iconAnchor: [size / 2, size + 10],
+      }),
+    })
+      .addTo(state.map.map)
+      .bindTooltip(esc(title));
+    marker.on('click', () => selectPlace(place.id, false));
+    state.markers.push({ kind: 'leaflet', marker });
+  }
+}
+function addCluster(cluster: PlaceCluster): void {
+  if (!state.map) return;
+  const count = cluster.places.length;
+  const title = `${count} places — tap to zoom in`;
+  const onTap = (): void => {
+    fitMapTo(cluster.places, true);
+  };
+  if (state.map.kind === 'google') {
+    const size = count >= 30 ? 58 : count >= 10 ? 50 : 42;
+    const marker = new google.maps.Marker({
+      position: { lat: cluster.lat, lng: cluster.lng },
+      map: state.map.map,
+      title,
+      zIndex: 5,
+      icon: {
+        url: clusterSvg(themeColor('--teal', '#0b6e5d')),
+        scaledSize: new google.maps.Size(size, size),
+        anchor: new google.maps.Point(size / 2, size / 2),
+        labelOrigin: new google.maps.Point(size / 2, size / 2),
+      },
+      label: { text: String(count), color: '#ffffff', fontSize: '14px', fontWeight: '800' },
+    });
+    marker.addListener('click', onTap);
+    state.markers.push({ kind: 'google', marker });
+  } else {
+    const size = count >= 30 ? 58 : count >= 10 ? 50 : 42;
+    const marker = L.marker([cluster.lat, cluster.lng], {
+      title,
+      icon: L.divIcon({
+        className: 'sff-cluster-wrap',
+        html: `<span class="sff-cluster" style="background:${themeColor('--teal', '#0b6e5d')}">${count}</span>`,
+        iconSize: [size, size],
+        iconAnchor: [size / 2, size / 2],
+      }),
+    })
+      .addTo(state.map.map)
+      .bindTooltip(esc(title));
+    marker.on('click', onTap);
+    state.markers.push({ kind: 'leaflet', marker });
+  }
+}
+
+/* Select from pin or list: highlight both, mini card on the map. */
+function selectPlace(id: string, pan: boolean): void {
+  const place = state.places.find((candidate) => candidate.id === id);
+  if (!place) return;
+  state.selectedId = id;
+  document.querySelectorAll<HTMLElement>('#places .card[data-id]').forEach((card) => {
+    card.classList.toggle('selected', card.dataset.id === id);
+  });
+  refreshMarkers();
+  showMapCard(place);
+  if (pan) focusMarker(place);
+}
+function hideMapCard(): void {
+  const card = $maybe('#map-card');
+  if (card) card.hidden = true;
+}
+function showMapCard(place: Place): void {
+  const card = $maybe('#map-card');
+  if (!card) return;
+  const distanceKm = state.userPos ? haversineKm(state.userPos, place) : null;
+  const eaten = Boolean(window.SFFEaten?.isEaten(place.id));
+  card.innerHTML = `
+    <button class="map-card-close" type="button" aria-label="Close">×</button>
+    <h3>${esc(place.name)}</h3>
+    <p class="map-card-meta">${esc(place.dish)} · ${esc(place.area)}${distanceKm != null ? ` · ${esc(fmtDist(distanceKm))}` : ''}</p>
+    <p class="map-card-credits">by ${esc(creatorNames(place).join(' · '))}</p>
+    <div class="map-card-actions">
+      <a class="btn btn-primary" href="${esc(mapsDirectionsUrl(place))}" target="_blank" rel="noopener noreferrer">Directions</a>
+      <button class="btn btn-ghost" type="button" data-detail="${esc(place.id)}">Details</button>
+      <button class="btn ${eaten ? 'eaten-btn is-eaten' : 'btn-ghost'}" type="button" data-map-eaten="${esc(place.id)}" aria-pressed="${eaten}">${eaten ? '✓ Eaten' : 'Mark eaten'}</button>
+    </div>`;
+  card.hidden = false;
+  card.querySelector('.map-card-close')?.addEventListener('click', hideMapCard);
+  card.querySelector('[data-map-eaten]')?.addEventListener('click', () => {
+    window.SFFEaten?.toggle(place.id);
+  });
+}
+
+function fitMapTo(places: PlaceWithDistance[], zoomIn: boolean): void {
+  if (!state.map || !places.length) return;
+  const bounds = placesBounds(places);
+  if (!bounds) return;
+  const single = places.length === 1 ? places[0] : null;
+  if (single) {
+    focusMarker(single);
+    return;
+  }
+  if (state.map.kind === 'google') {
+    const googleBounds = new google.maps.LatLngBounds();
+    googleBounds.extend({ lat: bounds.minLat, lng: bounds.minLng });
+    googleBounds.extend({ lat: bounds.maxLat, lng: bounds.maxLng });
+    if (state.userPos && currentFilters().radius) googleBounds.extend(state.userPos);
+    state.map.map.fitBounds(googleBounds, 48);
+    // Clamp: identical-coordinate clusters would otherwise zoom to street
+    // level; cluster taps also guarantee progress if bounds were tight.
+    const target = zoomIn ? Math.min(16, state.mapZoom + 2) : 0;
+    window.setTimeout(() => {
+      if (state.map?.kind !== 'google') return;
+      const zoom = state.map.map.getZoom();
+      if (zoom > 16) state.map.map.setZoom(16);
+      else if (target && zoom < target) state.map.map.setZoom(target);
+    }, 350);
+  } else {
+    const corners: SFFLeafletLatLng[] = [
+      [bounds.minLat, bounds.minLng],
+      [bounds.maxLat, bounds.maxLng],
+    ];
+    if (state.userPos && currentFilters().radius) corners.push([state.userPos.lat, state.userPos.lng]);
+    state.map.map.fitBounds(corners, { padding: [40, 40], maxZoom: 15 });
+  }
+}
+/* Fit when search/filters change (not on sort/location churn), and only
+   when the map is actually visible — desktop pane or mobile Map view. */
+function maybeFitMap(list: PlaceWithDistance[]): void {
+  if (!state.map) return;
+  const filters = currentFilters();
+  const sig = JSON.stringify([
+    filters.q,
+    filters.region,
+    filters.creator,
+    filters.platform,
+    filters.tag,
+    filters.price,
+    filters.halal,
+    filters.favs,
+    filters.radius,
+  ]);
+  if (sig === state.lastFitSig) return;
+  const first = state.lastFitSig === '';
+  state.lastFitSig = sig;
+  if (first) return; // Initial view: user-centred or island-wide, don't yank.
+  const mapVisible = window.matchMedia('(min-width: 901px)').matches || $('#app-grid').dataset.view === 'map';
+  if (mapVisible && list.length) fitMapTo(list, false);
+}
+function updateRadiusCircle(): void {
+  if (!state.map) return;
+  const radiusKm = currentFilters().radius;
+  const show = Boolean(state.userPos && radiusKm);
+  if (state.map.kind === 'google') {
+    if (!show || !state.userPos || !radiusKm) {
+      state.map.radiusCircle?.setMap(null);
+      state.map.radiusCircle = null;
+      return;
+    }
+    if (!state.map.radiusCircle) {
+      state.map.radiusCircle = new google.maps.Circle({
         map: state.map.map,
-        title: place.name,
+        center: state.userPos,
+        radius: radiusKm * 1000,
+        strokeColor: themeColor('--teal', '#0b6e5d'),
+        strokeOpacity: 0.7,
+        strokeWeight: 2,
+        fillColor: themeColor('--teal', '#0b6e5d'),
+        fillOpacity: 0.08,
+        clickable: false,
       });
-      marker.addListener('click', () => openDetail(place.id));
-      state.markers.set(place.id, { kind: 'google', marker });
     } else {
-      // Leaflet renders tooltip strings as HTML, so escape data here too.
-      const marker = L.marker([place.lat, place.lng])
-        .addTo(state.map.map)
-        .bindTooltip(esc(`${place.name} — featured by ${creatorNames(place).join(', ')}`));
-      marker.on('click', () => openDetail(place.id));
-      state.markers.set(place.id, { kind: 'leaflet', marker });
+      state.map.radiusCircle.setCenter(state.userPos);
+      state.map.radiusCircle.setRadius(radiusKm * 1000);
+    }
+  } else {
+    if (!show || !state.userPos || !radiusKm) {
+      state.map.radiusCircle?.remove();
+      state.map.radiusCircle = null;
+      return;
+    }
+    if (!state.map.radiusCircle) {
+      state.map.radiusCircle = L.circle([state.userPos.lat, state.userPos.lng], {
+        radius: radiusKm * 1000,
+        color: themeColor('--teal', '#0b6e5d'),
+        weight: 2,
+        fillColor: themeColor('--teal', '#0b6e5d'),
+        fillOpacity: 0.08,
+        interactive: false,
+      }).addTo(state.map.map);
+    } else {
+      state.map.radiusCircle.setLatLng([state.userPos.lat, state.userPos.lng]);
+      state.map.radiusCircle.setRadius(radiusKm * 1000);
     }
   }
 }
@@ -1062,7 +1393,7 @@ function focusMarker(place: Place): void {
 function showUserOnMap(): void {
   if (!state.map || !state.userPos) return;
   const { lat, lng } = state.userPos;
-  const fillColor = getComputedStyle(document.documentElement).getPropertyValue('--teal').trim() || '#0b6e5d';
+  const fillColor = themeColor('--teal', '#0b6e5d');
   if (state.map.kind === 'google') {
     if (state.map.userMarker) state.map.userMarker.setPosition({ lat, lng });
     else {
@@ -1070,6 +1401,7 @@ function showUserOnMap(): void {
         position: { lat, lng },
         map: state.map.map,
         title: 'You are here',
+        zIndex: 1000,
         icon: {
           path: google.maps.SymbolPath.CIRCLE,
           scale: 9,
@@ -1097,6 +1429,7 @@ function showUserOnMap(): void {
     }
     state.map.map.setView([lat, lng], 13);
   }
+  updateRadiusCircle();
 }
 
 /* ---------- location: nearby-first flow ---------- */
@@ -1327,10 +1660,6 @@ async function sharePlace(id: string, btn: HTMLElement | null): Promise<void> {
   }
 }
 function bindEvents(): void {
-  document.addEventListener('click', (event) => {
-    const target = event.target;
-    if (target instanceof Element && target.closest('a[href="/auth/logout"]')) clearContentCache();
-  });
   for (const id of [
     'search',
     'filter-region',
@@ -1378,6 +1707,41 @@ function bindEvents(): void {
   });
   $('#view-list').addEventListener('click', () => switchView('list'));
   $('#view-map').addEventListener('click', () => switchView('map'));
+  $('#map-recenter').addEventListener('click', () => {
+    if (state.userPos) {
+      void ensureMap().then(() => showUserOnMap());
+    } else {
+      locate();
+      void ensureMap();
+    }
+  });
+  $('#map-fit').addEventListener('click', () => {
+    void ensureMap().then(() => fitMapTo(state.mapPlaces, false));
+  });
+  // Eaten toggles + theme switches recolour pins / refresh the mini card.
+  document.addEventListener('sff:eaten-changed', () => {
+    refreshMarkers();
+    const selected = state.places.find((place) => place.id === state.selectedId);
+    if (selected && !$maybe('#map-card')?.hidden) showMapCard(selected);
+  });
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Element && event.target.closest('[data-theme-choice]')) {
+      window.setTimeout(refreshMarkers, 50);
+    }
+  });
+  // Desktop: hovering a list card highlights its pin (no list re-render).
+  document.addEventListener('mouseover', (event) => {
+    if (!(event.target instanceof Element)) return;
+    if (!window.matchMedia('(min-width: 901px)').matches || !state.map) return;
+    const card = event.target.closest<HTMLElement>('#places .card[data-id]');
+    if (card?.dataset.id && card.dataset.id !== state.selectedId) {
+      state.selectedId = card.dataset.id;
+      document.querySelectorAll<HTMLElement>('#places .card[data-id]').forEach((other) => {
+        other.classList.toggle('selected', other.dataset.id === state.selectedId);
+      });
+      refreshMarkers();
+    }
+  });
   $('#clear-filters').addEventListener('click', () => {
     $<HTMLInputElement>('#search').value = '';
     for (const id of [
@@ -1441,19 +1805,12 @@ void (async function boot(): Promise<void> {
     if (!config) throw new Error('config response had an unexpected shape');
     state.config = config;
   } catch {
-    /* Fail closed: a config failure must not ungate the UI shell as a
-       "preview". Preview only happens when the server says previewMode.
-       Data APIs still enforce auth server-side either way. */
+    /* Content is public, so a config failure only costs us the maps key
+       and sign-in button — browsing carries on regardless. */
     state.configLoadFailed = true;
-    state.config = { authEnabled: true, previewMode: false, user: null, mapsApiKey: null };
+    state.config = { authEnabled: false, previewMode: true, user: null, mapsApiKey: null };
   }
-  const canSeeApp = renderAuth();
-  if (!canSeeApp) {
-    $('#creator-grid').innerHTML =
-      '<p class="loading">Sign in to meet the creators and see their featured spots.</p>';
-    $('#feed-list').innerHTML = '<p class="loading">Sign in to see the latest creator posts.</p>';
-    return;
-  }
+  renderAuth();
   const cached = readContentCache();
   if (cached) {
     // Instant render from the last visit; fresh data revalidates behind it.

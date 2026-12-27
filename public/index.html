@@ -58,10 +58,8 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
       <p id="app-subtitle">Creator-featured spots, sorted for hungry people.</p>
     </div>
 
-    <!-- Hidden until app.js confirms the auth state (renderAuth): a
-         signed-out visitor must never see the nearby panel + perpetual
-         "Loading…" shell if JS is stale, slow or failed. -->
-    <div id="nearby-panel" class="nearby-panel" data-state="prompt" aria-live="polite" hidden>
+    <!-- Browsing is public: no login gate, panel + app render immediately. -->
+    <div id="nearby-panel" class="nearby-panel" data-state="prompt" aria-live="polite">
       <div class="nearby-copy">
         <p id="nearby-heading" class="nearby-heading">📍 Good food near you</p>
         <p id="nearby-note" class="nearby-note">One tap and we'll sort 222 creator-featured places by distance from you.</p>
@@ -75,10 +73,9 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
       </div>
     </div>
 
-    <div id="gate" class="gate" hidden></div>
-    <noscript><div class="gate"><h3>JavaScript needed</h3><p>Singapore Food Finder needs JavaScript for the food map and Gmail sign-in. Please enable it and reload.</p></div></noscript>
+    <noscript><div class="gate"><h3>JavaScript needed</h3><p>Singapore Food Finder needs JavaScript for the food map. Please enable it and reload — no login needed.</p></div></noscript>
 
-    <div id="app-body" hidden>
+    <div id="app-body">
       <div class="toolbar">
         <div class="controls" role="search">
           <label class="search-box">
@@ -150,6 +147,11 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
       <div class="app-grid" id="app-grid" data-view="list">
         <div class="map-wrap">
           <div id="map" role="application" aria-label="Map of creator-featured food places in Singapore"></div>
+          <div class="map-controls">
+            <button id="map-recenter" class="map-ctl" type="button" aria-label="Centre map on my location" title="My location">◎</button>
+            <button id="map-fit" class="map-ctl" type="button" aria-label="Fit map to shown places" title="Fit to results">⛶</button>
+          </div>
+          <div id="map-card" class="map-card" hidden></div>
           <p id="map-note" class="map-note"></p>
         </div>
         <div class="list-wrap">

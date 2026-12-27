@@ -17,11 +17,12 @@
  * - /api/feed pulls creator RSS feeds live (cached), falling back to
  *   data/latest.json (refreshed daily by GitHub Actions) on any failure.
  *
- * Auth behaviour:
- * - If GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET / SESSION_SECRET are set,
- *   the data APIs require a signed-in session.
- * - If they are not set, the app runs in an open "preview" mode and the
- *   landing page clearly says sign-in is being set up. No fake login.
+ * Auth behaviour: browsing is public — places/creators/feed need no
+ * login. Optional Gmail sign-in (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET /
+ * SESSION_SECRET) only adds cross-device eaten sync and a named
+ * leaderboard identity. Without those env vars the app is fully usable;
+ * sign-in is simply unavailable (previewMode in /api/config, kept for
+ * client compatibility).
  */
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -564,16 +565,6 @@ function readSession(req: http.IncomingMessage): SessionUser | null {
   } catch {
     return null;
   }
-}
-
-function requireAuth(req: http.IncomingMessage, res: http.ServerResponse): boolean {
-  if (!AUTH_ENABLED) return true; // preview mode until OAuth is configured
-  if (readSession(req)) return true;
-  sendJson(res, 401, {
-    error: 'sign_in_required',
-    message: 'Please sign in with Gmail to see the food map.',
-  });
-  return false;
 }
 
 // ---------- rate limiting ----------
@@ -1601,41 +1592,37 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
         return;
       }
     }
-    // Places/creators are identical for every signed-in user and change
-    // only on deploy/data refresh, so browsers may cache them privately
-    // (never shared caches — the payload is auth-gated) and revalidate
-    // with the ETag. max-age=300 keeps repeat visits instant; SWR lets a
-    // stale copy render while the browser revalidates in the background.
-    // Sign-out sends Clear-Site-Data: "cache" and the client drops its
-    // localStorage copy, so cached content does not outlive the session
-    // on a shared device beyond that short window.
+    // Places/creators/feed are public (no login needed to browse) and
+    // identical for everyone, changing only on deploy/data refresh, so
+    // shared caches may hold them too: public + ETag revalidation.
+    // max-age=300 keeps repeat visits instant; SWR lets a stale copy
+    // render while the browser revalidates in the background. No
+    // personal data is in these payloads. Per-IP read rate limits above
+    // still apply, so public does not mean unmetered.
     if (pathname === '/api/places') {
-      if (!requireAuth(req, res)) return;
       {
         const payload = placesPayload();
         sendBuffer(req, res, 200, payload.body, 'application/json; charset=utf-8', {
-          cacheControl: 'private, max-age=300, stale-while-revalidate=86400',
+          cacheControl: 'public, max-age=300, stale-while-revalidate=86400',
           etag: payload.etag,
         });
         return;
       }
     }
     if (pathname === '/api/creators') {
-      if (!requireAuth(req, res)) return;
       {
         const payload = creatorsPayload();
         sendBuffer(req, res, 200, payload.body, 'application/json; charset=utf-8', {
-          cacheControl: 'private, max-age=300, stale-while-revalidate=86400',
+          cacheControl: 'public, max-age=300, stale-while-revalidate=86400',
           etag: payload.etag,
         });
         return;
       }
     }
     if (pathname === '/api/feed') {
-      if (!requireAuth(req, res)) return;
       const items = (await fetchFeed()).slice(0, 30);
       {
-        // Short private cache + SWR, aligned with the 30-minute server
+        // Short public cache + SWR, aligned with the 30-minute server
         // feed cache. ETag is over the items only, so a revalidation
         // after max-age is a cheap 304 until the feed actually changes.
         // fetchedAt falls back to the snapshot file's mtime (stable)
@@ -1653,7 +1640,7 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
           200,
           { items, fetchedAt: new Date(fetchedAtMs).toISOString() },
           {
-            cacheControl: 'private, max-age=60, stale-while-revalidate=1800',
+            cacheControl: 'public, max-age=60, stale-while-revalidate=1800',
             etag: etagFor(Buffer.from(JSON.stringify(items), 'utf8')),
           },
         );
@@ -1697,10 +1684,8 @@ async function handleRequest(req: http.IncomingMessage, res: http.ServerResponse
     if (pathname === '/auth/logout') {
       redirect(res, '/', {
         'Set-Cookie': [cookie(SESSION_COOKIE, '', 0), cookie(STATE_COOKIE, '', 0)],
-        // Drop the browser HTTP cache (privately-cached places/creators)
-        // with the session. Deliberately NOT "storage": localStorage
-        // holds the eaten check-offs' offline source of truth.
-        'Clear-Site-Data': '"cache"',
+        // No Clear-Site-Data: content is public now, and localStorage
+        // holds the guest eaten check-offs' offline source of truth.
       });
       return;
     }
@@ -1760,6 +1745,6 @@ server.on('clientError', (err: Error, socket) => {
 
 server.listen(PORT, () => {
   console.log(
-    `Singapore Food Finder listening on :${PORT} (auth ${AUTH_ENABLED ? 'enabled' : 'preview mode — set Google OAuth env vars'}, maps ${GOOGLE_MAPS_API_KEY ? 'Google Maps' : 'OpenStreetMap fallback'})`,
+    `Singapore Food Finder listening on :${PORT} (optional sign-in ${AUTH_ENABLED ? 'enabled' : 'unavailable — set Google OAuth env vars'}, maps ${GOOGLE_MAPS_API_KEY ? 'Google Maps' : 'OpenStreetMap fallback'})`,
   );
 });

@@ -52,6 +52,8 @@ declare global {
 
   interface SFFEatenApi {
     matches(id: string): boolean;
+    isEaten(id: string): boolean;
+    toggle(id: string): void;
     refresh(): void;
   }
 
@@ -67,19 +69,47 @@ declare global {
     lng: number;
   }
 
+  interface SFFGoogleLatLngBounds {
+    extend(position: SFFLatLng): void;
+    isEmpty(): boolean;
+  }
+
   interface SFFGoogleMap {
     panTo(position: SFFLatLng): void;
     setZoom(zoom: number): void;
     getZoom(): number;
+    fitBounds(bounds: SFFGoogleLatLngBounds, padding?: number): void;
+    addListener(eventName: string, handler: () => void): void;
   }
 
+  interface SFFGoogleSize {
+    width: number;
+    height: number;
+  }
+  interface SFFGooglePoint {
+    x: number;
+    y: number;
+  }
+
+  /* Symbol icon (user dot) or SVG data-URI pin icon. */
   interface SFFGoogleMarkerIcon {
-    path: number;
-    scale: number;
-    fillColor: string;
-    fillOpacity: number;
-    strokeColor: string;
-    strokeWeight: number;
+    path?: number;
+    scale?: number;
+    fillColor?: string;
+    fillOpacity?: number;
+    strokeColor?: string;
+    strokeWeight?: number;
+    url?: string;
+    scaledSize?: SFFGoogleSize;
+    anchor?: SFFGooglePoint;
+    labelOrigin?: SFFGooglePoint;
+  }
+
+  interface SFFGoogleMarkerLabel {
+    text: string;
+    color: string;
+    fontSize: string;
+    fontWeight: string;
   }
 
   interface SFFGoogleMarkerOptions {
@@ -87,16 +117,35 @@ declare global {
     map: SFFGoogleMap;
     title: string;
     icon?: SFFGoogleMarkerIcon;
+    label?: SFFGoogleMarkerLabel;
+    zIndex?: number;
   }
 
   interface SFFGoogleMarker {
     setMap(map: SFFGoogleMap | null): void;
     setPosition(position: SFFLatLng): void;
+    setIcon(icon: SFFGoogleMarkerIcon): void;
+    setLabel(label: SFFGoogleMarkerLabel | null): void;
+    setZIndex(zIndex: number): void;
     addListener(eventName: string, handler: () => void): void;
   }
 
   interface SFFGoogleInfoWindow {
     close(): void;
+    setContent(content: string): void;
+    open(options: { map: SFFGoogleMap; anchor: SFFGoogleMarker }): void;
+  }
+
+  interface SFFGoogleCircle {
+    setMap(map: SFFGoogleMap | null): void;
+    setCenter(position: SFFLatLng): void;
+    setRadius(radiusMeters: number): void;
+  }
+
+  interface SFFGoogleMapStyleRule {
+    featureType?: string;
+    elementType?: string;
+    stylers: Record<string, string | number>[];
   }
 
   interface SFFGoogleMapsApi {
@@ -107,10 +156,28 @@ declare global {
         zoom: number;
         mapTypeControl: boolean;
         streetViewControl: boolean;
+        fullscreenControl: boolean;
+        gestureHandling: string;
+        clickableIcons: boolean;
+        styles: SFFGoogleMapStyleRule[];
       },
     ) => SFFGoogleMap;
     Marker: new (options: SFFGoogleMarkerOptions) => SFFGoogleMarker;
     InfoWindow: new () => SFFGoogleInfoWindow;
+    LatLngBounds: new () => SFFGoogleLatLngBounds;
+    Size: new (width: number, height: number) => SFFGoogleSize;
+    Point: new (x: number, y: number) => SFFGooglePoint;
+    Circle: new (options: {
+      map: SFFGoogleMap;
+      center: SFFLatLng;
+      radius: number;
+      strokeColor: string;
+      strokeOpacity: number;
+      strokeWeight: number;
+      fillColor: string;
+      fillOpacity: number;
+      clickable: boolean;
+    }) => SFFGoogleCircle;
     SymbolPath: { CIRCLE: number };
     event: { trigger(instance: object, eventName: string): void };
   }
@@ -127,6 +194,13 @@ declare global {
     setView(center: SFFLeafletLatLng, zoom: number): SFFLeafletMap;
     getZoom(): number;
     invalidateSize(): void;
+    fitBounds(bounds: SFFLeafletLatLng[], options?: { padding: SFFLeafletLatLng; maxZoom: number }): void;
+    panTo(center: SFFLeafletLatLng): void;
+    on(eventName: string, handler: () => void): void;
+  }
+
+  interface SFFLeafletDivIcon {
+    options: Record<string, unknown>;
   }
 
   interface SFFLeafletMarker {
@@ -134,6 +208,15 @@ declare global {
     bindTooltip(content: string): SFFLeafletMarker;
     on(eventName: string, handler: () => void): SFFLeafletMarker;
     setLatLng(center: SFFLeafletLatLng): void;
+    setIcon(icon: SFFLeafletDivIcon): void;
+    setZIndexOffset(offset: number): void;
+    remove(): void;
+  }
+
+  interface SFFLeafletCircle {
+    addTo(map: SFFLeafletMap): SFFLeafletCircle;
+    setLatLng(center: SFFLeafletLatLng): void;
+    setRadius(radiusMeters: number): void;
     remove(): void;
   }
 
@@ -144,7 +227,27 @@ declare global {
   interface SFFLeafletGlobal {
     map(elementId: string): SFFLeafletMap;
     tileLayer(urlTemplate: string, options: { attribution: string; maxZoom: number }): SFFLeafletTileLayer;
-    marker(center: SFFLeafletLatLng): SFFLeafletMarker;
+    marker(
+      center: SFFLeafletLatLng,
+      options?: { icon?: SFFLeafletDivIcon; title?: string; zIndexOffset?: number },
+    ): SFFLeafletMarker;
+    divIcon(options: {
+      className: string;
+      html: string;
+      iconSize: SFFLeafletLatLng;
+      iconAnchor: SFFLeafletLatLng;
+    }): SFFLeafletDivIcon;
+    circle(
+      center: SFFLeafletLatLng,
+      options: {
+        radius: number;
+        color: string;
+        weight: number;
+        fillColor: string;
+        fillOpacity: number;
+        interactive: boolean;
+      },
+    ): SFFLeafletCircle;
     circleMarker(
       center: SFFLeafletLatLng,
       options: {
