@@ -1493,7 +1493,7 @@ function setNearbyPanel(kind: LocState): void {
   const conf: Record<string, [string, string, string, string, string]> = {
     prompt: [
       '📍 Good food near you',
-      `One tap and we'll sort ${state.places.length || 222} creator-featured places by distance from you. Meanwhile, here are featured spots island-wide.`,
+      `One tap and we'll sort ${state.places.length || 230} creator-featured places by distance from you. Meanwhile, here are featured spots island-wide.`,
       '📍 Show near me',
       'Good food near you',
       'Creator-featured spots — tap above and the nearest come first.',
