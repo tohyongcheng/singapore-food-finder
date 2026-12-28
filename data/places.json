@@ -91,6 +91,13 @@
           "title": "Restaurant-quality Chicken Roulade at a COFFEESHOP?!",
           "url": "https://www.instagram.com/reel/DhU8EoUBmKK/",
           "date": "2026-12-24"
+        },
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "Swag & Sizzle chicken roulade (Short)",
+          "url": "https://www.youtube.com/shorts/RCHbhWEz9os",
+          "date": "2026-12-27"
         }
       ],
       "matchKey": "swag sizzle|cantonment tanjong pagar"
@@ -4569,8 +4576,8 @@
       "area": "Bukit Merah Central",
       "region": "Central",
       "address": "165 Bukit Merah Central, #01-3683, Singapore 150165",
-      "lat": 1.305,
-      "lng": 103.845,
+      "lat": 1.28296,
+      "lng": 103.81693,
       "priceBand": "unknown",
       "tags": [
         "ayam penyet",
@@ -6527,6 +6534,235 @@
         }
       ],
       "matchKey": "yan chuan roaster|ubi"
+    },
+    {
+      "id": "kl-charcoal-roasted-delights",
+      "name": "KL Charcoal Roasted Delights",
+      "dish": "Charcoal roasted duck noodles",
+      "area": "Ubi",
+      "region": "East",
+      "address": "33 Ubi Ave 3, Vertex, Hoha Eating House, Singapore 408868",
+      "lat": 1.33282,
+      "lng": 103.89419,
+      "priceBand": "$",
+      "tags": [
+        "hawker",
+        "roast duck",
+        "noodles"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-28",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "These SG Stalls Have UNDER 50 Reviews… Are They Worth It?!! | Get Fed Ep 142",
+          "url": "https://www.youtube.com/watch?v=GlM4B_bzbJw",
+          "date": "2026-12-25"
+        }
+      ],
+      "matchKey": "kl charcoal roasted delights|ubi"
+    },
+    {
+      "id": "sheng-wang-hand-made-noodle-ghim-moh",
+      "name": "Sheng Wang Hand-Made Noodle Ghim Moh",
+      "dish": "Hand-torn mee hoon kueh",
+      "area": "Ghim Moh",
+      "region": "West",
+      "address": "20 Ghim Moh Rd, Singapore 270020",
+      "lat": 1.31091,
+      "lng": 103.78824,
+      "priceBand": "$",
+      "tags": [
+        "hawker",
+        "mee hoon kueh",
+        "handmade noodles"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-28",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "These SG Stalls Have UNDER 50 Reviews… Are They Worth It?!! | Get Fed Ep 142",
+          "url": "https://www.youtube.com/watch?v=GlM4B_bzbJw",
+          "date": "2026-12-25"
+        }
+      ],
+      "matchKey": "sheng wang hand made noodle ghim moh|ghim moh"
+    },
+    {
+      "id": "da-cheng-claypot-rice",
+      "name": "Da Cheng Claypot Rice",
+      "dish": "Traditional claypot rice",
+      "area": "Clementi",
+      "region": "West",
+      "address": "345 Clementi Ave 5, #01-104 Kimly Coffeeshop, Singapore 120345",
+      "lat": 1.3177,
+      "lng": 103.76908,
+      "priceBand": "$",
+      "tags": [
+        "claypot rice",
+        "coffeeshop"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-28",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Get Fed",
+          "platform": "youtube",
+          "title": "These SG Stalls Have UNDER 50 Reviews… Are They Worth It?!! | Get Fed Ep 142",
+          "url": "https://www.youtube.com/watch?v=GlM4B_bzbJw",
+          "date": "2026-12-25"
+        }
+      ],
+      "matchKey": "da cheng claypot rice|clementi"
+    },
+    {
+      "id": "yuan-yuan-claypot-rice",
+      "name": "Yuan Yuan Claypot Rice",
+      "dish": "Claypot rice with chicken, lap cheong and salted fish",
+      "area": "ABC Brickworks / Bukit Merah",
+      "region": "Central",
+      "address": "6 Jalan Bukit Merah, #01-38, ABC Brickworks Market & Food Centre, Singapore 150006",
+      "lat": 1.28695,
+      "lng": 103.80813,
+      "priceBand": "$",
+      "tags": [
+        "hawker",
+        "claypot rice"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-28",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Miss Tam Chiak",
+          "platform": "instagram",
+          "title": "Yuan Yuan Claypot Rice at ABC Brickworks",
+          "url": "https://www.instagram.com/p/Dhceuw_pkSt/",
+          "date": "2026-12-27"
+        }
+      ],
+      "matchKey": "yuan yuan claypot rice|abc brickworks bukit merah"
+    },
+    {
+      "id": "kims-curry-hainan",
+      "name": "Kim's Curry Hainan",
+      "dish": "Hainanese curry rice",
+      "area": "ABC Brickworks / Bukit Merah",
+      "region": "Central",
+      "address": "6 Jalan Bukit Merah, #01-142, ABC Brickworks Market & Food Centre, Singapore 150006",
+      "lat": 1.28695,
+      "lng": 103.80813,
+      "priceBand": "$",
+      "tags": [
+        "hawker",
+        "curry rice",
+        "hainanese"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-28",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Mood for Food",
+          "platform": "instagram",
+          "title": "Popular Toa Payoh curry rice is back at ABC Brickworks",
+          "url": "https://www.instagram.com/reel/DhacTVNRmfO/",
+          "date": "2026-12-26"
+        }
+      ],
+      "matchKey": "kim s curry hainan|abc brickworks bukit merah"
+    },
+    {
+      "id": "cookhouse-on-admiralty",
+      "name": "Cookhouse on Admiralty",
+      "dish": "Prata, mee goreng, DIY noodles and hotpot in a colonial house",
+      "area": "Sembawang",
+      "region": "North",
+      "address": "29 Admiralty Road East, Singapore 759979",
+      "lat": 1.4589,
+      "lng": 103.82748,
+      "priceBand": "unknown",
+      "tags": [
+        "bistro",
+        "colonial house",
+        "pet-friendly"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-28",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Mood for Food",
+          "platform": "instagram",
+          "title": "Found a hidden cookhouse in a 1920s colonial house",
+          "url": "https://www.instagram.com/reel/DhVVQiGRICw/",
+          "date": "2026-12-24"
+        }
+      ],
+      "matchKey": "cookhouse on admiralty|sembawang"
+    },
+    {
+      "id": "vero-gusto-pizzeria",
+      "name": "Vero Gusto Pizzeria",
+      "dish": "48-hour fermented sourdough pizzas from $5.90",
+      "area": "Thomson / Balestier",
+      "region": "Central",
+      "address": "1 Jalan Dusun, #01-01, Singapore 329363",
+      "lat": 1.32697,
+      "lng": 103.84367,
+      "priceBand": "$",
+      "tags": [
+        "pizza",
+        "italian",
+        "sourdough"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-28",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Eatbook",
+          "platform": "article",
+          "title": "This Hidden Pizza Shop In Balestier Has 48-Hour Fermented Pizzas From $5.90",
+          "url": "https://eatbook.sg/vero-gusto-pizzeria/",
+          "date": "2026-12-24"
+        }
+      ],
+      "matchKey": "vero gusto pizzeria|thomson balestier"
+    },
+    {
+      "id": "m-stand-suntec-city",
+      "name": "M Stand",
+      "dish": "Pandan Coconut Cloud Americano and Black Sesame Basque Latte",
+      "area": "Suntec City",
+      "region": "Central",
+      "address": "3 Temasek Boulevard, #01-358/360, Suntec City Mall, Singapore 038983",
+      "lat": 1.29561,
+      "lng": 103.85864,
+      "priceBand": "unknown",
+      "tags": [
+        "cafe",
+        "coffee"
+      ],
+      "halal": "unknown",
+      "dateAdded": "2026-12-28",
+      "coordAccuracy": "approximate",
+      "mentions": [
+        {
+          "creator": "Miss Tam Chiak",
+          "platform": "instagram",
+          "title": "M Stand opens in Singapore at Suntec City",
+          "url": "https://www.instagram.com/p/DhaGt9Xo34q/",
+          "date": "2026-12-26"
+        }
+      ],
+      "matchKey": "m stand|suntec city"
     }
   ]
 }

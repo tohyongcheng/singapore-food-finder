@@ -224,7 +224,13 @@ interface ReviewCandidate {
 function aggregate(items: FeedItem[], places: Place[]): { attached: number; reviewQueue: ReviewCandidate[] } {
   const reviewQueue: ReviewCandidate[] = [];
   let attached = 0;
+  // A feed item already credited on any place needs no re-review, and the
+  // same URL can arrive from two feeds — queue each URL at most once.
+  const knownUrls = new Set(places.flatMap((p) => p.mentions.map((m) => m.url)));
+  const seenUrls = new Set<string>();
   for (const item of items) {
+    if (knownUrls.has(item.url) || seenUrls.has(item.url)) continue;
+    seenUrls.add(item.url);
     const titleNorm = ` ${normalise(item.title)} `;
     const contextNorm = ` ${normalise(`${item.title} ${item.summary}`)} `;
     let matched: Place | null = null;

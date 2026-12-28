@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T07:19:51.808Z",
+  "generatedAt": "2026-12-28T02:33:10.455Z",
   "candidates": [
     {
       "item": {
@@ -17,20 +17,6 @@
     },
     {
       "item": {
-        "creator": "Eatbook",
-        "platform": "article",
-        "title": "This 20-Year-Old Carrot Cake Stall In Yishun Draws Hour-Long Queues",
-        "url": "https://eatbook.sg/618-sim-carrot-cake/",
-        "date": "2026-12-24T00:59:43.000Z",
-        "summary": "618 Sim Carrot Cake at Yishun's Food Lane kopitiam draws queues of up to two hours and typically sells out around noon. The post This 20-Year-Old Carrot Cake Stall In Yishun Draws Hour-Long Queues appeared first on Eatbo"
-      },
-      "candidatePlaceIds": [
-        "618-sim-carrot-cake"
-      ],
-      "reason": "partial name match — confirm before merging"
-    },
-    {
-      "item": {
         "creator": "ieatishootipost",
         "platform": "article",
         "title": "Hokkien Fried Prawn Mee: Hidden Gem in Punggol!",
@@ -42,6 +28,20 @@
         "hokkien-fried-prawn-mee",
         "777-fried-hokkien-prawn-mee",
         "hainan-fried-hokkien-prawn-mee"
+      ],
+      "reason": "partial name match — confirm before merging"
+    },
+    {
+      "item": {
+        "creator": "Get Fed",
+        "platform": "youtube",
+        "title": "Singapore’s Fastest Claypot Rice Stall?! ⚡️🍚",
+        "url": "https://www.youtube.com/shorts/_mVDscBz_qw",
+        "date": "2026-12-12T11:00:01.000Z",
+        "summary": ""
+      },
+      "candidatePlaceIds": [
+        "kam-par-claypot"
       ],
       "reason": "partial name match — confirm before merging"
     }
