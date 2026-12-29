@@ -11,8 +11,15 @@ export interface Mention {
   platform: Platform;
   title: string;
   url: string;
-  /** ISO date (yyyy-mm-dd) when known, else null. */
+  /** ISO date (yyyy-mm-dd) the source was published, when known, else null. */
   date: string | null;
+  /**
+   * ISO date (yyyy-mm-dd) this mention was added to the dataset — drives
+   * "What's new". Distinct from `date` (source publish date). Optional
+   * for older payloads; the refresh pipeline stamps it on attach, and
+   * curated/weekly additions must stamp it too.
+   */
+  dateAdded?: string | null;
 }
 
 export type Region = 'Central' | 'East' | 'West' | 'North' | 'North-East';

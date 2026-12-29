@@ -40,7 +40,7 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
     <a href="#app">Food map</a>
     <a href="#leaderboard">Leaderboard</a><!-- leaderboard -->
     <a href="#creators">Creators</a>
-    <a href="#latest">Latest</a>
+    <a href="#whats-new">What’s new</a>
   </nav>
   <div class="theme-picker" role="group" aria-label="Choose a colour theme">
     <button class="theme-btn" type="button" data-theme-choice="a" aria-pressed="true" aria-label="Porcelain Peranakan theme" title="Porcelain Peranakan"><span class="swatch" aria-hidden="true"></span><span class="theme-label">Porcelain</span></button>
@@ -72,6 +72,13 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
         <button type="button" data-radius="" aria-pressed="true" disabled>All</button>
       </div>
     </div>
+
+    <a id="whats-new-strip" class="wn-strip" href="#whats-new">
+      <span class="wn-strip-title">✨ What’s new</span>
+      <span id="wn-strip-text" class="wn-strip-text">Fresh spots &amp; creator mentions</span>
+      <span id="wn-strip-count" class="wn-count" hidden></span>
+      <span class="wn-strip-chevron" aria-hidden="true">›</span>
+    </a>
 
     <noscript><div class="gate"><h3>JavaScript needed</h3><p>Singapore Food Finder needs JavaScript for the food map. Please enable it and reload — no login needed.</p></div></noscript>
 
@@ -177,6 +184,30 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
     </div>
   </section>
 
+  <!-- What's new: additions to the dataset + latest creator feed -->
+  <section id="whats-new" class="whats-new-section" aria-label="What's new">
+    <div class="section-head">
+      <h2>✨ What’s new</h2>
+      <p id="wn-subtitle">Fresh additions to the map and the latest from the creators — updated daily, with a bigger drop most Mondays.</p>
+    </div>
+    <div class="wn-group">
+      <h3 id="wn-places-heading">New places this week</h3>
+      <div id="wn-new-places" class="wn-list"><p class="loading">Checking for fresh spots…</p></div>
+      <button id="wn-places-more" class="btn btn-ghost wn-more" type="button" hidden></button>
+    </div>
+    <div class="wn-group">
+      <h3>New mentions of known spots</h3>
+      <div id="wn-new-mentions" class="wn-list"><p class="loading">Checking for fresh mentions…</p></div>
+      <button id="wn-mentions-more" class="btn btn-ghost wn-more" type="button" hidden></button>
+    </div>
+    <div class="wn-group" id="latest">
+      <h3>Latest from the creators</h3>
+      <p class="wn-group-note">Fresh posts pulled from creator feeds, refreshed daily. Tap through to read or watch the original.</p>
+      <div id="feed-list" class="feed-list"><p class="loading">Loading the latest posts…</p></div>
+      <button id="wn-feed-more" class="btn btn-ghost wn-more" type="button" hidden></button>
+    </div>
+  </section>
+
   <!-- Landing -->
   <section class="hero hero-below">
     <div class="hero-copy">
@@ -234,14 +265,6 @@ try{var t=localStorage.getItem('sff_theme_v1');if(t==='a'||t==='b'||t==='c'){doc
     <div id="creator-grid" class="creator-grid"><p class="loading">Loading creators…</p></div>
   </section>
 
-  <!-- Latest -->
-  <section id="latest" class="latest-section" aria-label="Latest from creators">
-    <div class="section-head">
-      <h2>Latest from the creators</h2>
-      <p>Fresh posts pulled from creator feeds, refreshed daily. Tap through to read or watch the original.</p>
-    </div>
-    <div id="feed-list" class="feed-list"><p class="loading">Loading the latest posts…</p></div>
-  </section>
 </main>
 
 <footer class="site-footer">

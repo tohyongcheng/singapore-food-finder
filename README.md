@@ -42,8 +42,11 @@ oxlint and oxfmt are dev-only. Deploys cleanly on Railway (Nixpacks runs
 ## How aggregation works
 
 Data model (`data/places.json`): a **Place** (stall) is separate from its
-**Mentions**. Each mention is `{ creator, platform, title, url, date }` where
-`platform` is `instagram | youtube | tiktok | article | facebook`. One place
+**Mentions**. Each mention is `{ creator, platform, title, url, date, dateAdded }`
+where `platform` is `instagram | youtube | tiktok | article | facebook`,
+`date` is when the source was published and `dateAdded` is when the mention
+entered the dataset (drives the in-app "What's new" section; places carry
+their own `dateAdded` too). One place
 can carry many mentions; the UI shows the distinct-creator count as a
 consensus signal and lists every original post/video link.
 
@@ -199,4 +202,7 @@ Add/edit entries in `data/places.json`. Only add mentions you have verified
 (open the post/video/article and copy its exact URL and title). If the stall
 already exists, append a mention to it rather than creating a duplicate —
 that's the whole point. Set `halal: "yes"` only when the source states it;
-otherwise `"unknown"`.
+otherwise `"unknown"`. Stamp `dateAdded` (yyyy-mm-dd, Singapore date) on
+every new place and every new mention so "What's new" picks them up — the
+daily refresh pipeline stamps mentions it attaches automatically; curated
+and weekly additions must stamp by hand.

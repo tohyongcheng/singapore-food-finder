@@ -251,6 +251,7 @@ function normaliseMention(raw: unknown): Mention | null {
     title: asString(raw.title),
     url,
     date: asNullableString(raw.date),
+    dateAdded: asNullableString(raw.dateAdded),
   };
 }
 

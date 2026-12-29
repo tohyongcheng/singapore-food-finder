@@ -221,6 +221,11 @@ interface ReviewCandidate {
   reason: string;
 }
 
+/** Today in Singapore (yyyy-mm-dd) — stamps mention dateAdded for What's new. */
+function todaySg(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Singapore' }).format(new Date());
+}
+
 function aggregate(items: FeedItem[], places: Place[]): { attached: number; reviewQueue: ReviewCandidate[] } {
   const reviewQueue: ReviewCandidate[] = [];
   let attached = 0;
@@ -265,6 +270,7 @@ function aggregate(items: FeedItem[], places: Place[]): { attached: number; revi
           title: item.title,
           url: item.url,
           date: item.date ? item.date.slice(0, 10) : null,
+          dateAdded: todaySg(),
         });
         attached += 1;
         console.log(`Attached ${item.platform} mention by ${item.creator} to ${matched.name}`);

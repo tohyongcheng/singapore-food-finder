@@ -61,6 +61,7 @@ function parseMention(value: unknown): Mention | null {
     title: asString(value.title),
     url,
     date: asNullableString(value.date),
+    dateAdded: asNullableString(value.dateAdded),
   };
 }
 function parseRegion(value: unknown): Region | null {
@@ -275,6 +276,10 @@ const state: {
   mapPlaces: PlaceWithDistance[];
   mapZoom: number;
   lastFitSig: string;
+  wnPlacesExpanded: boolean;
+  wnMentionsExpanded: boolean;
+  wnFeedExpanded: boolean;
+  feedItems: FeedItem[];
 } = {
   config: null,
   configLoadFailed: false,
@@ -292,6 +297,10 @@ const state: {
   mapPlaces: [],
   mapZoom: 11,
   lastFitSig: '',
+  wnPlacesExpanded: false,
+  wnMentionsExpanded: false,
+  wnFeedExpanded: false,
+  feedItems: [],
 };
 
 const GOOGLE_G =
@@ -421,6 +430,182 @@ function creditSummaryHtml(place: Place): string {
   }<span class="credit-chevron" aria-hidden="true">›</span>`;
 }
 
+/* ---------- what's new ----------
+   Additions to the dataset in the last 7 days, by real dateAdded stamps:
+   places by Place.dateAdded, mentions by Mention.dateAdded (when the
+   mention entered the dataset — not the source publish date). The launch
+   catalogue (earliest dateAdded in the dataset) is excluded: it is the
+   starting map, not news. If nothing landed this week, the most recent
+   additions are shown instead, labelled with their actual dates. */
+const WN_WINDOW_DAYS = 7;
+const WN_CAP = 6;
+const WN_FEED_CAP = 8;
+
+function parseDateOnly(value: string | null | undefined): number | null {
+  if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+  const [y = 0, m = 0, d = 0] = value.split('-').map(Number);
+  const ms = new Date(y, m - 1, d).getTime();
+  return Number.isNaN(ms) ? null : ms;
+}
+function daysAgo(dateOnly: string | null | undefined): number | null {
+  const ms = parseDateOnly(dateOnly);
+  if (ms === null) return null;
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  return Math.round((today - ms) / 86_400_000);
+}
+function exactDate(dateOnly: string): string {
+  const ms = parseDateOnly(dateOnly);
+  if (ms === null) return dateOnly;
+  return new Date(ms).toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+function relativeDate(dateOnly: string): string {
+  const diff = daysAgo(dateOnly);
+  if (diff === null) return exactDate(dateOnly);
+  if (diff <= 0) return 'today';
+  if (diff === 1) return 'yesterday';
+  if (diff < 7) return `${diff} days ago`;
+  if (diff < 14) return '1 week ago';
+  if (diff < 30) return `${Math.floor(diff / 7)} weeks ago`;
+  return exactDate(dateOnly);
+}
+function addedBadge(dateOnly: string): string {
+  return `<span class="badge wn-badge" title="Added ${esc(exactDate(dateOnly))}">Added ${esc(relativeDate(dateOnly))}</span>`;
+}
+interface WnMention {
+  place: Place;
+  mention: Mention;
+}
+function wnInWindow(dateOnly: string | null | undefined): boolean {
+  const diff = daysAgo(dateOnly);
+  return diff !== null && diff >= 0 && diff <= WN_WINDOW_DAYS;
+}
+function whatsNewData(): { newPlaces: Place[]; newMentions: WnMention[]; recentPlaces: Place[] } {
+  const seedDate = state.places
+    .map((place) => place.dateAdded)
+    .filter((date) => parseDateOnly(date) !== null)
+    .reduce<string | undefined>((min, date) => (min === undefined || date < min ? date : min), undefined);
+  // oxlint-disable unicorn/no-array-sort -- ES2022 lib target; toSorted needs ES2023
+  const newPlaces = state.places
+    .filter((place) => place.dateAdded !== seedDate && wnInWindow(place.dateAdded))
+    .sort((a, b) => b.dateAdded.localeCompare(a.dateAdded) || a.name.localeCompare(b.name));
+  const newMentions: WnMention[] = [];
+  for (const place of state.places) {
+    for (const mention of place.mentions) {
+      // Known spot = the place was already on the map before this mention
+      // arrived; mentions that arrived with a new place ride along above.
+      if (
+        mention.dateAdded &&
+        mention.dateAdded !== seedDate &&
+        place.dateAdded < mention.dateAdded &&
+        wnInWindow(mention.dateAdded)
+      ) {
+        newMentions.push({ place, mention });
+      }
+    }
+  }
+  newMentions.sort(
+    (a, b) =>
+      (b.mention.dateAdded ?? '').localeCompare(a.mention.dateAdded ?? '') ||
+      a.place.name.localeCompare(b.place.name),
+  );
+  const recentPlaces = [...state.places]
+    .filter((place) => parseDateOnly(place.dateAdded) !== null)
+    .sort((a, b) => b.dateAdded.localeCompare(a.dateAdded) || a.name.localeCompare(b.name))
+    .slice(0, WN_CAP);
+  // oxlint-enable unicorn/no-array-sort
+  return { newPlaces, newMentions, recentPlaces };
+}
+function wnEatenBtn(place: Place): string {
+  const eaten = Boolean(window.SFFEaten?.isEaten(place.id));
+  return `<button class="btn btn-ghost wn-eaten${eaten ? ' is-eaten' : ''}" type="button" data-wn-eaten="${esc(place.id)}" aria-pressed="${eaten}" aria-label="${eaten ? `Eaten at ${esc(place.name)}. Tap to uncheck.` : `Mark ${esc(place.name)} as eaten`}">${eaten ? '✓ Eaten' : 'Mark eaten'}</button>`;
+}
+function wnPlaceRow(place: Place): string {
+  return `<article class="wn-row" data-wn-open="${esc(place.id)}">
+    <div class="wn-row-main">
+      <h4>${esc(place.name)}</h4>
+      <p class="wn-meta">${esc(place.dish)} · ${esc(place.area)}</p>
+      <p class="wn-credit">${creditSummaryHtml(place)}</p>
+    </div>
+    <div class="wn-row-side">
+      ${addedBadge(place.dateAdded)}
+      ${wnEatenBtn(place)}
+    </div>
+  </article>`;
+}
+function wnMentionRow({ place, mention }: WnMention): string {
+  const sourceDate =
+    mention.date && mention.date !== mention.dateAdded
+      ? ` · ${esc(PLATFORM_LABEL[mention.platform])} ${esc(exactDate(mention.date))}`
+      : ` · ${esc(PLATFORM_LABEL[mention.platform])}`;
+  return `<article class="wn-row" data-wn-open="${esc(place.id)}">
+    <div class="wn-row-main">
+      <h4>${esc(place.name)}</h4>
+      <p class="wn-meta">${esc(place.dish)} · ${esc(place.area)}</p>
+      <p class="wn-credit"><strong>${esc(mention.creator)}</strong> — <a href="${esc(safeUrl(mention.url))}" target="_blank" rel="noopener noreferrer">${mentionVerb(mention)}: “${esc(mention.title)}”</a>${sourceDate}</p>
+    </div>
+    <div class="wn-row-side">
+      ${mention.dateAdded ? addedBadge(mention.dateAdded) : ''}
+      ${wnEatenBtn(place)}
+    </div>
+  </article>`;
+}
+function wnMoreBtn(id: string, total: number, expanded: boolean, noun: string): void {
+  const btn = $maybe<HTMLButtonElement>(id);
+  if (!btn) return;
+  btn.hidden = total <= WN_CAP;
+  btn.textContent = expanded ? 'Show less' : `Show all ${total} ${noun}`;
+  btn.setAttribute('aria-expanded', String(expanded));
+}
+function renderWhatsNew(): void {
+  const placesEl = $maybe('#wn-new-places');
+  const mentionsEl = $maybe('#wn-new-mentions');
+  if (!placesEl || !mentionsEl) return;
+  const { newPlaces, newMentions, recentPlaces } = whatsNewData();
+  const total = newPlaces.length + newMentions.length;
+  const stripText = $maybe('#wn-strip-text');
+  const stripCount = $maybe('#wn-strip-count');
+  if (stripText) {
+    stripText.textContent =
+      total > 0
+        ? `${total} update${total === 1 ? '' : 's'} this week — ${newPlaces.length} new place${newPlaces.length === 1 ? '' : 's'}`
+        : 'See the latest additions & creator posts';
+  }
+  if (stripCount) {
+    stripCount.hidden = total === 0;
+    stripCount.textContent = total ? String(total) : '';
+  }
+  const heading = $maybe('#wn-places-heading');
+  if (newPlaces.length) {
+    if (heading) heading.textContent = 'New places this week';
+    const shown = state.wnPlacesExpanded ? newPlaces : newPlaces.slice(0, WN_CAP);
+    placesEl.innerHTML = shown.map(wnPlaceRow).join('');
+    wnMoreBtn('#wn-places-more', newPlaces.length, state.wnPlacesExpanded, 'new places');
+  } else if (total === 0 && recentPlaces.length) {
+    // Quiet week: honest empty state, then the most recent additions with
+    // their real dates so the section is still useful.
+    if (heading) heading.textContent = 'Most recent additions';
+    placesEl.innerHTML =
+      '<p class="wn-empty">Nothing new this week — check back Monday for the next drop. Meanwhile, the latest spots to join the map:</p>' +
+      recentPlaces.map(wnPlaceRow).join('');
+    wnMoreBtn('#wn-places-more', 0, false, 'new places');
+  } else {
+    if (heading) heading.textContent = 'New places this week';
+    placesEl.innerHTML =
+      '<p class="wn-empty">No new places this week — check back Monday for the next drop.</p>';
+    wnMoreBtn('#wn-places-more', 0, false, 'new places');
+  }
+  if (newMentions.length) {
+    const shown = state.wnMentionsExpanded ? newMentions : newMentions.slice(0, WN_CAP);
+    mentionsEl.innerHTML = shown.map(wnMentionRow).join('');
+    wnMoreBtn('#wn-mentions-more', newMentions.length, state.wnMentionsExpanded, 'new mentions');
+  } else {
+    mentionsEl.innerHTML =
+      '<p class="wn-empty">No fresh mentions of known spots this week — creators are probably out eating right now.</p>';
+    wnMoreBtn('#wn-mentions-more', 0, false, 'new mentions');
+  }
+}
+
 /* ---------- optional sign-in UI ----------
    Browsing needs no login. Sign-in only adds cross-device eaten sync and
    a named leaderboard identity, so it is positioned as sync, never a gate. */
@@ -496,8 +681,36 @@ async function refreshDataInBackground(cachedHash: string): Promise<void> {
     });
     renderCreators();
     renderList();
+    renderWhatsNew();
   } catch {
     /* Offline mid-visit: keep showing the cached render. */
+  }
+}
+function renderFeedList(): void {
+  const list = $('#feed-list');
+  const items = state.feedItems;
+  if (!items.length) {
+    list.innerHTML =
+      '<p class="loading">No fresh posts right now — check back soon, the creators never stop eating.</p>';
+    return;
+  }
+  const shown = state.wnFeedExpanded ? items : items.slice(0, WN_FEED_CAP);
+  list.innerHTML = shown
+    .map((item) => {
+      const dateOnly = item.date ? item.date.slice(0, 10) : null;
+      const when = dateOnly ? relativeDate(dateOnly) : '';
+      const exact = dateOnly ? exactDate(dateOnly) : '';
+      return `<article class="feed-item">
+        <a href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>
+        <span class="feed-meta"><span class="feed-creator">${esc(item.creator)}</span>${when ? `<br><span title="${esc(exact)}">${esc(when)}</span>` : ''}</span>
+      </article>`;
+    })
+    .join('');
+  const btn = $maybe<HTMLButtonElement>('#wn-feed-more');
+  if (btn) {
+    btn.hidden = items.length <= WN_FEED_CAP;
+    btn.textContent = state.wnFeedExpanded ? 'Show less' : `Show all ${items.length} posts`;
+    btn.setAttribute('aria-expanded', String(state.wnFeedExpanded));
   }
 }
 async function loadFeed(): Promise<void> {
@@ -505,27 +718,8 @@ async function loadFeed(): Promise<void> {
   try {
     const res = await fetch('/api/feed');
     if (!res.ok) throw new Error(`feed HTTP ${res.status}`);
-    const items = parseList((await res.json()) as unknown, 'items', parseFeedItem);
-    if (!items.length) {
-      list.innerHTML =
-        '<p class="loading">No fresh posts right now — check back soon, the creators never stop eating.</p>';
-      return;
-    }
-    list.innerHTML = items
-      .map((item) => {
-        const when = item.date
-          ? new Date(item.date).toLocaleDateString('en-SG', {
-              day: 'numeric',
-              month: 'short',
-              year: 'numeric',
-            })
-          : '';
-        return `<article class="feed-item">
-        <a href="${esc(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">${esc(item.title)}</a>
-        <span class="feed-meta"><span class="feed-creator">${esc(item.creator)}</span>${when ? `<br>${esc(when)}` : ''}</span>
-      </article>`;
-      })
-      .join('');
+    state.feedItems = parseList((await res.json()) as unknown, 'items', parseFeedItem);
+    renderFeedList();
   } catch {
     list.innerHTML =
       '<p class="loading">Couldn’t load the latest posts just now — the food map above still works fine.</p>';
@@ -1717,6 +1911,18 @@ function bindEvents(): void {
       setFiltersOpen(false);
     }
   });
+  $('#wn-places-more').addEventListener('click', () => {
+    state.wnPlacesExpanded = !state.wnPlacesExpanded;
+    renderWhatsNew();
+  });
+  $('#wn-mentions-more').addEventListener('click', () => {
+    state.wnMentionsExpanded = !state.wnMentionsExpanded;
+    renderWhatsNew();
+  });
+  $('#wn-feed-more').addEventListener('click', () => {
+    state.wnFeedExpanded = !state.wnFeedExpanded;
+    renderFeedList();
+  });
   $('#view-list').addEventListener('click', () => switchView('list'));
   $('#view-map').addEventListener('click', () => switchView('map'));
   $('#map-recenter').addEventListener('click', () => {
@@ -1732,6 +1938,7 @@ function bindEvents(): void {
   });
   // Eaten toggles + theme switches recolour pins / refresh the mini card.
   document.addEventListener('sff:eaten-changed', () => {
+    renderWhatsNew(); // Mark-eaten buttons in What's new stay in sync.
     refreshMarkers();
     const selected = state.places.find((place) => place.id === state.selectedId);
     if (selected && !$maybe('#map-card')?.hidden) showMapCard(selected);
@@ -1792,7 +1999,18 @@ function bindEvents(): void {
       openDetail(detailBtn.dataset.detail);
       return;
     }
+    const wnEaten = event.target.closest<HTMLElement>('[data-wn-eaten]');
+    if (wnEaten?.dataset.wnEaten) {
+      event.stopPropagation();
+      window.SFFEaten?.toggle(wnEaten.dataset.wnEaten);
+      return;
+    }
     if (event.target.closest('a')) return;
+    const wnRow = event.target.closest<HTMLElement>('[data-wn-open]');
+    if (wnRow?.dataset.wnOpen) {
+      openDetail(wnRow.dataset.wnOpen);
+      return;
+    }
     const card = event.target.closest<HTMLElement>('.card:not(.skeleton)');
     if (card?.dataset.id) openDetail(card.dataset.id);
   });
@@ -1849,6 +2067,7 @@ void (async function boot(): Promise<void> {
   // first Map toggle (see switchView). Creators/latest are below the fold
   // and never block the list: render/fetch them at idle.
   renderList();
+  renderWhatsNew();
   void initLocation();
   scheduleIdle(() => {
     renderCreators();
