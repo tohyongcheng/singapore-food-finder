@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T08:29:09.140Z",
+  "generatedAt": "2027-01-02T07:47:58.674Z",
   "candidates": [
     {
       "item": {
@@ -28,20 +28,6 @@
         "hokkien-fried-prawn-mee",
         "777-fried-hokkien-prawn-mee",
         "hainan-fried-hokkien-prawn-mee"
-      ],
-      "reason": "partial name match — confirm before merging"
-    },
-    {
-      "item": {
-        "creator": "Get Fed",
-        "platform": "youtube",
-        "title": "Singapore’s Fastest Claypot Rice Stall?! ⚡️🍚",
-        "url": "https://www.youtube.com/shorts/_mVDscBz_qw",
-        "date": "2026-12-12T11:00:01.000Z",
-        "summary": ""
-      },
-      "candidatePlaceIds": [
-        "kam-par-claypot"
       ],
       "reason": "partial name match — confirm before merging"
     }
